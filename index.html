@@ -877,9 +877,11 @@ async function createLessonFor(sid){
 }
 function sendStudentLink(sid){ const s = stuById(sid); if (s && s.roomId) window.open(waLink(s.name, linkFor(s.roomId)), '_blank'); }
 /* ====== المساعد الذكي ====== */
+const DEFAULT_AI = 'https://halaqa-ai.onlyreallyzn.workers.dev';
+const aiUrl = () => settings.aiUrl || DEFAULT_AI;
 async function askAI(prompt){
   const tok = await auth.currentUser.getIdToken();
-  const r = await fetch(settings.aiUrl, { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+tok }, body: JSON.stringify({ prompt }) });
+  const r = await fetch(aiUrl(), { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+tok }, body: JSON.stringify({ prompt }) });
   const j = await r.json().catch(()=>({}));
   if (!r.ok) throw new Error(j.error || ('HTTP '+r.status));
   return j.text || '';
@@ -890,7 +892,7 @@ function stuContext(s){
   return `اسم الطالب: ${s.name}${s.note?` (${s.note})`:''}\nوين وقف آخر مرة: ${s.progress||'غير مكتوب'}\nآخر الدروس:\n${ls.map(l=>`- ${new Date(l.startedAt).toLocaleDateString(L)}: ${l.notes||'بدون ملاحظات'}`).join('\n') || '- لا يوجد دروس مسجلة'}`;
 }
 function aiModal(sid){
-  if (!settings.aiUrl){
+  if (!aiUrl()){
     openModal(`<h2>🤖 المساعد الذكي</h2><p style="font-size:17px;line-height:1.8">المساعد مو مفعّل للحين.<br>حطي «رابط المساعد الذكي» من ⚙️ الإعدادات.</p><button class="btn ghost big-btn" data-act="close">إغلاق</button>`);
     return;
   }
@@ -1035,7 +1037,7 @@ function settingsModal(){
       <div class="grow"><label>سعر الحصة</label><input type="number" id="sPrice" min="0" step="0.5" value="${settings.sessionPrice??5}"></div>
       <div style="width:90px"><label>العملة</label><input id="sCur" value="${esc(settings.currency)}"></div>
     </div>
-    <label>رابط المساعد الذكي 🤖 (اختياري)</label><input id="sAi" dir="ltr" value="${esc(settings.aiUrl||'')}" placeholder="https://halaqa-ai.xxxx.workers.dev">
+    <label>رابط المساعد الذكي 🤖 (اختياري)</label><input id="sAi" dir="ltr" value="${esc(settings.aiUrl||'')}" placeholder="فاضي = المساعد الأساسي (يشتغل تلقائي)">
     <label>التسجيل</label>
     <select id="sRec">
       <option value="video" ${settings.recMode==='video'?'selected':''}>فيديو + صوت</option>
