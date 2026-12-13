@@ -186,7 +186,7 @@ tr.fam{background:var(--soft)}
 .prog-box{background:linear-gradient(90deg,#f7f0df,#f3ecdc);border:1px solid #ecdfc2;border-radius:14px;padding:10px 14px;margin:12px 0;cursor:pointer;font-size:16px}
 .ai-out{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.9;max-height:45vh;overflow:auto}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);z-index:99;background:#0f3d2d;color:#fff;padding:12px 20px;border-radius:14px;font-size:15px;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rise .25s ease both}
+.toast{position:fixed;bottom:110px;left:0;right:0;margin:0 auto;width:fit-content;z-index:99;background:#0f3d2d;color:#fff;padding:12px 20px;border-radius:14px;font-size:15px;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rise .25s ease both}
 
 /* الشرح لأول مرة */
 .onb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(9,38,28,.72);backdrop-filter:blur(7px)}
@@ -217,7 +217,7 @@ tr.fam{background:var(--soft)}
 .controls button.off{background:#5b5f5d;opacity:.85}
 .controls button.off span{filter:grayscale(1)}
 .controls .end{background:var(--red)}
-.sess-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(92vw,420px);display:flex;flex-direction:column;gap:10px;background:var(--card);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.sess-panel{position:absolute;inset:0;margin:auto;height:fit-content;max-height:calc(100% - 24px);overflow:auto;z-index:60;width:min(92vw,420px);display:flex;flex-direction:column;gap:10px;background:var(--card);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .sp-title{font-family:var(--serif);font-size:24px;font-weight:700;text-align:center;color:var(--acc);line-height:1.5}
 .sp-title small{display:block;font-family:var(--sans);font-size:15px;color:var(--muted);font-weight:500}
 .sess-panel .btn{padding:14px;font-size:17px}
