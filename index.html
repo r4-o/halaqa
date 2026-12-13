@@ -413,6 +413,12 @@ button.srow:hover .chev{transform:translateX(-3px)}
 .ai-input{transition:border-color .3s,box-shadow .3s}
 .ai-input:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,138,62,.16),0 12px 30px rgba(20,40,30,.14)}
 
+/* اختيار شيخ / شيخة */
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:20px;background:var(--card2);border:2px solid var(--line);font-size:18px;font-weight:800;color:var(--ink);transition:transform .25s var(--spring),border-color .25s,box-shadow .25s}
+.gpick button span{font-size:38px;line-height:1}
+.gpick button:hover{transform:translateY(-2px)}
+.gpick button.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,138,62,.18);background:linear-gradient(180deg,rgba(236,211,148,.18),transparent)}
 /* ================= الجوال ================= */
 @media (max-width:600px){
   body{font-size:16px}
@@ -454,21 +460,21 @@ button.srow:hover .chev{transform:translateX(-3px)}
 <body>
 
 <!-- تحميل -->
-<div id="loading" class="dark"><div class="loader"><div class="emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg></div><p>لحظة…</p></div></div>
+<div id="loading" class="dark"><div class="loader"><div class="emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg></div><p>لحظات…</p></div></div>
 
 <!-- الترحيب والدخول -->
 <div id="login" class="dark hidden">
   <div class="w-card">
     <div class="emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg></div>
     <h1 class="w-title">حلقة</h1>
-    <p class="w-sub">دروس القرآن الكريم واللغة العربية — من بيتك</p>
+    <p class="w-sub">دروس القرآن الكريم واللغة العربية عن بُعد</p>
     <div class="w-feats">
-      <div><span>🎥</span><b>دروس بالفيديو</b><small>رابط واحد ثابت لكل طالب، يفتح من الجوال بدون برامج</small></div>
-      <div><span>📒</span><b>دفتر مرتّب</b><small>وين وقف كل طالب، والحصص، ومين دفع ومين باقي</small></div>
-      <div><span>🤖</span><b>مساعد ذكي</b><small>يقترح واجبات ويكتب رسائل للأهل</small></div>
+      <div><span>🎥</span><b>دروس بالفيديو</b><small>رابط ثابت لكل طالب، يعمل من الجوال دون تثبيت أي برنامج</small></div>
+      <div><span>📒</span><b>دفتر منظَّم</b><small>موضع وقوف كل طالب، والحصص، والمدفوع والمتبقي</small></div>
+      <div><span>🤖</span><b>مساعد ذكي</b><small>يقترح الواجبات ويكتب رسائل أولياء الأمور</small></div>
     </div>
     <button class="w-btn" id="loginBtn"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> الدخول بحساب Google</button>
-    <p class="w-note">أول مرة؟ نفس الزر يفتح لك حساب جديد 🌿</p>
+    <p class="w-note">أول مرة؟ الزر نفسه يُنشئ لك حسابًا جديدًا 🌿</p>
   </div>
 </div>
 
@@ -490,7 +496,7 @@ button.srow:hover .chev{transform:translateX(-3px)}
       </div>
       <div class="card">
         <div class="card-h"><h2>طلابي</h2><span class="count" id="stuCount">0</span></div>
-        <input class="search hidden" id="stuSearch" type="search" placeholder="ابحثي عن طالب…">
+        <input class="search hidden" id="stuSearch" type="search" placeholder="البحث عن طالب…">
         <div class="slist" id="stuList"></div>
         <button class="btn soft big block" id="addStuBtn" style="margin-top:12px">＋ إضافة طالب</button>
       </div>
@@ -499,14 +505,14 @@ button.srow:hover .chev{transform:translateX(-3px)}
     <!-- الدفتر -->
     <section class="tab hidden" data-tab="book">
       <div class="card">
-        <div class="mnav"><button id="mPrev" title="الشهر اللي قبل">›</button><b id="mLabel"></b><button id="mNext" title="الشهر اللي بعد">‹</button></div>
+        <div class="mnav"><button id="mPrev" title="الشهر السابق">›</button><b id="mLabel"></b><button id="mNext" title="الشهر التالي">‹</button></div>
         <div class="sum" id="mSum"></div>
         <div id="lessonList"></div>
-        <button class="btn soft block" id="addManualBtn" style="margin-top:12px">＋ إضافة درس بيدك</button>
+        <button class="btn soft block" id="addManualBtn" style="margin-top:12px">＋ إضافة درس يدويًّا</button>
       </div>
       <div class="card hidden" id="recCard">
         <div class="card-h"><h2>تسجيلات الدروس</h2><span class="count" id="recUsage"></span></div>
-        <p class="hint">كل تسجيل ينحذف تلقائي بعد ٧ أيام — حمّلي اللي تبين تحتفظين فيه.</p>
+        <p class="hint">يُحذف كل تسجيل تلقائيًّا بعد ٧ أيام؛ يُرجى تنزيل ما يلزم الاحتفاظ به.</p>
         <div id="recList"></div>
       </div>
     </section>
@@ -516,7 +522,7 @@ button.srow:hover .chev{transform:translateX(-3px)}
       <div class="ai-hero">
         <div class="ai-orb"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
         <h2 id="aiHello">المساعد الذكي</h2>
-        <p>يجهّز الواجبات، ويكتب رسائل الأهل، ويجاوب أسئلتك</p>
+        <p>يُعِدّ الواجبات، ويكتب رسائل أولياء الأمور، ويجيب عن الأسئلة</p>
         <button class="btn sm hidden" id="aiNew">✨ محادثة جديدة</button>
       </div>
       <div class="card">
@@ -524,18 +530,18 @@ button.srow:hover .chev{transform:translateX(-3px)}
         <div class="chips-scroll" id="aiChips"></div>
       </div>
       <div class="ai-tiles" id="aiTiles">
-        <button class="ai-tile" data-ai="hw" style="--c1:#fbe9bf;--c2:#e2c48a"><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>📝</span><b>اقترح واجب</b><small>حسب وين وقف الطالب</small></button>
-        <button class="ai-tile" data-ai="parent" style="--c1:#d7f0e2;--c2:#8fd0ad"><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>💬</span><b>رسالة للأهل</b><small>عن تقدّمه ووين وصل</small></button>
+        <button class="ai-tile" data-ai="hw" style="--c1:#fbe9bf;--c2:#e2c48a"><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>📝</span><b>اقتراح واجب</b><small>بحسب موضع وقوف الطالب</small></button>
+        <button class="ai-tile" data-ai="parent" style="--c1:#d7f0e2;--c2:#8fd0ad"><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>💬</span><b>رسالة لولي الأمر</b><small>عن تقدّمه وما وصل إليه</small></button>
         <button class="ai-tile" data-ai="quiz" style="--c1:#f6dcd2;--c2:#e5a88f"><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>❓</span><b>أسئلة مراجعة</b><small>٥ أسئلة مع الإجابات</small></button>
-        <button class="ai-tile" data-ai="plan" style="--c1:#dfe7f6;--c2:#a7bde3"><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>🗓</span><b>خطة الأسبوع</b><small>حفظ ومراجعة يوم بيوم</small></button>
+        <button class="ai-tile" data-ai="plan" style="--c1:#dfe7f6;--c2:#a7bde3"><svg class="go" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>🗓</span><b>خطة الأسبوع</b><small>حفظ ومراجعة يومًا بيوم</small></button>
       </div>
       <div class="chips-scroll sugs" id="aiSugs"></div>
       <div class="ai-chat" id="aiChat"></div>
       <div class="ai-input">
-        <textarea id="aiQ" rows="1" placeholder="اكتبي سؤالك هنا…"></textarea>
+        <textarea id="aiQ" rows="1" placeholder="السؤال هنا…"></textarea>
         <button class="btn gold" id="aiSend" title="إرسال"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
       </div>
-      <p class="ai-warn">⚠️ المساعد ممكن يغلط — راجعي أي آية أو حكم قبل ما ترسلينه</p>
+      <p class="ai-warn">⚠️ قد يخطئ المساعد؛ يُرجى التحقق من الآيات والأحكام قبل إرسالها</p>
     </section>
 
     <!-- الإعدادات -->
@@ -544,7 +550,9 @@ button.srow:hover .chev{transform:translateX(-3px)}
 
       <div class="group-t">حسابي</div>
       <div class="group">
-        <div class="srow"><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div class="sl">اسمك<small>يشوفه الطالب</small></div><input id="setName" class="sin" placeholder="الشيخة …"></div>
+        <div class="srow"><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div class="sl">الاسم<small>يظهر للطلاب</small></div><input id="setName" class="sin" placeholder=""></div>
+        <div class="srow"><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><div class="sl">الصفة</div>
+          <div class="seg" id="segGender"><button data-v="m">شيخ</button><button data-v="f">شيخة</button></div></div>
         <div class="srow"><svg class="si" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><div class="sl">المظهر</div>
           <div class="seg" id="segTheme"><button data-v="auto">تلقائي</button><button data-v="dark">داكن</button><button data-v="light">فاتح</button></div></div>
       </div>
@@ -556,21 +564,21 @@ button.srow:hover .chev{transform:translateX(-3px)}
         <div class="srow"><svg class="si" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg><div class="sl">سعر الحصة</div>
           <div class="stp"><button data-stp="price" data-d="-0.5">−</button><b id="vPrice"></b><button data-stp="price" data-d="0.5">+</button></div></div>
         <div class="srow"><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><div class="sl">العملة</div><select id="setCur" class="ssel"></select></div>
-        <div class="srow"><svg class="si" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><div class="sl">التسجيل<small>يتحفظ ٧ أيام في جهازك</small></div>
+        <div class="srow"><svg class="si" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><div class="sl">التسجيل<small>يُحفظ ٧ أيام على هذا الجهاز</small></div>
           <div class="seg" id="segRec"><button data-v="video">فيديو</button><button data-v="audio">صوت</button><button data-v="off">بدون</button></div></div>
       </div>
 
       <div class="group-t">أدوات</div>
       <div class="group">
         <button class="srow" id="rTour"><svg class="si" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M12 7v5M12 14.5v.5"/></svg><div class="sl">شرح الموقع</div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button class="srow" id="rArch"><svg class="si" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><div class="sl">الطلاب اللي وقفوا</div><span class="sv" id="vArch"></span><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="srow" id="rArch"><svg class="si" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><div class="sl">الطلاب المتوقفون</div><span class="sv" id="vArch"></span><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="srow" id="rCsv"><svg class="si" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><div class="sl">حفظ نسخة من الدفتر<small>ملف Excel</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
       </div>
 
       <div class="group-t">الحساب</div>
       <div class="group">
         <button class="srow" id="rOut"><svg class="si" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><div class="sl">تسجيل الخروج</div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button class="srow danger" id="rDel"><svg class="si" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg><div class="sl">حذف حسابي<small>يحذف كل شي نهائيًا</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="srow danger" id="rDel"><svg class="si" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg><div class="sl">حذف الحساب<small>يحذف جميع البيانات نهائيًّا</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
       </div>
       <p class="ver">حلقة 🌿</p>
     </section>
@@ -582,10 +590,10 @@ button.srow:hover .chev{transform:translateX(-3px)}
         <div class="stats" id="stats"></div>
       </div>
       <div class="card">
-        <div class="card-h"><h2>كل طالب وعائلة</h2></div>
-        <p class="hint">حسب الشهر المختار في الدفتر — اضغطي على أي اسم لتفاصيله</p>
+        <div class="card-h"><h2>الطلاب والعائلات</h2></div>
+        <p class="hint">بحسب الشهر المختار في الدفتر، وتظهر التفاصيل عند الضغط على الاسم</p>
         <div class="tbl"><table>
-          <thead><tr><th>الاسم</th><th>الدروس</th><th>الوقت</th><th>الدخل</th><th>باقي</th></tr></thead>
+          <thead><tr><th>الاسم</th><th>الدروس</th><th>الوقت</th><th>الدخل</th><th>المتبقي</th></tr></thead>
           <tbody id="stuBody"></tbody>
         </table></div>
       </div>
@@ -593,13 +601,13 @@ button.srow:hover .chev{transform:translateX(-3px)}
         <div class="card-h"><h2>السنة كاملة</h2><select id="yearIn" style="width:auto"></select></div>
         <div class="stats" id="yearStats"></div>
         <div class="tbl" style="margin-top:12px"><table>
-          <thead><tr><th>الشهر</th><th>الدروس</th><th>الوقت</th><th>الدخل</th><th>باقي</th></tr></thead>
+          <thead><tr><th>الشهر</th><th>الدروس</th><th>الوقت</th><th>الدخل</th><th>المتبقي</th></tr></thead>
           <tbody id="yearBody"></tbody>
         </table></div>
       </div>
       <div class="card">
         <div class="card-h"><h2>حفظ نسخة</h2></div>
-        <p class="hint">ملف Excel فيه الدروس والفلوس</p>
+        <p class="hint">ملف Excel يتضمن الدروس والمبالغ</p>
         <div class="row">
           <button class="btn soft grow" id="csvBtn">⬇ الشهر المختار</button>
           <button class="btn soft grow" id="csvAllBtn">⬇ الدفتر كامل</button>
@@ -625,7 +633,7 @@ button.srow:hover .chev{transform:translateX(-3px)}
 <div id="call" class="hidden">
   <div class="call-top">
     <div><b id="callTitle"></b><span id="recBadge" class="rec hidden"><i></i>تسجيل</span></div>
-    <div class="row"><button class="btn sm wa hidden" id="sendLinkBtn">📲 أرسلي الرابط</button><div class="timer" id="timer">00:00</div></div>
+    <div class="row"><button class="btn sm wa hidden" id="sendLinkBtn">📲 إرسال الرابط</button><div class="timer" id="timer">00:00</div></div>
   </div>
   <div class="stage">
     <video id="remoteV" autoplay playsinline></video>
@@ -687,17 +695,17 @@ const toLocal = ms => { const d=new Date(ms||Date.now()); return new Date(d.getT
 const linkFor = rid => location.origin + location.pathname + '?room=' + rid;
 const round2 = x => Math.round((+x||0)*100)/100;
 const sum = (arr,f) => arr.reduce((a,x)=>a+(+f(x)||0),0);
-const lessonsWord = n => n===0 ? 'ولا درس' : n===1 ? 'درس واحد' : n===2 ? 'درسين' : n<=10 ? `${n} دروس` : `${n} درس`;
-const sesWord = n => n===1 ? 'حصة واحدة' : n===2 ? 'حصتين' : n<=10 ? `${n} حصص` : `${n} حصة`;
-const daysWord = d => d===1 ? 'يوم واحد' : d===2 ? 'يومين' : `${d} أيام`;
+const lessonsWord = n => n===0 ? 'لا دروس' : n===1 ? 'درس واحد' : n===2 ? 'درسان' : n<=10 ? `${n} دروس` : `${n} درس`;
+const sesWord = n => n===1 ? 'حصة واحدة' : n===2 ? 'حصتان' : n<=10 ? `${n} حصص` : `${n} حصة`;
+const daysWord = d => d===1 ? 'يوم واحد' : d===2 ? 'يومان' : `${d} أيام`;
 const mb = b => ((b||0)/1048576).toFixed((b||0)>1e8?0:1) + ' MB';
 
 const EMB_SVG = `<svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg>`;
 const SCREENS = ['loading','login','dash','student'];
 const show = id => SCREENS.forEach(s => $(s).classList.toggle('hidden', s !== id));
 function toast(t, ms=3000){ const el=$('toast'); el.textContent=t; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.add('hidden'), ms); }
-async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('انْسخ ✅'); }catch{ prompt('انسخي من هنا:', t); } }
-const waLink = (name, url) => 'https://wa.me/?text=' + encodeURIComponent(`السلام عليكم ${name} 🌿\nهذا رابط دروسك (نفس الرابط كل مرة)، اضغط عليه وادخل:\n${url}`);
+async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('تم النسخ ✅'); }catch{ prompt('يمكن النسخ من هنا:', t); } }
+const waLink = (name, url) => 'https://wa.me/?text=' + encodeURIComponent(`السلام عليكم يا ${name} 🌿\nهذا رابط دروسك، وهو ثابت لا يتغير. اضغط عليه للدخول:\n${url}`);
 
 /* ============ الحالة العامة ============ */
 let me = null;
@@ -709,6 +717,8 @@ let monthDone = [];                    // دروس الشهر المختار
 let recsCache = [], playUrl = null;
 let authUnsubs = [];
 
+const G = (m,f) => settings.gender==='m' ? m : f;
+const tTitle = d => (d && d.teacherGender==='m') ? 'الشيخ' : 'الشيخة';
 const money = x => { const n = round2(x), c = settings.currency || '$'; return '\u2066' + (c==='$' ? '$' + n : n + ' ' + c) + '\u2069'; };
 
 /* النوافذ */
@@ -775,9 +785,9 @@ function recRow(r){
   return `<div class="rec-row">
     <span style="font-size:22px">${r.audio?'🎧':'🎬'}</span>
     <div class="grow"><b>${esc(r.studentName)}</b>
-      <div class="small muted">${fDate(t)} · ${fTime(t)} · ${mb(r.size)}${r.done?'':' · ما اكتمل'} · ينحذف بعد ${daysWord(daysLeft(r))}</div></div>
+      <div class="small muted">${fDate(t)} · ${fTime(t)} · ${mb(r.size)}${r.done?'':' · غير مكتمل'} · يُحذف بعد ${daysWord(daysLeft(r))}</div></div>
     <button class="btn sm" data-act="play" data-id="${r.id}">▶ تشغيل</button>
-    <button class="btn sm gold" data-act="dl" data-id="${r.id}">⬇ تحميل</button>
+    <button class="btn sm gold" data-act="dl" data-id="${r.id}">⬇ تنزيل</button>
     <button class="btn sm soft" data-act="delrec" data-id="${r.id}">حذف</button></div>`;
 }
 async function renderRecs(){
@@ -795,10 +805,10 @@ async function playRec(id){
   const tag = meta.audio ? `<audio controls autoplay style="width:100%" src="${playUrl}"></audio>`
                          : `<video controls autoplay playsinline style="width:100%;border-radius:14px;background:#000" src="${playUrl}"></video>`;
   openModal(`<h2>${esc(meta.studentName)}</h2><p class="small muted" style="margin-bottom:10px">${fDate(t)} · ${fTime(t)}</p>${tag}
-    <div class="acts"><button class="btn gold" data-act="dl" data-id="${id}">⬇ تحميل</button><button class="btn soft" data-act="close">إغلاق</button></div>`);
+    <div class="acts"><button class="btn gold" data-act="dl" data-id="${id}">⬇ تنزيل</button><button class="btn soft" data-act="close">إغلاق</button></div>`);
 }
 async function downloadRec(id){
-  toast('جاري تجهيز الملف…');
+  toast('جارٍ تجهيز الملف…');
   const { meta, blob } = await recBlob(id);
   const d = new Date(meta.startedAt || meta.createdAt);
   const fn = `درس ${meta.studentName} ${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}-${pad(d.getMinutes())}.${meta.ext}`;
@@ -807,9 +817,9 @@ async function downloadRec(id){
   setTimeout(()=>URL.revokeObjectURL(url), 120000);
 }
 async function deleteRec(id){
-  if (!confirm('تحذفين هذا التسجيل؟ ما يرجع بعدها.')) return;
+  if (!confirm('حذف هذا التسجيل نهائيًّا؟ لا يمكن استرجاعه بعد ذلك.')) return;
   await recDelete(id).catch(console.error);
-  closeModal(); renderRecs(); toast('انحذف التسجيل');
+  closeModal(); renderRecs(); toast('تم حذف التسجيل');
 }
 
 /* التسجيل أثناء الدرس: فيديو الطالب + صوت الاثنين */
@@ -841,11 +851,11 @@ function startRecording(){
       if (!e.data || !e.data.size) return;
       const b = e.data;
       writeChain = writeChain.then(()=>chunkAdd(meta.id, b)).then(()=>{ meta.size += b.size; return recPut({ ...meta }); })
-        .catch(err => { console.error(err); toast('⚠️ مساحة الجهاز ما تكفي للتسجيل'); });
+        .catch(err => { console.error(err); toast('⚠️ مساحة الجهاز لا تكفي لحفظ التسجيل'); });
     };
     rec.start(5000);
     $('recBadge').classList.remove('hidden');
-  } catch(e){ console.error(e); toast('هذا المتصفح ما يدعم التسجيل'); rec=null; }
+  } catch(e){ console.error(e); toast('هذا المتصفح لا يدعم التسجيل'); rec=null; }
 }
 function stopRecording(){
   return new Promise(res => {
@@ -880,8 +890,8 @@ async function getMedia(){
   try {
     return await navigator.mediaDevices.getUserMedia({ video:{ width:{ideal:640}, height:{ideal:480}, facingMode:'user' }, audio:{ echoCancellation:true, noiseSuppression:true } });
   } catch {
-    try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); toast('الكاميرا ما اشتغلت — الصوت بس'); return s; }
-    catch(e2){ alert('لازم تسمح للموقع يستخدم المايك والكاميرا.\nاضغط «سماح» لما يسألك المتصفح.'); throw e2; }
+    try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); toast('تعذّر تشغيل الكاميرا — سيعمل الصوت فقط'); return s; }
+    catch(e2){ alert('يجب السماح للموقع باستخدام الميكروفون والكاميرا.\nاضغط «سماح» عندما يطلب المتصفح ذلك.'); throw e2; }
   }
 }
 function stageMsg(t){ const m=$('stageMsg'); if (!t){ m.classList.add('hidden'); return; } m.innerHTML=t; m.classList.remove('hidden'); }
@@ -919,9 +929,9 @@ function flushCands(){ (C.cands[C.pcV]||[]).forEach(c=>C.pc.addIceCandidate(c).c
 function onState(st){
   if (st==='connected'){ stageMsg(''); clearTimeout(C.rejoinT); if (C.role==='t') teacherConnected(); }
   else if (st==='disconnected' || st==='failed'){
-    if (C.role==='t') stageMsg('انقطع الاتصال بالطالب…<small>إذا رجع يكمل الدرس تلقائي</small>');
+    if (C.role==='t') stageMsg('انقطع الاتصال بالطالب…<small>سيُستأنف الدرس تلقائيًّا عند عودته</small>');
     else {
-      stageMsg('انقطع الاتصال… نحاول نرجعك');
+      stageMsg('انقطع الاتصال… جارٍ إعادة الاتصال');
       clearTimeout(C.rejoinT);
       C.rejoinT = setTimeout(()=>{ if (C.pc && C.pc.connectionState!=='connected') studentRequestJoin(); }, st==='failed'?500:5000);
     }
@@ -939,10 +949,10 @@ function cleanupCall(){
 function toggleTrack(kind, btn){
   if (!C.local) return;
   const ts = kind==='audio' ? C.local.getAudioTracks() : C.local.getVideoTracks();
-  if (!ts.length){ toast(kind==='audio' ? 'ما فيه مايك' : 'ما فيه كاميرا'); return; }
+  if (!ts.length){ toast(kind==='audio' ? 'لا يوجد ميكروفون' : 'لا توجد كاميرا'); return; }
   ts.forEach(t=>t.enabled=!t.enabled);
   btn.classList.toggle('off', !ts[0].enabled);
-  toast(ts[0].enabled ? (kind==='audio'?'🎤 الصوت شغال':'📷 الكاميرا شغالة') : (kind==='audio'?'🔇 الصوت مسكّر':'📷 الكاميرا مسكّرة'), 1500);
+  toast(ts[0].enabled ? (kind==='audio'?'🎤 الصوت يعمل':'📷 الكاميرا تعمل') : (kind==='audio'?'🔇 الصوت مغلق':'📷 الكاميرا مغلقة'), 1500);
 }
 $('micBtn').onclick = () => toggleTrack('audio', $('micBtn'));
 $('camBtn').onclick = () => toggleTrack('video', $('camBtn'));
@@ -962,7 +972,7 @@ function syncFlip(){
 }
 $('swBtn').onclick = async () => {
   const cur = C.local && C.local.getVideoTracks()[0];
-  if (!cur){ toast('ما فيه كاميرا شغالة'); return; }
+  if (!cur){ toast('لا توجد كاميرا تعمل'); return; }
   try {
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput' && d.deviceId);
     let v;
@@ -971,7 +981,7 @@ $('swBtn').onclick = async () => {
     cur.stop();
     let ns;
     try { ns = await navigator.mediaDevices.getUserMedia({ video:{ ...v, width:{ideal:640}, height:{ideal:480} } }); }
-    catch { ns = await navigator.mediaDevices.getUserMedia({ video:true }); toast('ما لقينا كاميرا ثانية'); }
+    catch { ns = await navigator.mediaDevices.getUserMedia({ video:true }); toast('لم يُعثر على كاميرا أخرى'); }
     const nt = ns.getVideoTracks()[0];
     C.local.removeTrack(cur); C.local.addTrack(nt);
     $('localV').srcObject = C.local;
@@ -979,8 +989,8 @@ $('swBtn').onclick = async () => {
     if (snd) await snd.replaceTrack(nt);
     $('camBtn').classList.remove('off');
     syncFlip();
-    toast('تبدّلت الكاميرا 📷', 1500);
-  } catch(e){ console.error(e); toast('ما قدرنا نبدّل الكاميرا'); }
+    toast('تم تبديل الكاميرا 📷', 1500);
+  } catch(e){ console.error(e); toast('تعذّر تبديل الكاميرا'); }
 };
 
 /* ============ الحصص أثناء الدرس ============ */
@@ -1001,13 +1011,13 @@ function tick(){
 }
 function showSess(kind){
   const S = C.sess;
-  if (!S){ toast('الحصة تبدأ لما يدخل الطالب'); return; }
+  if (!S){ toast('تبدأ الحصة عند دخول الطالب'); return; }
   const sp = C.lesson?.sessionPrice ?? C.lesson?.rate ?? settings.sessionPrice;
-  const ask = '<small>وش تبين تسوين؟</small>';
-  const title = kind==='end' ? `خلصت الحصة ${S.n} ✅${ask}` : kind==='freeEnd' ? `خلصت الدقائق المجانية 🎁${ask}` : S.phase==='break' ? 'أنتِ في استراحة ☕' : `الحصة ${S.n}`;
+  const ask = `<small>${G('ماذا تريد أن تفعل؟','ماذا تريدين أن تفعلي؟')}</small>`;
+  const title = kind==='end' ? `انتهت الحصة ${S.n} ✅${ask}` : kind==='freeEnd' ? `انتهت الدقائق المجانية 🎁${ask}` : S.phase==='break' ? 'استراحة ☕' : `الحصة ${S.n}`;
   const canResume = S.phase==='break' && S.pausedEl!=null;
   $('sessPanel').innerHTML = `<div class="sp-title">${title}</div>
-    ${canResume?`<button class="btn gold" data-sp="resume">▶ كمّلي الحصة ${S.n}</button>`:''}
+    ${canResume?`<button class="btn gold" data-sp="resume">▶ استئناف الحصة ${S.n}</button>`:''}
     <button class="btn ${canResume?'':'gold'}" data-sp="next">▶ حصة جديدة (الحصة ${S.n+1} · ${money(sp)})</button>
     <div class="cols"><button class="btn" data-sp="free5">🎁 ٥ دقائق مجانية</button><button class="btn" data-sp="free10">🎁 ١٠ دقائق مجانية</button></div>
     ${S.phase!=='break'?'<button class="btn soft" data-sp="break">☕ استراحة</button>':''}
@@ -1025,7 +1035,7 @@ $('sessPanel').addEventListener('click', e => {
   if (S.phase==='break'){ try{ if (rec && rec.state==='paused') rec.resume(); }catch{} }
   if (a==='next'){ S.n++; Object.assign(S, { phase:'session', phaseStart:now, prompted:false, pausedEl:null }); saveSess(); toast(`بدأت الحصة ${S.n} ✅`); }
   else if (a==='resume'){ Object.assign(S, { phase:'session', phaseStart:now-(S.pausedEl||0), prompted:false, pausedEl:null }); }
-  else if (a==='free5' || a==='free10'){ const m = a==='free5'?5:10; S.free=(S.free||0)+m; Object.assign(S, { phase:'free', freeEnd:now+m*60000, prompted:false, pausedEl:null }); saveSess(); toast(`🎁 ${m} دقائق مجانية — ما تنحسب`); }
+  else if (a==='free5' || a==='free10'){ const m = a==='free5'?5:10; S.free=(S.free||0)+m; Object.assign(S, { phase:'free', freeEnd:now+m*60000, prompted:false, pausedEl:null }); saveSess(); toast(`🎁 ${m} دقائق مجانية لا تُحتسب`); }
   else if (a==='break'){ const lim=(+settings.sessionMin||45)*60000; S.pausedEl = (S.phase==='session' && now-S.phaseStart<lim) ? now-S.phaseStart : null; Object.assign(S, { phase:'break', phaseStart:now }); try{ if (rec && rec.state==='recording') rec.pause(); }catch{} }
   updateDoc(C.roomRef, { phase:S.phase }).catch(()=>{});
   tick();
@@ -1040,8 +1050,8 @@ async function teacherOpenRoom(lessonId){
     startAt:lesson.startedAt||null, pc:null, pcV:0, room:{}, sess:null, myFlip:false, remoteFlip:false, facing:'user' });
   try { C.local = await getMedia(); } catch { return; }
   openCallUI(lName(lesson));
-  stageMsg(`ننتظر <b>${esc(lName(lesson))}</b> يدخل…<small>ما أرسلتي له الرابط؟ اضغطي «📲 أرسلي الرابط» فوق</small>`);
-  await updateDoc(C.roomRef, { status:'open', teacherName:settings.teacherName||'', tFlip:!!C.myFlip }).catch(()=>{});
+  stageMsg(`بانتظار دخول <b>${esc(lName(lesson))}</b>…<small>إن لم يصله الرابط بعد، ${G('فاضغط','فاضغطي')} «📲 إرسال الرابط» في الأعلى</small>`);
+  await updateDoc(C.roomRef, { status:'open', teacherName:settings.teacherName||'', teacherGender:settings.gender||'f', tFlip:!!C.myFlip }).catch(()=>{});
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d = s.data()||{}; C.room = d;
     if (!!d.sFlip !== C.remoteFlip){ C.remoteFlip = !!d.sFlip; applyFlip(); }
@@ -1050,7 +1060,7 @@ async function teacherOpenRoom(lessonId){
       C.answerSetV = C.pcV;
       C.pc.setRemoteDescription(d.answer).then(flushCands).catch(console.error);
     }
-    if (d.studentLeftAt && d.studentLeftAt > (d.studentJoinedAt||0)) stageMsg('الطالب طلع من الدرس.<small>يقدر يرجع بنفس الرابط، أو تنهين الدرس</small>');
+    if (d.studentLeftAt && d.studentLeftAt > (d.studentJoinedAt||0)) stageMsg('غادر الطالب الدرس.<small>يمكنه العودة بالرابط نفسه، أو يمكن إنهاء الدرس</small>');
   }));
   C.unsubs.push(onSnapshot(collection(db,'rooms',C.rid,'candidates'), snap => snap.docChanges().forEach(ch => {
     if (ch.type==='added'){ const d=ch.doc.data(); if (d.from==='s') onCand(d); }
@@ -1059,7 +1069,7 @@ async function teacherOpenRoom(lessonId){
 async function teacherOffer(){
   const v = Math.max(C.room.v||0, C.pcV) + 1;
   const pc = newPC(v, 't');
-  stageMsg('الطالب دخل… لحظة نوصّلكم');
+  stageMsg('دخل الطالب… جارٍ الاتصال');
   try {
     const off = await pc.createOffer(); await pc.setLocalDescription(off);
     await updateDoc(C.roomRef, { offer:{ type:off.type, sdp:off.sdp }, v, answer:null, answerV:null });
@@ -1077,10 +1087,10 @@ async function teacherConnected(){
 }
 async function teacherEnd(){
   if (!C.startAt){
-    if (!confirm('الطالب ما دخل للحين.\nتطلعين؟ (الدرس يظل مفتوح لين يدخل)')) return;
+    if (!confirm(`لم يدخل الطالب بعد.\n${G('هل تريد','هل تريدين')} الخروج؟ (يبقى الدرس مفتوحًا حتى يدخل)`)) return;
     cleanupCall(); return;
   }
-  if (!confirm('تنهين الدرس؟')) return;
+  if (!confirm(`${G('هل تريد','هل تريدين')} إنهاء الدرس؟`)) return;
   const end = Date.now();
   const minutes = Math.max(1, Math.round((end - C.startAt)/60000));
   const sessions = (C.sess && C.sess.n) || C.lesson.sessions || 1;
@@ -1093,7 +1103,7 @@ async function teacherEnd(){
   await stopRecording();
   cleanupCall();
   renderRecs();
-  toast(`انتهى الدرس ✅ ${sesWord(sessions)} = ${money(price)}` + (hadRec ? ' · التسجيل في الدفتر' : ''), 4500);
+  toast(`انتهى الدرس ✅ ${sesWord(sessions)} = ${money(price)}` + (hadRec ? ' · حُفظ التسجيل في الدفتر' : ''), 4500);
   if (sid) setTimeout(()=>progModal(sid, lid), 300);
 }
 
@@ -1103,26 +1113,26 @@ async function studentFlow(rid){
   C.role='s'; C.rid=rid; C.roomRef=doc(db,'rooms',rid);
   let s = null; try { s = await getDoc(C.roomRef); } catch {}
   show('student');
-  if (!s || !s.exists()){ $('stuBox').innerHTML = stuHead('الرابط ما يشتغل', 'تأكد إنك فتحت الرابط كامل مثل ما وصلك من المعلمة'); return; }
+  if (!s || !s.exists()){ $('stuBox').innerHTML = stuHead('الرابط غير صالح', 'تأكد من فتح الرابط كاملًا كما وصلك'); return; }
   const d = s.data(); C.room = d;
-  $('stuBox').innerHTML = stuHead(`أهلًا ${esc(d.studentName||'')} 🌿`, `درسك مع ${esc(d.teacherName||'المعلمة')}`)
-    + (d.status==='open' ? '' : '<div class="s-tip">المعلمة ما فتحت الدرس للحين — ادخل وانتظرها هنا 🌿</div>')
+  $('stuBox').innerHTML = stuHead(`أهلًا ${esc(d.studentName||'')} 🌿`, `درسك مع ${esc(d.teacherName||tTitle(d))}`)
+    + (d.status==='open' ? '' : `<div class="s-tip">لم ${d.teacherGender==='m'?'يفتح':'تفتح'} ${tTitle(d)} الدرس بعد — يمكنك الدخول والانتظار هنا 🌿</div>`)
     + `<button class="btn big block" id="joinBtn">🎥 دخول الدرس</button>
-       <p class="small muted" style="margin-top:12px">🔴 الدرس يتسجّل عند المعلمة · 📌 احفظ هذا الرابط، هو نفسه لكل دروسك</p>`;
+       <p class="small muted" style="margin-top:12px">🔴 يُسجَّل الدرس لدى ${tTitle(d)} · 📌 احفظ هذا الرابط، فهو نفسه لجميع دروسك</p>`;
   $('joinBtn').onclick = studentJoin;
 }
 async function studentJoin(){
   try { C.local = await getMedia(); } catch { return; }
   C.remoteFlip = false; C.seenOpen = C.room.status==='open';
-  openCallUI('درس مع ' + (C.room.teacherName || 'المعلمة'));
-  stageMsg('ننتظر المعلمة…<small>خلك في هذي الصفحة، الدرس يبدأ لحاله</small>');
+  openCallUI('درس مع ' + (C.room.teacherName || tTitle(C.room)));
+  stageMsg(`بانتظار ${tTitle(C.room)}…<small>ابقَ في هذه الصفحة، وسيبدأ الدرس تلقائيًّا</small>`);
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d = s.data()||{}; C.room = d;
     if (d.status!=='ended') C.seenOpen = true;
     if (d.status==='ended' && C.seenOpen){ studentEnded(); return; }
     C.startAt = d.startedAt || null;
     if (!!d.tFlip !== C.remoteFlip){ C.remoteFlip = !!d.tFlip; applyFlip(); }
-    if (d.phase==='break') stageMsg('☕ استراحة قصيرة…<small>الدرس يكمل بعد شوي</small>');
+    if (d.phase==='break') stageMsg('☕ استراحة قصيرة…<small>سيُستأنف الدرس بعد قليل</small>');
     else if (C.pc && C.pc.connectionState==='connected') stageMsg('');
     $('recBadge').classList.toggle('hidden', !d.recording);
     if (d.offer && d.v > C.joinV && d.v !== C.answeredV) studentAnswer(d);
@@ -1147,15 +1157,15 @@ async function studentAnswer(d){
 }
 function studentEnded(){
   cleanupCall(); show('student');
-  $('stuBox').innerHTML = stuHead('انتهى الدرس 🌿', 'جزاك الله خير، نشوفك الدرس الجاي إن شاء الله')
-    + '<div class="s-tip">📌 احفظ هذا الرابط — هو نفسه لكل دروسك</div>';
+  $('stuBox').innerHTML = stuHead('انتهى الدرس 🌿', 'جزاك الله خيرًا، نلقاك في الدرس القادم إن شاء الله')
+    + '<div class="s-tip">📌 احفظ هذا الرابط، فهو نفسه لجميع دروسك</div>';
 }
 async function studentLeave(){
-  if (!confirm('تبي تطلع من الدرس؟')) return;
+  if (!confirm('هل تريد الخروج من الدرس؟')) return;
   await updateDoc(C.roomRef, { studentLeftAt:Date.now() }).catch(()=>{});
   cleanupCall(); show('student');
-  $('stuBox').innerHTML = stuHead('طلعت من الدرس', 'تقدر ترجع في أي وقت قبل ما تنهيه المعلمة')
-    + '<button class="btn big block" onclick="location.reload()">↩ رجوع للدرس</button>';
+  $('stuBox').innerHTML = stuHead('خرجت من الدرس', `يمكنك العودة في أي وقت قبل أن ${C.room.teacherGender==='m'?'يُنهيه':'تُنهيه'} ${tTitle(C.room)}`)
+    + '<button class="btn big block" onclick="location.reload()">↩ العودة إلى الدرس</button>';
 }
 
 /* ============ رسم الصفحات ============ */
@@ -1163,19 +1173,19 @@ function render(){ if (!me) return; renderHome(); renderBook(); renderStats(); r
 
 function renderHome(){
   const nowM = monthKey(Date.now()), ms = statsOf(doneLessons().filter(l=>inMonth(l,nowM))), unAll = statsOf(doneLessons()).un;
-  $('hero').innerHTML = `<div class="hero-emb">${EMB_SVG}</div><div class="h-hi">السلام عليكم${settings.teacherName?` يا ${esc(settings.teacherName)}`:''} 🌿</div>
+  $('hero').innerHTML = `<div class="hero-emb">${EMB_SVG}</div><div class="h-hi">السلام عليكم يا ${settings.teacherName ? esc(settings.teacherName) : G('شيخ','شيخة')} 🌿</div>
     <div class="h-date">${new Date().toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
     <div class="h-stats">
       <div><b>${ms.n}</b><span>دروس هذا الشهر</span></div>
       <div><b>${money(ms.total)}</b><span>دخل هذا الشهر</span></div>
-      <div><b>${money(unAll)}</b><span>باقي ما انْدفع</span></div>
+      <div><b>${money(unAll)}</b><span>غير المدفوع</span></div>
     </div>`;
 
   const open = lessons.filter(l=>l.status==='waiting'||l.status==='live');
   $('liveCard').classList.toggle('hidden', !open.length);
   $('liveList').innerHTML = open.map(l=>`<div class="lv">
       <div class="grow"><b class="sname">${esc(lName(l))}</b>${noteTag(lStu(l))}
-        <div class="small"><span class="dot ${l.status==='live'?'':'wait'}"></span>${l.status==='live'?'الدرس شغّال':'ننتظر الطالب يدخل'}</div></div>
+        <div class="small"><span class="dot ${l.status==='live'?'':'wait'}"></span>${l.status==='live'?'الدرس جارٍ':'بانتظار دخول الطالب'}</div></div>
       <button class="btn gold" data-act="enter" data-id="${l.id}">🎥 دخول</button>
       <button class="btn soft sm" data-act="link" data-id="${l.id}">📲 الرابط</button>
       ${l.status==='live'
@@ -1193,14 +1203,14 @@ function renderHome(){
       <div class="ava" data-act="stu" data-id="${s.id}">${esc((s.name||'؟').trim().charAt(0))}</div>
       <div class="sinfo" data-act="stu" data-id="${s.id}">
         <div class="sname">${esc(s.name)}${noteTag(s)}</div>
-        <div class="sprog">📖 ${s.progress?esc(s.progress):'<span class="muted">ما انكتب وين وقف</span>'}</div>
-        <div class="smeta">${last?`آخر درس ${fDate(last)}`:'ما بدأ للحين'}${f?` · 🏠 ${esc(f.name)}`:''}${un?` · <span class="warn">باقي ${money(un)}</span>`:''}</div>
+        <div class="sprog">📖 ${s.progress?esc(s.progress):'<span class="muted">لم يُسجَّل موضع الوقوف</span>'}</div>
+        <div class="smeta">${last?`آخر درس ${fDate(last)}`:'لم يبدأ بعد'}${f?` · 🏠 ${esc(f.name)}`:''}${un?` · <span class="warn">متبقٍّ ${money(un)}</span>`:''}</div>
       </div>
       <div class="sacts">
-        <button class="btn ${op?'gold':''}" data-act="startFor" data-id="${s.id}">${op?'🎥 الدرس مفتوح':'📞 ابدئي الدرس'}</button>
-        <button class="btn sm soft" data-act="prog" data-id="${s.id}">✏️ وين وقف</button>
+        <button class="btn ${op?'gold':''}" data-act="startFor" data-id="${s.id}">${op?'🎥 الدرس مفتوح':'📞 بدء الدرس'}</button>
+        <button class="btn sm soft" data-act="prog" data-id="${s.id}">✏️ أين وقف</button>
       </div></div>`;
-  }).join('') || (q ? '<p class="empty">ما لقينا أحد بهذا الاسم</p>' : '<div class="empty"><b>👥</b>ما عندك طلاب للحين<br>اضغطي «＋ إضافة طالب» 👇</div>');
+  }).join('') || (q ? '<p class="empty">لا يوجد طالب بهذا الاسم</p>' : '<div class="empty"><b>👥</b>لا يوجد طلاب بعد<br>يمكن البدء بزر «＋ إضافة طالب» 👇</div>');
 }
 
 function renderBook(){
@@ -1213,7 +1223,7 @@ function renderBook(){
   const ms = statsOf(done);
   $('mSum').innerHTML = `<div><b>${lessonsWord(ms.n)}</b><span>${dur(ms.min)}</span></div>
     <div><b>${money(ms.total)}</b><span>الدخل</span></div>
-    <div><b class="${ms.un?'warn':''}">${money(ms.un)}</b><span>باقي ما انْدفع</span></div>`;
+    <div><b class="${ms.un?'warn':''}">${money(ms.un)}</b><span>غير المدفوع</span></div>`;
   $('lessonList').innerHTML = done.map(l=>{ const hasRec = recsCache.some(r=>r.lessonId===l.id); return `<div class="lrow">
     <div class="lmain" data-act="edit" data-id="${l.id}"><b>${esc(lName(l))}</b>${noteTag(lStu(l))}
       <div class="lmeta">${fDate(l.startedAt)} · ${fTime(l.startedAt)} · ${dur(l.minutes)}${l.sessions?` · ${sesWord(l.sessions)}`:''}</div>
@@ -1221,7 +1231,7 @@ function renderBook(){
     <div class="lside"><b class="lprice">${money(l.price)}</b>
       <button class="pill ${l.paid?'paid':'unpaid'}" data-act="paid" data-id="${l.id}">${l.paid?'مدفوع ✓':'غير مدفوع'}</button>
       ${hasRec?`<button class="btn sm gold" data-act="recs" data-id="${l.id}">🎬 التسجيل</button>`:''}</div></div>`; }).join('')
-    || '<div class="empty"><b>📒</b>ما فيه دروس في هذا الشهر</div>';
+    || '<div class="empty"><b>📒</b>لا توجد دروس في هذا الشهر</div>';
 }
 
 function renderStats(){
@@ -1232,7 +1242,7 @@ function renderStats(){
     <div class="stat"><b>${ms.n}</b><span>عدد الدروس</span></div>
     <div class="stat"><b>${dur(ms.min)}</b><span>مجموع الوقت</span></div>
     <div class="stat"><b>${money(ms.total)}</b><span>الدخل</span></div>
-    <div class="stat"><b class="${ms.un?'warn':''}">${money(ms.un)}</b><span>باقي ما انْدفع</span></div>`;
+    <div class="stat"><b class="${ms.un?'warn':''}">${money(ms.un)}</b><span>غير المدفوع</span></div>`;
 
   const cells = st => `<td>${st.n}</td><td>${dur(st.min)}</td><td>${money(st.total)}</td><td class="${st.un?'warn':''}">${money(st.un)}</td>`;
   const act = activeStudents();
@@ -1245,10 +1255,10 @@ function renderStats(){
   });
   act.filter(s=>!famById(s.familyId)).forEach(s=> html += rowS(s,false));
   const loose = monthDone.filter(l=>!l.studentId || !stuById(l.studentId));
-  if (loose.length) html += `<tr><td class="muted">طلاب محذوفين / قدام</td>${cells(statsOf(loose))}</tr>`;
-  $('stuBody').innerHTML = html || '<tr><td colspan="5" class="muted">ما فيه طلاب للحين</td></tr>';
+  if (loose.length) html += `<tr><td class="muted">طلاب محذوفون أو قدامى</td>${cells(statsOf(loose))}</tr>`;
+  $('stuBody').innerHTML = html || '<tr><td colspan="5" class="muted">لا يوجد طلاب بعد</td></tr>';
   const arch = students.filter(s=>s.archived).length;
-  $('archBtn').classList.toggle('hidden', !arch); $('archBtn').textContent = `📦 الطلاب اللي وقفوا (${arch})`;
+  $('archBtn').classList.toggle('hidden', !arch); $('archBtn').textContent = `📦 الطلاب المتوقفون (${arch})`;
 
   const all = doneLessons(), yearOf = l => new Date(l.startedAt||l.createdAt).getFullYear();
   const years = [...new Set([new Date().getFullYear(), ...all.map(yearOf)])].sort((a,b)=>b-a);
@@ -1263,7 +1273,7 @@ function renderStats(){
   $('yearBody').innerHTML = MONTHS.map((name,i)=>{
     const ml = yl.filter(l=>new Date(l.startedAt||l.createdAt).getMonth()===i); if (!ml.length) return '';
     return `<tr data-act="month" data-id="${Y}-${pad(i+1)}"><td><b>${name}</b></td>${cells(statsOf(ml))}</tr>`;
-  }).join('') || '<tr><td colspan="5" class="muted">ما فيه دروس في هذي السنة</td></tr>';
+  }).join('') || '<tr><td colspan="5" class="muted">لا توجد دروس في هذه السنة</td></tr>';
 }
 
 function refreshView(){
@@ -1280,23 +1290,23 @@ function studentModal(sid){
   const mo = statsOf(all.filter(l=>inMonth(l,monthKey(Date.now())))), at = statsOf(all);
   const f = famById(s.familyId), op = openLessonOf(sid);
   openModal(`<h2>${esc(s.name)}${noteTag(s)}</h2>
-    <p class="small muted">${f?`<a href="#" data-act="fam" data-id="${f.id}" style="color:var(--green)">🏠 ${esc(f.name)}</a> · `:''}سعر الحصة ${money(rateFor(s))}${s.archived?' · 📦 وقف عن الدروس':''}</p>
-    <div class="prog-box" data-act="prog" data-id="${s.id}">📖 وقف عند: <b>${s.progress?esc(s.progress):'ما انكتب'}</b> <span class="muted">✏️</span></div>
+    <p class="small muted">${f?`<a href="#" data-act="fam" data-id="${f.id}" style="color:var(--green)">🏠 ${esc(f.name)}</a> · `:''}سعر الحصة ${money(rateFor(s))}${s.archived?' · 📦 متوقف عن الدروس':''}</p>
+    <div class="prog-box" data-act="prog" data-id="${s.id}">📖 وقف عند: <b>${s.progress?esc(s.progress):'لم يُسجَّل'}</b> <span class="muted">✏️</span></div>
     <div class="stats">
       <div class="stat"><b>${lessonsWord(mo.n)}</b><span>هذا الشهر · ${money(mo.total)}</span></div>
-      <div class="stat"><b class="${at.un?'warn':''}">${money(at.un)}</b><span>باقي ما انْدفع</span></div>
+      <div class="stat"><b class="${at.un?'warn':''}">${money(at.un)}</b><span>غير المدفوع</span></div>
     </div>
-    ${s.archived?'':`<button class="btn ${op?'gold':''} big block" style="margin-top:14px" data-act="startFor" data-id="${s.id}">${op?'🎥 الدرس مفتوح — ادخلي':'📞 ابدئي الدرس'}</button>`}
+    ${s.archived?'':`<button class="btn ${op?'gold':''} big block" style="margin-top:14px" data-act="startFor" data-id="${s.id}">${op?'🎥 الدرس مفتوح — دخول':'📞 بدء الدرس'}</button>`}
     <div class="row" style="margin-top:10px">
-      ${s.roomId?`<button class="btn wa sm grow" data-act="sendLink" data-id="${s.id}">📲 أرسلي رابطه</button>`:''}
-      ${at.un?`<button class="btn sm grow" data-act="payStu" data-id="${s.id}">✓ دفع الباقي</button>`:''}
+      ${s.roomId?`<button class="btn wa sm grow" data-act="sendLink" data-id="${s.id}">📲 إرسال رابطه</button>`:''}
+      ${at.un?`<button class="btn sm grow" data-act="payStu" data-id="${s.id}">✓ تسجيل سداد المتبقي</button>`:''}
       <button class="btn soft sm grow" data-act="ai" data-id="${s.id}">🤖 المساعد</button>
       <button class="btn soft sm grow" data-act="editStu" data-id="${s.id}">✏️ تعديل</button>
     </div>
     <h3 style="margin:18px 0 4px;font-size:19px">دروسه (${at.n}) · المجموع ${money(at.total)}</h3>
     ${all.length ? all.slice(0,60).map(l=>`<div class="lrow"><div class="lmain" data-act="edit" data-id="${l.id}"><b style="font-size:16px">${fDate(l.startedAt)}</b>
         <div class="lmeta">${fTime(l.startedAt)} · ${dur(l.minutes)} · ${money(l.price)}</div>${l.notes?`<div class="lnote">${esc(l.notes)}</div>`:''}</div>
-      <button class="pill ${l.paid?'paid':'unpaid'}" data-act="paid" data-id="${l.id}">${l.paid?'مدفوع ✓':'غير مدفوع'}</button></div>`).join('') : '<p class="muted">ما فيه دروس للحين</p>'}
+      <button class="pill ${l.paid?'paid':'unpaid'}" data-act="paid" data-id="${l.id}">${l.paid?'مدفوع ✓':'غير مدفوع'}</button></div>`).join('') : '<p class="muted">لا توجد دروس بعد</p>'}
     <button class="btn plain block" style="margin-top:10px" data-act="close">إغلاق</button>`);
   view = { t:'stu', id:sid };
 }
@@ -1307,15 +1317,15 @@ function familyModal(fid){
   const all = doneLessons().filter(l=>kids.some(k=>k.id===l.studentId));
   const mo = statsOf(all.filter(l=>inMonth(l,monthKey(Date.now())))), at = statsOf(all);
   openModal(`<h2>🏠 ${esc(f.name)}</h2>
-    <p class="small muted">الإخوان يندفع لهم مع بعض</p>
+    <p class="small muted">تُحتسب رسوم الإخوة معًا</p>
     <div class="stats" style="margin-top:12px">
       <div class="stat"><b>${money(mo.total)}</b><span>هذا الشهر · ${lessonsWord(mo.n)}</span></div>
-      <div class="stat"><b class="${at.un?'warn':''}">${money(at.un)}</b><span>باقي على العائلة</span></div>
+      <div class="stat"><b class="${at.un?'warn':''}">${money(at.un)}</b><span>المتبقي على العائلة</span></div>
     </div>
-    <h3 style="margin:16px 0 4px;font-size:19px">الإخوان</h3>
+    <h3 style="margin:16px 0 4px;font-size:19px">الإخوة</h3>
     ${kids.map(k=>{ const a=statsOf(lessonsOf(k.id)); return `<div class="lrow" data-act="stu" data-id="${k.id}" style="cursor:pointer"><b class="grow">${esc(k.name)}${noteTag(k)}${k.archived?' 📦':''}</b>
-        <span class="small ${a.un?'warn':'muted'}">باقي ${money(a.un)}</span></div>`; }).join('') || '<p class="muted">ما فيه أحد في هذي العائلة</p>'}
-    ${at.un?`<button class="btn big block" style="margin-top:14px" data-act="payFam" data-id="${fid}">✓ العائلة دفعت الباقي (${money(at.un)})</button>`:''}
+        <span class="small ${a.un?'warn':'muted'}">المتبقي ${money(a.un)}</span></div>`; }).join('') || '<p class="muted">لا يوجد أحد في هذه العائلة</p>'}
+    ${at.un?`<button class="btn big block" style="margin-top:14px" data-act="payFam" data-id="${fid}">✓ سدّدت العائلة المتبقي (${money(at.un)})</button>`:''}
     <div class="acts"><button class="btn soft" data-act="renameFam" data-id="${fid}">تغيير الاسم</button><button class="btn plain" data-act="close">إغلاق</button></div>`);
   view = { t:'fam', id:fid };
 }
@@ -1326,14 +1336,14 @@ function studentForm(sid, after){
   const famOpts = [...families].sort(byName).map(f=>`<option value="${f.id}" ${s.familyId===f.id?'selected':''}>🏠 ${esc(f.name)}</option>`).join('');
   openModal(`<h2>${sid?'تعديل الطالب':'طالب جديد'}</h2>
     <label>الاسم</label><input id="fName" value="${esc(s.name)}" autocomplete="off">
-    <label>وصف يميّزه <span class="small">(اختياري — مفيد لو الاسم مكرر)</span></label><input id="fNote" value="${esc(s.note||'')}" placeholder="مثلاً: الصغير / من جدة">
+    <label>وصف يميّزه <span class="small">(اختياري — مفيد عند تكرار الاسم)</span></label><input id="fNote" value="${esc(s.note||'')}" placeholder="مثلًا: الصغير / من جدة">
     <p id="fDup" class="small warn hidden" style="margin-top:6px"></p>
-    <label>العائلة <span class="small">(للإخوان اللي يندفع لهم مع بعض)</span></label>
+    <label>العائلة <span class="small">(للإخوة الذين تُدفع رسومهم معًا)</span></label>
     <select id="fFam"><option value="">بدون عائلة</option>${famOpts}<option value="__new">＋ عائلة جديدة…</option></select>
-    <input id="fFamNew" class="hidden" style="margin-top:8px" placeholder="اسم العائلة، مثلاً: عائلة أم خالد">
-    <label>سعر الحصة له <span class="small">(اختياري)</span></label>
-    <input type="number" inputmode="decimal" id="fRate" min="0" step="0.5" value="${s.rate??''}" placeholder="فاضي = السعر العادي ${money(settings.sessionPrice)}">
-    ${sid?`<label class="check"><input type="checkbox" id="fArch" ${s.archived?'checked':''}> وقف عن الدروس <span class="small muted">(يختفي من القائمة ودروسه تظل)</span></label>`:''}
+    <input id="fFamNew" class="hidden" style="margin-top:8px" placeholder="اسم العائلة، مثلًا: عائلة أم خالد">
+    <label>سعر خاص للحصة <span class="small">(اختياري)</span></label>
+    <input type="number" inputmode="decimal" id="fRate" min="0" step="0.5" value="${s.rate??''}" placeholder="فارغ = السعر العام ${money(settings.sessionPrice)}">
+    ${sid?`<label class="check"><input type="checkbox" id="fArch" ${s.archived?'checked':''}> متوقف عن الدروس <span class="small muted">(يُخفى من القائمة وتبقى دروسه محفوظة)</span></label>`:''}
     <div class="acts"><button class="btn" id="fSave">حفظ</button><button class="btn soft" data-act="close">إلغاء</button></div>
     ${sid?'<button class="btn plain block" style="margin-top:12px;color:var(--red)" id="fDel">🗑 حذف الطالب</button>':''}`);
   const famSel = $('fFam');
@@ -1341,18 +1351,18 @@ function studentForm(sid, after){
   const dup = () => {
     const n = $('fName').value.trim(), el = $('fDup');
     const d = students.filter(x=>x.id!==sid && (x.name||'').trim()===n);
-    if (n && d.length){ el.textContent = `ℹ️ عندك ${d.length===1?'طالب ثاني':d.length+' طلاب'} بنفس الاسم — ${$('fNote').value.trim()?'الوصف يفرّق بينهم ✓':'اكتبي وصف عشان تفرّقين بينهم'}`; el.classList.remove('hidden'); }
+    if (n && d.length){ el.textContent = `ℹ️ يوجد ${d.length===1?'طالب آخر':d.length+' طلاب'} بالاسم نفسه — ${$('fNote').value.trim()?'الوصف يميّز بينهم ✓':'يُستحسن كتابة وصف للتمييز بينهم'}`; el.classList.remove('hidden'); }
     else el.classList.add('hidden');
   };
   $('fName').oninput = dup; $('fNote').oninput = dup; dup();
   if (!sid) setTimeout(()=>$('fName')?.focus(), 60);
   if (sid) $('fDel').onclick = async () => {
-    if (!confirm(`تحذفين «${s.name}»؟\nدروسه وفلوسه تظل محفوظة في الدفتر.`)) return;
-    try { await deleteDoc(tRef('students',sid)); closeModal(); toast('انحذف الطالب'); }
-    catch(e){ console.error(e); alert('ما انحذف — تأكدي من الإنترنت وجربي مرة ثانية'); }
+    if (!confirm(`حذف «${s.name}»؟\nتبقى دروسه ومبالغه محفوظة في الدفتر.`)) return;
+    try { await deleteDoc(tRef('students',sid)); closeModal(); toast('تم حذف الطالب'); }
+    catch(e){ console.error(e); alert('تعذّر الحذف — يُرجى التحقق من الاتصال والمحاولة مجددًا'); }
   };
   $('fSave').onclick = async () => {
-    const name = $('fName').value.trim(); if (!name){ $('fName').focus(); toast('اكتبي اسم الطالب'); return; }
+    const name = $('fName').value.trim(); if (!name){ $('fName').focus(); toast('يُرجى كتابة اسم الطالب'); return; }
     $('fSave').disabled = true;
     try {
       let familyId = famSel.value || null;
@@ -1366,51 +1376,51 @@ function studentForm(sid, after){
       if (sid) await updateDoc(tRef('students',sid), data);
       else id = (await addDoc(tCol('students'), { ...data, createdAt:Date.now() })).id;
       if (!stuById(id)) students.push({ id, ...data });
-      closeModal(); toast('انحفظ ✅');
+      closeModal(); toast('تم الحفظ ✅');
       if (after) after(id); else if (sid) studentModal(sid);
-    } catch(e){ console.error(e); alert('ما انحفظ — تأكدي من الإنترنت وجربي مرة ثانية'); $('fSave').disabled = false; }
+    } catch(e){ console.error(e); alert('تعذّر الحفظ — يُرجى التحقق من الاتصال والمحاولة مجددًا'); $('fSave').disabled = false; }
   };
 }
 
 function archivedModal(){
   const list = students.filter(s=>s.archived).sort(byName);
-  openModal(`<h2>📦 الطلاب اللي وقفوا</h2><p class="small muted">اضغطي على أي اسم، ومن «تعديل» تقدرين ترجعينه</p>
+  openModal(`<h2>📦 الطلاب المتوقفون</h2><p class="small muted">لإعادة طالب إلى القائمة: اختيار اسمه ثم «تعديل»</p>
     ${list.map(s=>{ const a=statsOf(lessonsOf(s.id)); return `<div class="lrow" style="cursor:pointer" data-act="stu" data-id="${s.id}"><b class="grow">${esc(s.name)}${noteTag(s)}</b><span class="small muted">${lessonsWord(a.n)} · ${money(a.total)}</span></div>`; }).join('')}
     <button class="btn plain block" style="margin-top:10px" data-act="close">إغلاق</button>`);
 }
 
 async function payAll(list, label){
   const un = list.filter(l=>!l.paid); if (!un.length) return;
-  if (!confirm(`${label} دفع ${money(sum(un,l=>l.price))}؟\n(${lessonsWord(un.length)})`)) return;
+  if (!confirm(`تأكيد سداد ${label} مبلغ ${money(sum(un,l=>l.price))}؟\n(${lessonsWord(un.length)})`)) return;
   await Promise.all(un.map(l=>updateDoc(tRef('lessons',l.id), { paid:true }))).catch(console.error);
-  toast('انسجّل الدفع ✅');
+  toast('تم تسجيل الدفع ✅');
 }
 
 function progModal(sid, lessonId){
   const s = stuById(sid); if (!s) return;
-  openModal(`<h2>📖 وين وقف ${esc(s.name)}؟</h2>
-    <p class="hint">${lessonId ? 'الدرس خلص ✅ اكتبي وين وصل اليوم والواجب' : 'اكتبي وين وصل الطالب'}</p>
-    <textarea id="pTxt" rows="4" placeholder="مثلاً: سورة البقرة آية ٢٥ — الواجب: مراجعة من ١ إلى ٢٥">${esc(s.progress||'')}</textarea>
-    <div class="acts"><button class="btn" id="pSave">حفظ</button><button class="btn soft" data-act="close">${lessonId?'بعدين':'إلغاء'}</button></div>`);
+  openModal(`<h2>📖 أين وقف ${esc(s.name)}؟</h2>
+    <p class="hint">${lessonId ? 'انتهى الدرس ✅ يُرجى تدوين ما وصل إليه اليوم والواجب' : 'تدوين ما وصل إليه الطالب'}</p>
+    <textarea id="pTxt" rows="4" placeholder="مثلًا: سورة البقرة آية ٢٥ — الواجب: مراجعة من ١ إلى ٢٥">${esc(s.progress||'')}</textarea>
+    <div class="acts"><button class="btn" id="pSave">حفظ</button><button class="btn soft" data-act="close">${lessonId?'لاحقًا':'إلغاء'}</button></div>`);
   setTimeout(()=>{ const t=$('pTxt'); if (t){ t.focus(); t.select(); } }, 60);
   $('pSave').onclick = async () => {
     const t = $('pTxt').value.trim();
     try {
       await updateDoc(tRef('students',sid), { progress:t, progressAt:Date.now() });
       if (lessonId) await updateDoc(tRef('lessons',lessonId), { notes:t });
-      closeModal(); toast('انحفظ ✅');
-    } catch(e){ console.error(e); alert('ما انحفظ — جربي مرة ثانية'); }
+      closeModal(); toast('تم الحفظ ✅');
+    } catch(e){ console.error(e); alert('تعذّر الحفظ — يُرجى المحاولة مجددًا'); }
   };
 }
 
 /* ============ الدروس ============ */
 function startFor(sid){ const op = openLessonOf(sid); op ? showLink(op.id) : createLessonFor(sid); }
 async function createLessonFor(sid){
-  const s = stuById(sid); if (!s){ toast('ما لقينا الطالب'); return; }
-  toast('لحظة…', 1200);
+  const s = stuById(sid); if (!s){ toast('لم يُعثر على الطالب'); return; }
+  toast('لحظات…', 1200);
   try {
     let roomId = s.roomId;
-    const base = { teacherUid:me.uid, teacherName:settings.teacherName||'', studentName:s.name, status:'open', startedAt:null, recording:false, phase:null };
+    const base = { teacherUid:me.uid, teacherName:settings.teacherName||'', teacherGender:settings.gender||'f', studentName:s.name, status:'open', startedAt:null, recording:false, phase:null };
     if (roomId){ try { await updateDoc(doc(db,'rooms',roomId), base); } catch { roomId = null; } }
     if (!roomId){
       const ref = doc(collection(db,'rooms')); roomId = ref.id;
@@ -1425,20 +1435,20 @@ async function createLessonFor(sid){
     await setDoc(lref, data);
     if (!lessons.some(l=>l.id===lref.id)) lessons.unshift({ id:lref.id, ...data });
     showLink(lref.id);
-  } catch(e){ console.error(e); alert('ما قدرنا نفتح الدرس — تأكدي من الإنترنت وجربي مرة ثانية'); }
+  } catch(e){ console.error(e); alert('تعذّر فتح الدرس — يُرجى التحقق من الاتصال والمحاولة مجددًا'); }
 }
 function sendStudentLink(sid){ const s = stuById(sid); if (s && s.roomId) window.open(waLink(s.name, linkFor(s.roomId)), '_blank'); }
 function showLink(id){
   const l = lessons.find(x=>x.id===id); if (!l) return;
   const name = lName(l), url = linkFor(l.roomId);
   openModal(`<h2>درس ${esc(name)}</h2>
-    <p class="step">١ — أرسلي الرابط للطالب</p>
-    <p class="hint" style="margin:0 0 8px">🔗 رابطه ثابت ما يتغيّر — إذا أرسلتيه له قبل، ما يحتاج</p>
+    <p class="step">١ — إرسال الرابط للطالب</p>
+    <p class="hint" style="margin:0 0 8px">🔗 الرابط ثابت لا يتغير، فلا حاجة لإرساله مرة أخرى إن سبق إرساله</p>
     <a class="btn wa big block" target="_blank" href="${waLink(name,url)}">📲 إرسال بالواتساب</a>
-    <button class="btn plain block" id="lCopy">أو انسخي الرابط</button>
-    <p class="step">٢ — ادخلي وانتظريه</p>
+    <button class="btn plain block" id="lCopy">أو نسخ الرابط</button>
+    <p class="step">٢ — الدخول وانتظار الطالب</p>
     <button class="btn gold big block" data-act="enter" data-id="${id}">🎥 دخول الدرس</button>
-    <button class="btn plain block" style="margin-top:8px" data-act="close">بعدين</button>`);
+    <button class="btn plain block" style="margin-top:8px" data-act="close">لاحقًا</button>`);
   $('lCopy').onclick = () => copy(url);
 }
 async function finishLesson(id){
@@ -1447,25 +1457,25 @@ async function finishLesson(id){
   const sessions = l.sessions || 1, sp = +(l.sessionPrice ?? l.rate ?? settings.sessionPrice) || 0;
   await updateDoc(tRef('lessons',id), { status:'done', endedAt:Date.now(), minutes, sessions, sessionPrice:sp, price:round2(sessions*sp) }).catch(console.error);
   if (l.roomId) updateDoc(doc(db,'rooms',l.roomId), { status:'ended', recording:false }).catch(()=>{});
-  toast('انضاف للدفتر — تأكدي من عدد الحصص');
+  toast('أُضيف إلى الدفتر — يُرجى التأكد من عدد الحصص');
   setTimeout(()=>editLesson(id), 400);
 }
 async function cancelLesson(id){
   const l = lessons.find(x=>x.id===id); if (!l) return;
-  if (l.status!=='waiting'){ alert('الدرس بدأ، فهو محفوظ في الدفتر وما ينحذف'); return; }
-  if (!confirm(`تلغين درس «${lName(l)}»؟ (ما دخل، فما ينحسب)`)) return;
+  if (l.status!=='waiting'){ alert('بدأ هذا الدرس، لذا فهو محفوظ في الدفتر ولا يمكن حذفه'); return; }
+  if (!confirm(`إلغاء درس «${lName(l)}»؟ (لم يدخل الطالب، فلن يُحتسب)`)) return;
   await deleteDoc(tRef('lessons',id)).catch(console.error);
   if (l.roomId) await updateDoc(doc(db,'rooms',l.roomId), { status:'ended' }).catch(()=>{});
-  closeModal(); toast('انلغى');
+  closeModal(); toast('تم الإلغاء');
 }
 function editLesson(id){
   const l = id ? lessons.find(x=>x.id===id) : { studentId:'', studentName:'', startedAt:Date.now(), minutes:+settings.sessionMin||45, sessions:1, sessionPrice:+settings.sessionPrice||0, notes:'', paid:false };
   if (!l) return;
   const act = students.filter(s=>!s.archived || s.id===l.studentId).sort(byName);
-  const opts = (l.studentId && stuById(l.studentId) ? '' : (id ? `<option value="">${esc(l.studentName)}</option>` : '<option value="">— اختاري —</option>'))
+  const opts = (l.studentId && stuById(l.studentId) ? '' : (id ? `<option value="">${esc(l.studentName)}</option>` : '<option value="">— اختيار الطالب —</option>'))
              + act.map(s=>`<option value="${s.id}" ${s.id===l.studentId?'selected':''}>${esc(sLabel(s))}</option>`).join('');
   const sp0 = l.sessionPrice ?? l.rate ?? rateFor(lStu(l));
-  openModal(`<h2>${id?'تعديل الدرس':'إضافة درس بيدك'}</h2>
+  openModal(`<h2>${id?'تعديل الدرس':'إضافة درس يدويًّا'}</h2>
     <label>الطالب</label><select id="eStu">${opts}</select>
     <label>التاريخ والوقت</label><input type="datetime-local" id="eStart" value="${toLocal(l.startedAt||l.createdAt)}">
     <div class="cols">
@@ -1473,17 +1483,17 @@ function editLesson(id){
       <div><label>سعر الحصة</label><input type="number" inputmode="decimal" id="eRate" min="0" step="0.5" value="${sp0}"></div>
     </div>
     <div class="prog-box" style="cursor:default;text-align:center;font-size:18px">المبلغ: <b id="ePrice"></b></div>
-    <label>المدة بالدقائق <span class="small">(للعلم بس)</span></label><input type="number" inputmode="numeric" id="eMin" min="0" value="${l.minutes||0}">
-    <label>ملاحظات (وين وصل، الواجب…)</label><textarea id="eNotes" rows="3">${esc(l.notes||'')}</textarea>
-    <label class="check"><input type="checkbox" id="ePaid" ${l.paid?'checked':''}> انْدفع</label>
-    <p class="small muted" style="margin-top:12px">🔒 الدروس محفوظة في الدفتر دايم — تنعدّل بس ما تنحذف.</p>
+    <label>المدة بالدقائق <span class="small">(للاطلاع فقط)</span></label><input type="number" inputmode="numeric" id="eMin" min="0" value="${l.minutes||0}">
+    <label>ملاحظات (ما وصل إليه، الواجب…)</label><textarea id="eNotes" rows="3">${esc(l.notes||'')}</textarea>
+    <label class="check"><input type="checkbox" id="ePaid" ${l.paid?'checked':''}> تم الدفع</label>
+    <p class="small muted" style="margin-top:12px">🔒 الدروس محفوظة في الدفتر دائمًا؛ يمكن تعديلها ولا يمكن حذفها.</p>
     <div class="acts"><button class="btn" id="eSave">حفظ</button><button class="btn soft" data-act="close">إلغاء</button></div>`);
   const upd = () => $('ePrice').textContent = money(round2((+$('eSes').value||0)*(+$('eRate').value||0)));
   upd(); $('eSes').oninput = upd; $('eRate').oninput = upd;
   if (!id) $('eStu').onchange = () => { const s=stuById($('eStu').value); if (s){ $('eRate').value = rateFor(s); upd(); } };
   $('eSave').onclick = async () => {
     const s = stuById($('eStu').value);
-    if (!id && !s){ toast('اختاري الطالب'); return; }
+    if (!id && !s){ toast('يُرجى اختيار الطالب'); return; }
     const start = new Date($('eStart').value).getTime() || Date.now();
     const minutes = Math.max(0, +$('eMin').value||0), sessions = Math.max(0, Math.round(+$('eSes').value||0)), sp = Math.max(0, +$('eRate').value||0);
     const data = { startedAt:start, endedAt:start+minutes*60000, minutes, sessions, sessionPrice:sp, rate:sp, price:round2(sessions*sp), notes:$('eNotes').value.trim(), paid:$('ePaid').checked, status:'done' };
@@ -1491,8 +1501,8 @@ function editLesson(id){
     try {
       if (id) await updateDoc(tRef('lessons',id), data);
       else await addDoc(tCol('lessons'), { ...data, roomId:null, createdAt:Date.now() });
-      closeModal(); toast('انحفظ ✅');
-    } catch(e){ console.error(e); alert('ما انحفظ — جربي مرة ثانية'); }
+      closeModal(); toast('تم الحفظ ✅');
+    } catch(e){ console.error(e); alert('تعذّر الحفظ — يُرجى المحاولة مجددًا'); }
   };
 }
 
@@ -1548,7 +1558,7 @@ function saveSettings(patch){
   clearTimeout(setT);
   setT = setTimeout(async () => {
     const p = pendingSet; pendingSet = {};
-    try { await setDoc(doc(db,'teachers',me.uid), p, { merge:true }); toast('انحفظ ✓', 1200); } catch(e){ console.error(e); toast('ما انحفظ — تأكدي من الإنترنت'); }
+    try { await setDoc(doc(db,'teachers',me.uid), p, { merge:true }); toast('تم الحفظ ✓', 1200); } catch(e){ console.error(e); toast('تعذّر الحفظ — يُرجى التحقق من الاتصال'); }
   }, 600);
   $('who').textContent = settings.teacherName || me?.email || '';
   renderSettings(); renderHome();
@@ -1560,6 +1570,8 @@ function renderSettings(){
   $('pName').textContent = nm || 'بدون اسم';
   $('pMail').textContent = me.email || '';
   if (document.activeElement !== $('setName')) $('setName').value = nm;
+  $('setName').placeholder = G('الشيخ …','الشيخة …');
+  $('segGender').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===settings.gender));
   $('vMin').textContent = `${settings.sessionMin||45} د`;
   $('vPrice').textContent = money(settings.sessionPrice ?? 5);
   const cur = settings.currency || '$';
@@ -1573,6 +1585,7 @@ $('setName').addEventListener('change', () => saveSettings({ teacherName:$('setN
 $('setName').addEventListener('keydown', e => { if (e.key==='Enter') $('setName').blur(); });
 $('setCur').onchange = () => saveSettings({ currency:$('setCur').value });
 $('segTheme').onclick = e => { const b=e.target.closest('[data-v]'); if (!b) return; try { localStorage.setItem('halaqa_theme', b.dataset.v); } catch {} applyTheme(); renderSettings(); };
+$('segGender').onclick = e => { const b=e.target.closest('[data-v]'); if (b){ saveSettings({ gender:b.dataset.v }); render(); } };
 $('segRec').onclick = e => { const b=e.target.closest('[data-v]'); if (b) saveSettings({ recMode:b.dataset.v }); };
 document.querySelector('[data-tab=settings]').addEventListener('click', e => {
   const b = e.target.closest('[data-stp]'); if (!b) return;
@@ -1581,20 +1594,20 @@ document.querySelector('[data-tab=settings]').addEventListener('click', e => {
   else saveSettings({ sessionPrice: Math.max(0, round2((+settings.sessionPrice||0) + d)) });
 });
 $('rTour').onclick = () => onboard(1);
-$('rArch').onclick = () => { if (students.some(s=>s.archived)) archivedModal(); else toast('ما فيه طلاب موقفين'); };
+$('rArch').onclick = () => { if (students.some(s=>s.archived)) archivedModal(); else toast('لا يوجد طلاب متوقفون'); };
 $('rCsv').onclick = () => exportCSV(true);
-$('rOut').onclick = () => { if (confirm('تسجلين خروج؟')) signOut(auth); };
+$('rOut').onclick = () => { if (confirm('تسجيل الخروج؟')) signOut(auth); };
 $('rDel').onclick = deleteAccount;
 
 /* ============ حذف الحساب ============ */
 async function delInBatches(refs){ for (let i=0;i<refs.length;i+=400){ const b = writeBatch(db); refs.slice(i,i+400).forEach(r=>b.delete(r)); await b.commit(); } }
 async function deleteAccount(){
-  if (!confirm('تحذفين حسابك نهائيًا؟\n\nكل الطلاب والدروس والفلوس والتسجيلات تنحذف، وما ترجع أبد.')) return;
-  const w = prompt('للتأكيد اكتبي كلمة:  حذف');
-  if ((w||'').trim() !== 'حذف'){ toast('ما انحذف شي 🌿'); return; }
+  if (!confirm('حذف الحساب نهائيًّا؟\n\nسيُحذف جميع الطلاب والدروس والمبالغ والتسجيلات، ولا يمكن استرجاعها.')) return;
+  const w = prompt('للتأكيد، يُرجى كتابة كلمة:  حذف');
+  if ((w||'').trim() !== 'حذف'){ toast('لم يُحذف شيء 🌿'); return; }
   try { await reauthenticateWithPopup(auth.currentUser, new GoogleAuthProvider()); }
-  catch(e){ console.error(e); toast('لازم تأكدين دخولك بـ Google عشان ينحذف الحساب'); return; }
-  openModal('<div class="busy"><div class="spin"></div><h2>جاري حذف الحساب…</h2><p class="muted">لا تسكّرين الصفحة</p></div>');
+  catch(e){ console.error(e); toast('يلزم تأكيد الدخول بحساب Google لإتمام الحذف'); return; }
+  openModal('<div class="busy"><div class="spin"></div><h2>جاري حذف الحساب…</h2><p class="muted">يُرجى عدم إغلاق الصفحة</p></div>');
   const uid = me.uid;
   try {
     await setDoc(doc(db,'teachers',uid), { deleting:true }, { merge:true });
@@ -1616,10 +1629,10 @@ async function deleteAccount(){
     try { indexedDB.deleteDatabase('halaqa-rec'); } catch {}
     lessons = []; students = []; families = []; recsCache = [];
     await deleteUser(auth.currentUser);
-    closeModal(); show('login'); toast('انحذف الحساب. الله يوفقك 🌿', 4000);
+    closeModal(); show('login'); toast('تم حذف الحساب. وفّقكم الله 🌿', 4000);
   } catch(e){
     console.error(e); closeModal();
-    alert('ما كمل الحذف — تأكدي من الإنترنت وجربي مرة ثانية.');
+    alert('لم يكتمل الحذف — يُرجى التحقق من الاتصال والمحاولة مجددًا.');
     location.reload();
   }
 }
@@ -1636,61 +1649,77 @@ function exportCSV(all){
 
 /* ============ الشرح لأول مرة ============ */
 const ONB = () => [
-  { ico:'🌿', t:'أهلًا وسهلًا', lead:'نجهّز حسابك في دقيقة', form:true },
-  { ico:'👥', t:'أضيفي طلابك', items:['من «طلابي» اضغطي «＋ إضافة طالب»','لو الاسم مكرر، اكتبي وصف يفرّق بينهم','الإخوان حطيهم في عائلة وحدة، وتنحسب فلوسهم مع بعض'] },
-  { ico:'📞', t:'ابدئي الدرس', items:['اضغطي «📞 ابدئي الدرس» جنب اسم الطالب','أرسلي له الرابط بالواتساب — رابطه ثابت ما يتغيّر','اضغطي «🎥 دخول الدرس» وانتظريه'] },
-  { ico:'⏱', t:'أثناء الدرس', items:[`بعد ${settings.sessionMin||45} دقيقة يطلع لك تنبيه`,'تختارين: حصة جديدة، دقائق مجانية، استراحة، أو إنهاء','«🔄 تبديل الكاميرا» عشان توري الطالب المصحف','الدرس يتسجّل تلقائي 🎬'] },
-  { ico:'📒', t:'بعد الدرس', items:['يسألك وين وقف الطالب، وينكتب عند اسمه','«الدفتر» يحسب الحصص والفلوس — اضغطي «غير مدفوع» لما يدفع','التسجيلات تنحذف بعد ٧ أيام — حمّلي اللي تبينه'] },
-  { ico:'🤖', t:'المساعد الذكي', items:['📝 يقترح واجب حسب وين وقف الطالب','💬 يكتب رسالة لطيفة للأهل','❓ يسوي أسئلة مراجعة','⚠️ راجعي أي آية أو حكم قبل ما ترسلينه'] },
+  { ico:'🌿', t:'أهلًا وسهلًا', lead:'لنُجهّز حسابك في دقيقة واحدة', form:true },
+  { ico:'👥', t:'إضافة الطلاب', items:['من قسم «طلابي» يُضاف الطالب بزر «＋ إضافة طالب»','عند تكرار الاسم، يُكتب وصف يميّز بين الطلاب','يُجمع الإخوة في عائلة واحدة لتُحتسب رسومهم معًا'] },
+  { ico:'📞', t:'بدء الدرس', items:['بزر «📞 بدء الدرس» بجوار اسم الطالب',`يُرسل الرابط إلى الطالب عبر واتساب، وهو رابط ثابت لا يتغير`,'ثم «🎥 دخول الدرس» وانتظار الطالب'] },
+  { ico:'⏱', t:'أثناء الدرس', items:[`بعد ${settings.sessionMin||45} دقيقة يظهر تنبيه`,'ويمكن الاختيار بين: حصة جديدة، أو دقائق مجانية، أو استراحة، أو إنهاء الدرس','زر «🔄 تبديل الكاميرا» لعرض المصحف على الطالب','يُسجَّل الدرس تلقائيًّا 🎬'] },
+  { ico:'📒', t:'بعد الدرس', items:['يُطلب تدوين موضع وقوف الطالب، فيُحفظ عند اسمه','يحسب «الدفتر» الحصص والمبالغ، ويُضغط على «غير مدفوع» عند السداد','تُحذف التسجيلات بعد ٧ أيام، فيُرجى تنزيل ما يلزم'] },
+  { ico:'🤖', t:'المساعد الذكي', items:['📝 يقترح واجبًا بحسب موضع وقوف الطالب','💬 يكتب رسالة لطيفة لولي الأمر','❓ يُعِدّ أسئلة مراجعة','⚠️ يُرجى التحقق من الآيات والأحكام قبل الإرسال'] },
 ];
 function onboard(i){
   const steps = ONB(), s = steps[i], last = i===steps.length-1;
   $('onbCard').innerHTML = `<div class="onb-ico">${s.ico}</div><h2>${s.t}</h2>
     ${s.lead?`<p class="muted">${s.lead}</p>`:''}
     ${s.form?`<div style="text-align:start">
-      <label>اسمك اللي يشوفه الطلاب</label><input id="oName" value="${esc(settings.teacherName||'')}" placeholder="مثلاً: الشيخة …">
+      <label>الصفة</label>
+      <div class="gpick"><button type="button" data-g="m" class="${settings.gender==='m'?'on':''}"><span>🧔🏻</span>شيخ</button><button type="button" data-g="f" class="${settings.gender==='f'?'on':''}"><span>🧕🏻</span>شيخة</button></div>
+      <label>الاسم الذي يظهر للطلاب</label><input id="oName" value="${esc(settings.teacherName||'')}" placeholder="${settings.gender==='m'?'مثلًا: الشيخ …':settings.gender==='f'?'مثلًا: الشيخة …':'مثلًا: الشيخ …  أو  الشيخة …'}">
       <div class="cols"><div><label>مدة الحصة (دقيقة)</label><input type="number" inputmode="numeric" id="oMin" min="1" value="${settings.sessionMin||45}"></div>
       <div><label>سعر الحصة (${esc(settings.currency||'$')})</label><input type="number" inputmode="decimal" id="oPrice" min="0" step="0.5" value="${settings.sessionPrice??5}"></div></div>
-      <p class="small muted" style="margin-top:8px">تقدرين تغيّرينها بعدين من ⚙️ الإعدادات تحت</p></div>`:''}
+      <p class="small muted" style="margin-top:8px">يمكن تعديلها لاحقًا من ⚙️ الإعدادات</p></div>`:''}
     ${s.items?`<div class="onb-list">${s.items.map(x=>`<div>${x}</div>`).join('')}</div>`:''}
     <div class="dots">${steps.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
     <div class="row">${i>0?'<button class="btn soft grow" id="oBack">رجوع</button>':''}<button class="btn ${last?'gold':''} grow" id="oNext" style="flex:2">${last?'تم ✓':'التالي'}</button></div>`;
   $('onb').classList.remove('hidden');
   if (i>0) $('oBack').onclick = () => onboard(i-1);
+  if (s.form) $('onbCard').querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+    settings.gender = b.dataset.g;
+    $('onbCard').querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on', x===b));
+    $('oName').placeholder = G('مثلًا: الشيخ …','مثلًا: الشيخة …');
+  });
   $('oNext').onclick = () => {
     if (s.form){
-      const name = $('oName').value.trim(); if (!name){ $('oName').focus(); toast('اكتبي اسمك 🌿'); return; }
+      if (!settings.gender){ toast('يُرجى اختيار: شيخ أو شيخة'); return; }
+      const name = $('oName').value.trim(); if (!name){ $('oName').focus(); toast('يُرجى كتابة الاسم 🌿'); return; }
       Object.assign(settings, { teacherName:name, sessionMin:Math.max(1, +$('oMin').value||45), sessionPrice:Math.max(0, +$('oPrice').value||0) });
-      setDoc(doc(db,'teachers',me.uid), { teacherName:settings.teacherName, sessionMin:settings.sessionMin, sessionPrice:settings.sessionPrice }, { merge:true }).catch(console.error);
+      setDoc(doc(db,'teachers',me.uid), { teacherName:settings.teacherName, gender:settings.gender, sessionMin:settings.sessionMin, sessionPrice:settings.sessionPrice }, { merge:true }).catch(console.error);
       $('who').textContent = settings.teacherName; renderSettings();
     }
     if (!last){ onboard(i+1); return; }
     settings.onboarded = true;
     setDoc(doc(db,'teachers',me.uid), { onboarded:true }, { merge:true }).catch(console.error);
     $('onb').classList.add('hidden'); render();
-    toast(`أهلًا ${settings.teacherName||''} 🌿 حسابك جاهز`);
+    toast(`أهلًا بك يا ${settings.teacherName||G('شيخ','شيخة')} 🌿 حسابك جاهز`); render();
   };
+}
+
+function askGender(){
+  openModal(`<div style="text-align:center"><div class="onb-ico">🌿</div><h2>مرحبًا بك</h2>
+    <p class="muted">لتظهر النصوص بالصيغة المناسبة، يُرجى الاختيار:</p>
+    <div class="gpick" style="margin-top:14px"><button type="button" data-g="m"><span>🧔🏻</span>شيخ</button><button type="button" data-g="f"><span>🧕🏻</span>شيخة</button></div>
+    <p class="small muted" style="margin-top:12px">يمكن تغييرها لاحقًا من الإعدادات</p></div>`);
+  $('modalBody').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { closeModal(); saveSettings({ gender:b.dataset.g }); render(); });
 }
 
 /* ============ المساعد الذكي ============ */
 async function askAI(prompt){
   if (!auth.currentUser) throw new Error('login');
   const tok = await auth.currentUser.getIdToken();
-  const r = await fetch(AI_URL, { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+tok }, body:JSON.stringify({ prompt }) });
+  const r = await fetch(AI_URL, { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+tok }, body:JSON.stringify({ prompt: prompt + '\n\n(اكتب الإجابة بالعربية الفصحى الواضحة.)' }) });
   const j = await r.json().catch(()=>({}));
   if (!r.ok) throw new Error(j.error || ('HTTP '+r.status));
   return j.text || '';
 }
 function stuContext(s){
   const ls = lessonsOf(s.id).sort((a,b)=>(b.startedAt||0)-(a.startedAt||0)).slice(0,8);
-  return `اسم الطالب: ${s.name}${s.note?` (${s.note})`:''}\nوين وقف آخر مرة: ${s.progress||'غير مكتوب'}\nآخر الدروس:\n${ls.map(l=>`- ${new Date(l.startedAt).toLocaleDateString(L)}: ${l.notes||'بدون ملاحظات'}`).join('\n') || '- لا يوجد'}`;
+  return `اسم الطالب: ${s.name}${s.note?` (${s.note})`:''}\nموضع الوقوف في آخر درس: ${s.progress||'غير مكتوب'}\nآخر الدروس:\n${ls.map(l=>`- ${new Date(l.startedAt).toLocaleDateString(L)}: ${l.notes||'بدون ملاحظات'}`).join('\n') || '- لا يوجد'}`;
 }
 const AI = { sid:'', msgs:[], busy:false };
 const AI_P = {
-  hw:     { label:'📝 اقترح واجب',  p: s => `${stuContext(s)}\n\nاقترح واجبًا مناسبًا للدرس الجاي (حفظ أو مراجعة أو تمرين) بناءً على وين وقف الطالب. نقاط قصيرة وواضحة.` },
-  parent: { label:'💬 رسالة للأهل', p: s => `${stuContext(s)}\n\nاكتب رسالة واتساب قصيرة ولطيفة لأهل الطالب من المعلمة ${settings.teacherName||''} عن تقدمه ووين وصل والواجب الجاي. بدون مبالغة.` },
+  hw:     { label:'📝 اقتراح واجب',  p: s => `${stuContext(s)}\n\nاقترح واجبًا مناسبًا للدرس القادم (حفظًا أو مراجعة أو تمرينًا) بناءً على موضع وقوف الطالب، في نقاط قصيرة وواضحة.` },
+  parent: { label:'💬 رسالة لولي الأمر', p: s => `${stuContext(s)}\n\nاكتب رسالة واتساب قصيرة ولطيفة إلى ولي أمر الطالب من ${G('الشيخ','الشيخة')} ${settings.teacherName||''} عن تقدّمه وما وصل إليه والواجب القادم، دون مبالغة.` },
   quiz:   { label:'❓ أسئلة مراجعة', p: s => `${stuContext(s)}\n\nاكتب ٥ أسئلة مراجعة قصيرة مناسبة لمستوى الطالب، ومع كل سؤال إجابته.` },
-  plan:   { label:'🗓 خطة الأسبوع', p: s => `${stuContext(s)}\n\nاكتب خطة أسبوع بسيطة للطالب (حفظ ومراجعة) يوم بيوم، بدون إثقال، تبدأ من وين وقف.` },
+  plan:   { label:'🗓 خطة الأسبوع', p: s => `${stuContext(s)}\n\nاكتب خطة أسبوع بسيطة للطالب (حفظ ومراجعة) يومًا بيوم، دون إثقال، تبدأ من موضع وقوفه.` },
 };
 function renderAIChips(){
   const act = activeStudents();
@@ -1698,11 +1727,11 @@ function renderAIChips(){
   $('aiChips').innerHTML = `<button class="chip ${AI.sid?'':'on'}" data-aistu=""><i>✦</i>بدون طالب</button>`
     + act.map(s=>`<button class="chip ${AI.sid===s.id?'on':''}" data-aistu="${s.id}"><i>${esc((s.name||'؟').trim().charAt(0))}</i>${esc(s.name)}${s.note?` <span class="snote">${esc(s.note)}</span>`:''}</button>`).join('');
 }
-const AI_SUGS = ['اشرح المد المتصل لطفل بطريقة سهلة','قصة قصيرة عن الصدق لطفل','كيف أشجع طالب يمل بسرعة؟','أفكار ممتعة لمراجعة جزء عمّ','كلمة تشجيع لطالب ختم سورة'];
+const AI_SUGS = ['اشرح المد المتصل لطفل بطريقة سهلة','قصة قصيرة عن الصدق لطفل','كيف أشجّع طالبًا يملّ سريعًا؟','أفكار ممتعة لمراجعة جزء عمّ','كلمة تشجيع لطالب أتمّ حفظ سورة'];
 function renderAIChat(scroll){
   $('aiNew').classList.toggle('hidden', !AI.msgs.length);
   const nm = (settings.teacherName||'').trim();
-  $('aiHello').textContent = nm ? `أهلًا ${nm}، وش أساعدك فيه؟` : 'وش أساعدك فيه اليوم؟';
+  $('aiHello').textContent = nm ? `أهلًا ${nm}، كيف أساعدك اليوم؟` : 'كيف أساعدك اليوم؟';
   $('aiSugs').classList.toggle('hidden', AI.msgs.length > 0);
   if (!AI.msgs.length) $('aiSugs').innerHTML = AI_SUGS.map(q=>`<button class="chip" data-sug="${esc(q)}">✨ ${esc(q)}</button>`).join('');
   $('aiChat').innerHTML = AI.msgs.map((m,i)=> m.who==='me'
@@ -1717,10 +1746,10 @@ async function aiRun(label, prompt){
   AI.msgs.push({ who:'me', text:label });
   const m = { who:'ai', text:'', pending:true }; AI.msgs.push(m);
   renderAIChat(true);
-  try { m.text = (await askAI(prompt)) || 'ما وصل رد، جربي مرة ثانية'; }
+  try { m.text = (await askAI(prompt)) || 'لم يصل رد، يُرجى المحاولة مجددًا'; }
   catch(e){
     console.error(e); m.err = true;
-    m.text = /quota|429|RESOURCE_EXHAUSTED/i.test(e.message) ? 'المساعد تعبان شوي ⏳ جربي بعد دقيقة' : /401|403|login|token/i.test(e.message) ? 'سجّلي خروج ودخول مرة ثانية وجربي 🔐' : 'ما اشتغل المساعد — تأكدي من الإنترنت وجربي مرة ثانية';
+    m.text = /quota|429|RESOURCE_EXHAUSTED/i.test(e.message) ? 'المساعد مشغول حاليًّا ⏳ يُرجى المحاولة بعد دقيقة' : /401|403|login|token/i.test(e.message) ? 'يُرجى تسجيل الخروج ثم الدخول مجددًا 🔐' : 'تعذّر تشغيل المساعد — يُرجى التحقق من الاتصال والمحاولة مجددًا';
   }
   m.pending = false; AI.busy = false; $('aiSend').disabled = false;
   renderAIChat(true);
@@ -1729,11 +1758,11 @@ $('aiChips').addEventListener('click', e => { const c = e.target.closest('[data-
 $('aiTiles').addEventListener('click', e => {
   const t = e.target.closest('[data-ai]'); if (!t) return;
   const s = stuById(AI.sid);
-  if (!s){ toast('اختاري الطالب أول 👆'); $('aiChips').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+  if (!s){ toast('يُرجى اختيار الطالب أولًا 👆'); $('aiChips').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
   const P = AI_P[t.dataset.ai]; aiRun(`${P.label} — ${s.name}`, P.p(s));
 });
 const sendQ = () => { const q = $('aiQ').value.trim(); if (!q){ $('aiQ').focus(); return; } const s = stuById(AI.sid);
-  $('aiQ').value = ''; $('aiQ').style.height = ''; aiRun(q, (s ? stuContext(s) + '\n\n' : '') + 'سؤال المعلمة: ' + q); };
+  $('aiQ').value = ''; $('aiQ').style.height = ''; aiRun(q, (s ? stuContext(s) + '\n\n' : '') + `سؤال ${G('الشيخ','الشيخة')}: ` + q); };
 $('aiSend').onclick = sendQ;
 $('aiSugs').addEventListener('click', e => { const c = e.target.closest('[data-sug]'); if (!c) return; $('aiQ').value = c.dataset.sug; sendQ(); });
 $('aiQ').addEventListener('input', () => { const t=$('aiQ'); t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'; });
@@ -1751,10 +1780,10 @@ document.addEventListener('click', e => {
     link: () => showLink(id),
     del: () => cancelLesson(id),
     edit: () => editLesson(id),
-    finish: () => { if (confirm('تنهين هذا الدرس وينكتب في الدفتر؟')) finishLesson(id); },
+    finish: () => { if (confirm('إنهاء هذا الدرس وتسجيله في الدفتر؟')) finishLesson(id); },
     month: () => { curMonth = id; showTab('book'); renderBook(); renderStats(); },
-    play: () => playRec(id).catch(err=>{ console.error(err); toast('ما اشتغل التسجيل'); }),
-    dl: () => downloadRec(id).catch(err=>{ console.error(err); toast('ما قدرنا نحمّل التسجيل'); }),
+    play: () => playRec(id).catch(err=>{ console.error(err); toast('تعذّر تشغيل التسجيل'); }),
+    dl: () => downloadRec(id).catch(err=>{ console.error(err); toast('تعذّر تنزيل التسجيل'); }),
     delrec: () => deleteRec(id),
     recs: () => openModal(`<h2>تسجيل الدرس</h2>${recsCache.filter(r=>r.lessonId===id).map(recRow).join('')}<button class="btn plain block" style="margin-top:10px" data-act="close">إغلاق</button>`),
     paid: () => { const l=lessons.find(x=>x.id===id); if (l) updateDoc(tRef('lessons',id), { paid:!l.paid }).catch(console.error); },
@@ -1809,7 +1838,7 @@ $('yearIn').onchange = renderStats;
 $('stuSearch').oninput = renderHome;
 $('mPrev').onclick = () => { curMonth = shiftMonth(curMonth,-1); renderBook(); renderStats(); };
 $('mNext').onclick = () => { if (curMonth < monthKey(Date.now())){ curMonth = shiftMonth(curMonth,1); renderBook(); renderStats(); } };
-$('loginBtn').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e=>{ if (!/popup-closed|cancelled/.test(e.code||'')) alert('ما تم الدخول — جربي مرة ثانية'); });
+$('loginBtn').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e=>{ if (!/popup-closed|cancelled/.test(e.code||'')) alert('تعذّر تسجيل الدخول — يُرجى المحاولة مجددًا'); });
 
 /* ============ البداية ============ */
 const roomParam = new URLSearchParams(location.search).get('room');
@@ -1832,10 +1861,11 @@ else {
     $('who').textContent = settings.teacherName || u.email;
     show('dash'); render(); requestAnimationFrame(()=>{ moveInd(); freshen('stuList'); startStars(); });
     if (!settings.onboarded) setTimeout(()=>onboard(0), 400);
+    else if (!settings.gender) setTimeout(askGender, 600);
     try { navigator.storage?.persist?.(); } catch {}
     purgeOld().then(renderRecs);
     if (!window._purgeT) window._purgeT = setInterval(()=>purgeOld().then(renderRecs), 3600e3);
-    const err = e => { console.error(e); toast('ما قدرنا نقرأ الدفتر — تأكدي من الإنترنت'); };
+    const err = e => { console.error(e); toast('تعذّرت قراءة الدفتر — يُرجى التحقق من الاتصال'); };
     const live = () => { render(); refreshView(); };
     authUnsubs.push(onSnapshot(query(tCol('lessons'), orderBy('createdAt','desc')), snap => { lessons = snap.docs.map(d=>({ id:d.id, ...d.data() })); live(); }, err));
     authUnsubs.push(onSnapshot(tCol('students'), snap => { students = snap.docs.map(d=>({ id:d.id, ...d.data() })); live(); }, err));
