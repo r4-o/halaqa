@@ -57,7 +57,7 @@ button.pill{border:0}
 @keyframes blink{50%{opacity:.2}}
 .stage{flex:1;position:relative;overflow:hidden}
 #remoteV{width:100%;height:100%;object-fit:contain;background:#000}
-#localV{position:absolute;bottom:14px;left:14px;width:28%;max-width:200px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:#222;transform:scaleX(-1)}
+#localV{position:absolute;bottom:14px;left:14px;width:28%;max-width:200px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:#222}
 .stage-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:20px;font-size:18px;line-height:1.7;pointer-events:none;background:rgba(15,23,19,.6)}
 .controls{display:flex;justify-content:center;gap:10px;padding:14px;flex-wrap:wrap;background:rgba(0,0,0,.4)}
 .controls button{background:#2a3a32;color:#fff;min-width:64px}
@@ -67,6 +67,24 @@ button.pill{border:0}
 .modal>.card{max-width:440px;width:100%;max-height:90vh;overflow:auto}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1f2a24;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;font-size:14px;max-width:90vw;text-align:center}
 .linkbox{direction:ltr;font-size:13px;background:#f3efe6;padding:10px;border-radius:8px;word-break:break-all;text-align:left;margin:10px 0}
+body{font-size:17px}
+.btn{font-size:17px}
+.btn.sm{font-size:15px;padding:8px 12px}
+label{font-size:15px}
+.card h2{font-size:21px}
+.hint{color:var(--muted);font-size:15px;margin:-4px 0 12px}
+.big-btn{display:block;width:100%;padding:16px;font-size:19px;margin-top:10px;text-align:center;text-decoration:none;border-radius:14px}
+.btn.wa{background:#25D366;color:#fff}
+.stu-grid{display:grid;gap:10px}
+.scard,.lcard{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.lcard{margin-bottom:8px}
+.sname{font-size:20px}
+.btn.call{font-size:18px;padding:14px 20px}
+.sumline{font-size:18px;background:#f3efe6;border-radius:12px;padding:12px 14px;margin-bottom:12px;line-height:1.8}
+details.more summary{font-size:19px;font-weight:700;cursor:pointer}
+.sub{font-size:16px;margin:16px 0 8px}
+.step{font-size:18px;font-weight:700;margin-top:16px}
+.controls button{font-size:17px;padding:14px 18px}
 </style>
 </head>
 <body>
@@ -85,64 +103,53 @@ button.pill{border:0}
 <!-- لوحة المعلمة -->
 <div id="dash" class="hidden">
   <header class="top">
-    <div class="logo">حلقة<small>دفتر الدروس</small></div>
-    <div class="row"><span id="who" style="font-size:13px;opacity:.85"></span><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="logoutBtn">خروج</button></div>
+    <div class="logo">حلقة 🌿</div>
+    <div class="row"><span id="who" style="font-size:14px;opacity:.9"></span><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="settingsBtn">⚙️ الإعدادات</button><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="logoutBtn">خروج</button></div>
   </header>
   <div class="wrap">
-    <div class="card"><div class="row">
-      <button class="btn gold grow" id="newBtn" style="padding:14px;font-size:17px">＋ درس جديد (إرسال رابط)</button>
-      <button class="btn ghost" id="settingsBtn">⚙️ الإعدادات</button>
-    </div></div>
+    <div class="card hidden" id="waitCard"><h2>🔴 دروس مفتوحة الآن</h2><div id="waitList"></div></div>
 
-    <div class="card hidden" id="waitCard"><h2>دروس مفتوحة</h2><div id="waitList"></div></div>
+    <div class="card">
+      <h2>👥 طلابي</h2>
+      <p class="hint">لبدء درس: اضغطي <b>«📞 ابدئي الدرس»</b> جنب اسم الطالب</p>
+      <div id="stuCards" class="stu-grid"></div>
+      <button class="btn ghost big-btn" id="addStuBtn">＋ إضافة طالب جديد</button>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">📒 دفتر الدروس</h2><input type="month" id="monthIn" style="width:auto"></div>
+      <div id="sumLine" class="sumline"></div>
+      <div id="lessonCards"></div>
+      <p class="muted hidden" id="emptyMsg" style="text-align:center;padding:16px">ما فيه دروس في هذا الشهر</p>
+    </div>
 
     <div class="card hidden" id="recCard">
-      <div class="row" style="margin-bottom:6px"><h2 class="grow" style="margin:0">🎬 تسجيلات الحلقات</h2><span class="muted" id="recUsage" style="font-size:12.5px"></span></div>
-      <p class="muted" style="font-size:12.5px;margin-bottom:4px">كل تسجيل ينحذف تلقائيًا بعد ٧ أيام — حمّلي الحلقة إذا تبين تحتفظين فيها.</p>
+      <div class="row" style="margin-bottom:6px"><h2 class="grow" style="margin:0">🎬 تسجيلات الحلقات</h2><span class="muted" id="recUsage" style="font-size:13px"></span></div>
+      <p class="hint">كل تسجيل ينحذف تلقائيًا بعد ٧ أيام — حمّلي الحلقة إذا تبين تحتفظين فيها.</p>
       <div id="recList"></div>
     </div>
 
-    <div class="card">
-      <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">ملخص الشهر</h2><input type="month" id="monthIn" style="width:auto"></div>
-      <div class="stats" id="stats"></div>
-    </div>
-
-    <div class="card">
-      <div class="row" style="margin-bottom:10px">
-        <div class="grow"><h2 style="margin:0">👥 الطلاب والعوائل</h2><div class="muted" style="font-size:12.5px">أرقام الشهر المختار — اضغطي على أي طالب أو عائلة لفتح قسمه</div></div>
-        <button class="btn sm ghost hidden" id="archBtn"></button>
-        <button class="btn sm" id="addStuBtn">＋ طالب</button>
-      </div>
+    <details class="card more">
+      <summary>📊 الحسابات والتقارير</summary>
+      <div class="stats" id="stats" style="margin-top:14px"></div>
+      <h3 class="sub">الطلاب والعوائل (الشهر المختار)</h3>
       <div class="tbl"><table>
         <thead><tr><th>الطالب</th><th>الدروس</th><th>الوقت</th><th>الدخل</th><th>غير مدفوع</th></tr></thead>
         <tbody id="stuBody"></tbody>
       </table></div>
-    </div>
-
-    <div class="card">
-      <div class="row" style="margin-bottom:10px">
-        <div class="grow"><h2 style="margin:0">📒 دفتر الدروس</h2><div class="muted" style="font-size:12.5px">🔒 خاص فيك ومحفوظ للأبد — ما ينحذف أبدًا، ويفتح من أي جهاز</div></div>
-        <input id="searchIn" placeholder="بحث باسم الطالب" style="width:170px">
-        <button class="btn sm ghost" id="addManualBtn">＋ درس يدوي</button>
-        <button class="btn sm ghost" id="csvBtn">تصدير الشهر</button>
-        <button class="btn sm ghost" id="csvAllBtn">تصدير كل الدفتر</button>
-      </div>
-      <div class="tbl"><table>
-        <thead><tr><th>التاريخ</th><th>الطالب</th><th>الوقت</th><th>المدة</th><th>المبلغ</th><th>الدفع</th><th>ملاحظات</th><th></th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table></div>
-      <p class="muted hidden" id="emptyMsg" style="text-align:center;padding:16px">ما فيه دروس في هذا الشهر</p>
-    </div>
-
-    <div class="card">
-      <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">📊 الدخل السنوي</h2><select id="yearIn" style="width:auto"></select></div>
+      <div class="row" style="margin:14px 0 4px"><h3 class="sub grow" style="margin:0">الدخل السنوي</h3><select id="yearIn" style="width:auto"></select></div>
       <div class="stats" id="yearStats"></div>
       <div class="tbl" style="margin-top:12px"><table>
         <thead><tr><th>الشهر</th><th>الدروس</th><th>الوقت</th><th>الدخل</th><th>غير مدفوع</th></tr></thead>
         <tbody id="yearBody"></tbody>
       </table></div>
-    </div>
-
+      <div class="row" style="margin-top:14px">
+        <button class="btn sm ghost" id="addManualBtn">＋ إضافة درس يدوي</button>
+        <button class="btn sm ghost" id="csvBtn">تصدير الشهر Excel</button>
+        <button class="btn sm ghost" id="csvAllBtn">تصدير كل الدفتر</button>
+        <button class="btn sm ghost hidden" id="archBtn"></button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -153,7 +160,7 @@ button.pill{border:0}
 <div id="call" class="hidden">
   <div class="call-top">
     <div><b id="callTitle"></b><span id="recBadge" class="rec hidden"><i></i>يتم التسجيل</span></div>
-    <div class="row"><button class="btn sm gold hidden" id="copyLinkBtn">نسخ رابط الطالب</button><div class="timer" id="timer">00:00:00</div></div>
+    <div class="row"><button class="btn sm gold hidden" id="copyLinkBtn">📲 إرسال الرابط للطالب</button><div class="timer" id="timer">00:00:00</div></div>
   </div>
   <div class="stage">
     <video id="remoteV" autoplay playsinline></video>
@@ -222,8 +229,8 @@ $('modal').addEventListener('click', e => { if (e.target.id==='modal') closeModa
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('تم النسخ ✅'); }catch{ prompt('انسخي الرابط:', t); } }
 
 let me = null;
-let settings = { teacherName:'', rate:0, currency:'€', recMode:'video' };
-const money = x => (Math.round((+x||0)*100)/100) + ' ' + (settings.currency||'');
+let settings = { teacherName:'', rate:0, currency:'$', recMode:'video', curV2:true };
+const money = x => { const n = Math.round((+x||0)*100)/100, c = settings.currency||''; return c==='$' ? '$' + n : n + ' ' + c; };
 let lessons = [];
 let currentDone = [];
 
@@ -305,22 +312,12 @@ async function deleteRec(id){
 }
 
 /* ====== التسجيل (يصير عند المعلمة وينحفظ في الموقع أول بأول) ====== */
-let rec=null, recMeta=null, writeChain=Promise.resolve(), actx=null, dest=null, remoteSrc=null, drawTimer=null, recIsAudio=false;
+let rec=null, recMeta=null, writeChain=Promise.resolve(), actx=null, dest=null, remoteSrc=null, drawTimer=null, recIsAudio=false, recVideoTrack=null;
 
 function connectRemoteAudio(){
   if (!actx || !C.remote || !C.remote.getAudioTracks().length) return;
   try { remoteSrc && remoteSrc.disconnect(); } catch {}
   try { remoteSrc = actx.createMediaStreamSource(C.remote); remoteSrc.connect(dest); } catch(e){ console.warn(e); }
-}
-function drawFrame(g){
-  const W=960, H=540; g.fillStyle='#0f1713'; g.fillRect(0,0,W,H);
-  const rv=$('remoteV'), lv=$('localV');
-  if (rv.videoWidth){ const r=Math.min(W/rv.videoWidth,H/rv.videoHeight), w=rv.videoWidth*r, h=rv.videoHeight*r; g.drawImage(rv,(W-w)/2,(H-h)/2,w,h); }
-  if (lv.videoWidth){ const w=200, h=w*lv.videoHeight/lv.videoWidth; g.drawImage(lv,W-w-12,H-h-12,w,h); }
-  g.fillStyle='rgba(0,0,0,.55)'; g.fillRect(0,0,W,36);
-  g.fillStyle='#fff'; g.font='bold 18px Tajawal, sans-serif';
-  g.textAlign='right'; g.fillText('درس: '+(C.lesson?.studentName||''), W-12, 24);
-  g.textAlign='left'; g.fillText(C.startAt ? clock(Date.now()-C.startAt) : '', 12, 24);
 }
 function startRecording(){
   if (rec || settings.recMode==='off' || typeof MediaRecorder==='undefined') return;
@@ -329,18 +326,16 @@ function startRecording(){
     dest = actx.createMediaStreamDestination();
     if (C.local.getAudioTracks().length) actx.createMediaStreamSource(C.local).connect(dest);
     connectRemoteAudio();
-    recIsAudio = settings.recMode==='audio';
-    let stream, types;
-    if (!recIsAudio){
-      const cv=document.createElement('canvas'); cv.width=960; cv.height=540; const g=cv.getContext('2d');
-      drawTimer=setInterval(()=>drawFrame(g), 1000/20);
-      stream=new MediaStream([...cv.captureStream(20).getVideoTracks(), ...dest.stream.getAudioTracks()]);
-      types=['video/webm;codecs=vp8,opus','video/webm','video/mp4'];
-    } else {
-      stream=dest.stream; types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];
+    recVideoTrack = null;
+    if (settings.recMode!=='audio'){
+      recVideoTrack = (C.remote && C.remote.getVideoTracks().find(t=>t.readyState==='live'))
+                   || (C.local && C.local.getVideoTracks().find(t=>t.readyState==='live')) || null;
     }
+    recIsAudio = !recVideoTrack;
+    const stream = new MediaStream([...(recVideoTrack?[recVideoTrack]:[]), ...dest.stream.getAudioTracks()]);
+    const types = recIsAudio ? ['audio/webm;codecs=opus','audio/webm','audio/mp4'] : ['video/webm;codecs=vp8,opus','video/webm','video/mp4'];
     const mimeType = types.find(t=>MediaRecorder.isTypeSupported(t)) || '';
-    rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond:700000, audioBitsPerSecond:64000 });
+    rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond:900000, audioBitsPerSecond:64000 });
     const ext = mimeType.includes('mp4') ? (recIsAudio?'m4a':'mp4') : 'webm';
     const meta = recMeta = { id:C.lessonId+'_'+Date.now(), lessonId:C.lessonId, studentName:C.lesson.studentName, startedAt:C.startAt,
       createdAt:Date.now(), mime:mimeType || (recIsAudio?'audio/webm':'video/webm'), ext, size:0, done:false, audio:recIsAudio };
@@ -430,7 +425,7 @@ function cleanupCall(){
 $('micBtn').onclick = () => { if(!C.local) return; const t=C.local.getAudioTracks(); t.forEach(x=>x.enabled=!x.enabled); $('micBtn').classList.toggle('off', t[0] && !t[0].enabled); };
 $('camBtn').onclick = () => { if(!C.local) return; const t=C.local.getVideoTracks(); t.forEach(x=>x.enabled=!x.enabled); $('camBtn').classList.toggle('off', t[0] && !t[0].enabled); };
 $('endBtn').onclick = () => C.role==='t' ? teacherEnd() : studentLeave();
-$('copyLinkBtn').onclick = () => copy(linkFor(C.rid));
+$('copyLinkBtn').onclick = () => window.open(waLink(C.lesson ? lName(C.lesson) : '', linkFor(C.rid)), '_blank');
 
 /* ====== المعلمة داخل المكالمة ====== */
 async function teacherOpenRoom(lessonId){
@@ -439,7 +434,7 @@ async function teacherOpenRoom(lessonId){
   try { C.local = await getMedia(); } catch { return; }
   openCallUI('درس: ' + lesson.studentName);
   $('copyLinkBtn').classList.remove('hidden');
-  stageMsg('بانتظار دخول <b>'+esc(lesson.studentName)+'</b>…<br><small>إذا ما أرسلتي الرابط، اضغطي "نسخ رابط الطالب"</small>');
+  stageMsg('بانتظار دخول <b>'+esc(lesson.studentName)+'</b>…<br><small>إذا ما أرسلتي الرابط، اضغطي "إرسال الرابط للطالب" فوق</small>');
   await updateDoc(C.roomRef, { status:'open', teacherName:settings.teacherName||'' }).catch(()=>{});
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d=s.data()||{}; C.room=d;
@@ -467,6 +462,7 @@ async function teacherConnected(){
     await updateDoc(doc(db,'teachers',me.uid,'lessons',C.lessonId), { startedAt:C.startAt, status:'live' }).catch(console.error);
   }
   updateDoc(C.roomRef, { startedAt:C.startAt, recording: settings.recMode!=='off' }).catch(()=>{});
+  if (rec && recVideoTrack && recVideoTrack.readyState==='ended') await stopRecording();
   startRecording();
 }
 async function teacherEnd(){
@@ -568,36 +564,38 @@ function refreshView(){
 function render(){
   const open = lessons.filter(l=>l.status==='waiting'||l.status==='live');
   $('waitCard').classList.toggle('hidden', !open.length);
-  $('waitList').innerHTML = open.map(l=>`<div class="wait-item">
-      <span class="pill ${l.status==='live'?'live':'wait'}">${l.status==='live'?'● شغّال':'بانتظار الطالب'}</span>
-      <b class="grow">${esc(lName(l))}${sNote(lStu(l))}</b>
-      <button class="btn sm" data-act="enter" data-id="${l.id}">دخول الغرفة</button>
-      <button class="btn sm ghost" data-act="link" data-id="${l.id}">الرابط</button>
+  $('waitList').innerHTML = open.map(l=>`<div class="lcard">
+      <div class="grow"><b class="sname">${esc(lName(l))}</b>${sNote(lStu(l))}<div><span class="pill ${l.status==='live'?'live':'wait'}">${l.status==='live'?'● الدرس شغّال':'بانتظار دخول الطالب'}</span></div></div>
+      <button class="btn gold" data-act="enter" data-id="${l.id}">🎥 دخول الدرس</button>
+      <button class="btn ghost" data-act="link" data-id="${l.id}">📲 الرابط</button>
       ${l.status==='live'
-        ? `<button class="btn sm gold" data-act="finish" data-id="${l.id}">إنهاء وتسجيل بالدفتر</button>`
+        ? `<button class="btn sm ghost" data-act="finish" data-id="${l.id}">إنهاء وتسجيل بالدفتر</button>`
         : `<button class="btn sm ghost" data-act="del" data-id="${l.id}">إلغاء</button>`}</div>`).join('');
 
-  const m = $('monthIn').value, q = $('searchIn').value.trim();
-  const done = doneLessons().filter(l=>inMonth(l,m)).sort((a,b)=>(b.startedAt||0)-(a.startedAt||0));
-  currentDone = done.filter(l=>!q || (lName(l)+' '+(lStu(l)?.note||'')+' '+(famById(l.familyId)?.name||'')).includes(q));
+  $('stuCards').innerHTML = students.filter(s=>!s.archived).sort(byName).map(s=>{ const f=famById(s.familyId); return `<div class="scard">
+      <div class="grow" data-act="stu" data-id="${s.id}" style="cursor:pointer"><b class="sname">${esc(s.name)}</b>${sNote(s)}${f?`<div class="muted" style="font-size:14px">🏠 ${esc(f.name)}</div>`:''}</div>
+      <button class="btn call" data-act="startFor" data-id="${s.id}">📞 ابدئي الدرس</button></div>`; }).join('')
+    || '<p class="muted" style="font-size:16px;padding:6px 0">ما فيه طلاب للحين — اضغطي «إضافة طالب جديد» 👇</p>';
 
+  const m = $('monthIn').value;
+  const done = doneLessons().filter(l=>inMonth(l,m)).sort((a,b)=>(b.startedAt||0)-(a.startedAt||0));
+  currentDone = done;
   const ms = statsOf(done);
+  $('sumLine').innerHTML = `هذا الشهر: <b>${lessonsWord(ms.n)}</b> · الدخل <b>${money(ms.total)}</b>${ms.un?` · <span style="color:#a0621a">باقي ما انْدفع <b>${money(ms.un)}</b></span>`:''}`;
   $('stats').innerHTML = `
     <div class="stat"><b>${ms.n}</b><span>عدد الدروس</span></div>
     <div class="stat"><b>${dur(ms.min)}</b><span>مجموع الوقت</span></div>
     <div class="stat"><b>${money(ms.total)}</b><span>الدخل</span></div>
     <div class="stat"><b style="color:#a0621a">${money(ms.un)}</b><span>غير مدفوع</span></div>`;
-
-  $('emptyMsg').classList.toggle('hidden', currentDone.length>0);
-  $('tbody').innerHTML = currentDone.map(l=>{ const s=lStu(l), f=famById(s?.familyId); return `<tr>
-    <td>${fDate(l.startedAt)}</td>
-    <td>${s?`<a href="#" data-act="stu" data-id="${s.id}" style="color:inherit"><b>${esc(s.name)}</b></a>`:`<b>${esc(lName(l))}</b>`}${sNote(s)}${f?`<div class="muted" style="font-size:12px">🏠 ${esc(f.name)}</div>`:''}</td>
-    <td style="white-space:nowrap">${fTime(l.startedAt)}${l.endedAt?' – '+fTime(l.endedAt):''}</td>
-    <td style="white-space:nowrap">${dur(l.minutes)}</td>
-    <td style="white-space:nowrap">${money(l.price)}</td>
-    <td><button class="pill ${l.paid?'paid':'unpaid'}" data-act="paid" data-id="${l.id}">${l.paid?'مدفوع ✓':'غير مدفوع'}</button></td>
-    <td class="notes">${esc(l.notes||'')}</td>
-    <td style="white-space:nowrap">${recsCache.some(r=>r.lessonId===l.id)?`<button class="btn sm gold" data-act="recs" data-id="${l.id}" title="تسجيل الحلقة">🎬</button> `:''}<button class="btn sm ghost" data-act="edit" data-id="${l.id}">تعديل</button></td></tr>`; }).join('');
+  $('emptyMsg').classList.toggle('hidden', done.length>0);
+  $('lessonCards').innerHTML = done.map(l=>{ const hasRec = recsCache.some(r=>r.lessonId===l.id); return `<div class="lcard">
+    <div class="grow"><b style="font-size:18px">${esc(lName(l))}</b>${sNote(lStu(l))}
+      <div class="muted" style="font-size:15px">${fDate(l.startedAt)} · ${fTime(l.startedAt)} · ${dur(l.minutes)}</div>
+      ${l.notes?`<div class="notes">${esc(l.notes)}</div>`:''}</div>
+    <b style="font-size:18px">${money(l.price)}</b>
+    <button class="pill ${l.paid?'paid':'unpaid'}" style="font-size:14px;padding:8px 12px" data-act="paid" data-id="${l.id}">${l.paid?'مدفوع ✓':'غير مدفوع'}</button>
+    ${hasRec?`<button class="btn sm gold" data-act="recs" data-id="${l.id}">🎬 الحلقة</button>`:''}
+    <button class="btn sm ghost" data-act="edit" data-id="${l.id}">تعديل</button></div>`; }).join('');
 
   // الطلاب والعوائل
   const active = students.filter(s=>!s.archived).sort(byName);
@@ -772,18 +770,21 @@ async function createLessonFor(sid){
     showLink(id, true);
   } catch(e){ console.error(e); alert('صار خطأ — تأكدي إن قواعد Firestore منسوخة صح'); }
 }
-function showLink(id, fresh){
+const waLink = (name, url) => 'https://wa.me/?text=' + encodeURIComponent(`السلام عليكم ${name} 🌿\nهذا رابط درسك، اضغط عليه وادخل:\n${url}`);
+function startFor(sid){
+  const ex = lessons.find(l=>l.status==='waiting' && l.studentId===sid);
+  if (ex) showLink(ex.id); else createLessonFor(sid);
+}
+function showLink(id){
   const l = lessons.find(x=>x.id===id); const name = l ? lName(l) : '';
   const url = linkFor(l?.roomId || id);
-  const msg = `السلام عليكم ${name} 🌿\nرابط درسك:\n${url}`;
-  openModal(`<h2>${fresh?'✅ جاهز! ':''}رابط درس ${esc(name)}</h2>
-    <div class="linkbox">${esc(url)}</div>
-    <div class="row">
-      <button class="btn grow" id="lCopy">نسخ الرابط</button>
-      <a class="btn gold grow" style="text-decoration:none;text-align:center;border-radius:12px;padding:10px 16px;font-weight:700" target="_blank" href="https://wa.me/?text=${encodeURIComponent(msg)}">إرسال واتساب</a>
-    </div>
-    <button class="btn ghost" style="width:100%;margin-top:10px" id="lEnter">ادخلي الغرفة الآن</button>
-    <button class="btn ghost" style="width:100%;margin-top:8px;border:0" data-act="close">إغلاق</button>`);
+  openModal(`<h2>درس ${esc(name)}</h2>
+    <p class="step">١- أرسلي الرابط للطالب</p>
+    <a class="btn wa big-btn" target="_blank" href="${waLink(name,url)}">📲 إرسال الرابط بالواتساب</a>
+    <button class="btn ghost big-btn" id="lCopy" style="font-size:16px;padding:12px">أو انسخي الرابط</button>
+    <p class="step">٢- ادخلي الدرس وانتظري الطالب</p>
+    <button class="btn gold big-btn" id="lEnter">🎥 دخول الدرس</button>
+    <button class="btn ghost" style="width:100%;margin-top:14px;border:0" data-act="close">إغلاق</button>`);
   $('lCopy').onclick = () => copy(url);
   $('lEnter').onclick = () => { closeModal(); teacherOpenRoom(id); };
 }
@@ -896,12 +897,11 @@ document.addEventListener('click', async e => {
   else if (act==='stu') studentModal(id);
   else if (act==='fam') familyModal(id);
   else if (act==='editStu') studentForm(id);
-  else if (act==='lessonFor') createLessonFor(id);
+  else if (act==='lessonFor' || act==='startFor') startFor(id);
   else if (act==='payStu'){ const s=stuById(id); payAll(lessonsOf(id), s?.name||'الطالب'); }
   else if (act==='payFam'){ const f=famById(id); const kids=students.filter(s=>s.familyId===id).map(s=>s.id); payAll(doneLessons().filter(l=>kids.includes(l.studentId)), f?.name||'العائلة'); }
   else if (act==='renameFam'){ const f=famById(id); const n=prompt('اسم العائلة الجديد:', f?.name||''); if (n && n.trim()) updateDoc(doc(db,'teachers',me.uid,'families',id), { name:n.trim() }).catch(console.error); }
 });
-$('newBtn').onclick = newLesson;
 $('settingsBtn').onclick = settingsModal;
 $('addManualBtn').onclick = () => editLesson(null);
 $('addStuBtn').onclick = () => studentForm(null, id => studentModal(id));
@@ -911,7 +911,6 @@ $('csvAllBtn').onclick = () => exportCSV(true);
 $('yearIn').onchange = render;
 $('monthIn').value = monthKey(Date.now());
 $('monthIn').onchange = render;
-$('searchIn').oninput = render;
 $('loginBtn').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e=>alert('ما تم الدخول: '+e.message));
 $('logoutBtn').onclick = () => signOut(auth);
 
@@ -926,7 +925,7 @@ else {
     me = u;
     try {
       const s = await getDoc(doc(db,'teachers',u.uid));
-      if (s.exists()) Object.assign(settings, s.data());
+      if (s.exists()){ Object.assign(settings, s.data()); if (!settings.curV2){ if (settings.currency==='€' || !settings.currency) settings.currency='$'; settings.curV2=true; setDoc(doc(db,'teachers',u.uid), { currency:settings.currency, curV2:true }, { merge:true }).catch(()=>{}); } }
       else { settings.teacherName = u.displayName || ''; await setDoc(doc(db,'teachers',u.uid), settings); }
     } catch(e){ console.error(e); }
     $('who').textContent = settings.teacherName || u.email;
