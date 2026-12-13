@@ -88,6 +88,7 @@ details.more summary{font-size:19px;font-weight:700;cursor:pointer}
 .sess-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffdf8;color:var(--ink);border-radius:18px;padding:20px;width:min(92vw,420px);z-index:60;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px}
 .sess-panel .sp-title{font-size:21px;font-weight:800;text-align:center;margin-bottom:4px;line-height:1.6}
 .sess-panel button{font-size:18px;padding:14px}
+.ai-out{white-space:pre-wrap;background:#f3efe6;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.9;max-height:45vh;overflow:auto}
 .prog{font-size:16px;margin:6px 0 4px;background:#f3efe6;border-radius:10px;padding:7px 10px;line-height:1.6}
 </style>
 </head>
@@ -108,7 +109,7 @@ details.more summary{font-size:19px;font-weight:700;cursor:pointer}
 <div id="dash" class="hidden">
   <header class="top">
     <div class="logo">حلقة 🌿</div>
-    <div class="row"><span id="who" style="font-size:14px;opacity:.9"></span><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="settingsBtn">⚙️ الإعدادات</button><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="logoutBtn">خروج</button></div>
+    <div class="row"><span id="who" style="font-size:14px;opacity:.9"></span><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="aiBtn">🤖 المساعد</button><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="settingsBtn">⚙️ الإعدادات</button><button class="btn sm ghost" style="color:#fff;border-color:#fff" id="logoutBtn">خروج</button></div>
   </header>
   <div class="wrap">
     <div class="card hidden" id="waitCard"><h2>🔴 دروس مفتوحة الآن</h2><div id="waitList"></div></div>
@@ -747,6 +748,7 @@ function studentModal(sid){
     <div class="row" style="margin-top:12px">
       ${s.archived?'':`<button class="btn gold grow" data-act="lessonFor" data-id="${s.id}">＋ درس جديد</button>`}
       ${at.un?`<button class="btn" data-act="payStu" data-id="${s.id}">دفع المتبقي ✓</button>`:''}
+      <button class="btn ghost" data-act="ai" data-id="${s.id}">🤖 المساعد</button>
       ${s.roomId?`<button class="btn wa" data-act="sendLink" data-id="${s.id}">📲 رابطه الثابت</button>`:''}
       <button class="btn ghost" data-act="editStu" data-id="${s.id}">تعديل</button>
     </div>
@@ -874,6 +876,64 @@ async function createLessonFor(sid){
   } catch(e){ console.error(e); alert('صار خطأ — تأكدي إن قواعد Firestore منسوخة صح'); }
 }
 function sendStudentLink(sid){ const s = stuById(sid); if (s && s.roomId) window.open(waLink(s.name, linkFor(s.roomId)), '_blank'); }
+/* ====== المساعد الذكي ====== */
+async function askAI(prompt){
+  const tok = await auth.currentUser.getIdToken();
+  const r = await fetch(settings.aiUrl, { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+tok }, body: JSON.stringify({ prompt }) });
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(j.error || ('HTTP '+r.status));
+  return j.text || '';
+}
+function stuContext(s){
+  if (!s) return '';
+  const ls = lessonsOf(s.id).sort((a,b)=>(b.startedAt||0)-(a.startedAt||0)).slice(0,8);
+  return `اسم الطالب: ${s.name}${s.note?` (${s.note})`:''}\nوين وقف آخر مرة: ${s.progress||'غير مكتوب'}\nآخر الدروس:\n${ls.map(l=>`- ${new Date(l.startedAt).toLocaleDateString(L)}: ${l.notes||'بدون ملاحظات'}`).join('\n') || '- لا يوجد دروس مسجلة'}`;
+}
+function aiModal(sid){
+  if (!settings.aiUrl){
+    openModal(`<h2>🤖 المساعد الذكي</h2><p style="font-size:17px;line-height:1.8">المساعد مو مفعّل للحين.<br>حطي «رابط المساعد الذكي» من ⚙️ الإعدادات.</p><button class="btn ghost big-btn" data-act="close">إغلاق</button>`);
+    return;
+  }
+  const act = students.filter(s=>!s.archived).sort(byName);
+  openModal(`<h2>🤖 المساعد الذكي</h2>
+    <label>الطالب (اختياري)</label>
+    <select id="aStu"><option value="">— بدون طالب —</option>${act.map(s=>`<option value="${s.id}" ${s.id===sid?'selected':''}>${esc(sLabel(s))}</option>`).join('')}</select>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="btn sm" data-ai="hw">📝 اقترح واجب</button>
+      <button class="btn sm" data-ai="parent">💬 رسالة للأهل</button>
+      <button class="btn sm" data-ai="quiz">❓ أسئلة مراجعة</button>
+    </div>
+    <label>أو اكتبي سؤالك</label>
+    <textarea id="aQ" rows="3" placeholder="مثلاً: اشرح قاعدة المد المتصل بطريقة سهلة لطفل"></textarea>
+    <button class="btn gold big-btn" id="aAsk">اسألي المساعد</button>
+    <div id="aOut" class="ai-out hidden"></div>
+    <div id="aBtns" class="row hidden" style="margin-top:10px"><button class="btn sm ghost" id="aCopy">📋 نسخ</button><button class="btn sm wa" id="aWa">📲 إرسال واتساب</button></div>
+    <p class="muted" style="font-size:13px;margin-top:10px">⚠️ المساعد ممكن يغلط — راجعي أي آية أو حكم قبل ما ترسلينه.</p>
+    <button class="btn ghost" style="width:100%;margin-top:8px;border:0" data-act="close">إغلاق</button>`);
+  const run = async (prompt) => {
+    const out = $('aOut'); out.classList.remove('hidden'); out.textContent = '⏳ لحظة… المساعد يكتب';
+    $('aBtns').classList.add('hidden');
+    try {
+      const t = await askAI(prompt);
+      out.textContent = t || 'ما وصل رد، جربي مرة ثانية';
+      if (t) $('aBtns').classList.remove('hidden');
+    } catch(e){
+      console.error(e);
+      out.textContent = /login/.test(e.message) ? 'لازم تكونين داخلة بحسابك 🔐' : /quota|429|RESOURCE_EXHAUSTED/i.test(e.message) ? 'المساعد وصل حده المجاني لهالحين — جربي بعد شوي ⏳' : 'صار خطأ في المساعد: ' + e.message;
+    }
+  };
+  const stu = () => stuById($('aStu').value);
+  const need = () => { const s = stu(); if (!s) toast('اختاري الطالب أول'); return s; };
+  const P = {
+    hw: s => `${stuContext(s)}\n\nاقترح واجبًا مناسبًا للدرس الجاي (حفظ أو مراجعة أو تمرين) بناءً على وين وقف الطالب. نقاط قصيرة وواضحة.`,
+    parent: s => `${stuContext(s)}\n\nاكتب رسالة واتساب قصيرة ولطيفة لأهل الطالب من المعلمة ${settings.teacherName||''} عن تقدمه ووين وصل والواجب الجاي. بدون مبالغة.`,
+    quiz: s => `${stuContext(s)}\n\nاكتب ٥ أسئلة مراجعة قصيرة مناسبة لمستوى الطالب، ومع كل سؤال إجابته.`,
+  };
+  $('modalBody').querySelectorAll('[data-ai]').forEach(b => b.onclick = () => { const s = need(); if (s) run(P[b.dataset.ai](s)); });
+  $('aAsk').onclick = () => { const q = $('aQ').value.trim(); if (!q){ $('aQ').focus(); return; } const s = stu(); run((s ? stuContext(s) + '\n\n' : '') + 'سؤال المعلمة: ' + q); };
+  $('aCopy').onclick = () => copy($('aOut').textContent);
+  $('aWa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent($('aOut').textContent), '_blank');
+}
 function progModal(sid, lessonId){
   const s = stuById(sid); if (!s) return;
   openModal(`<h2>📖 وين وقف ${esc(s.name)}؟</h2>
@@ -975,6 +1035,7 @@ function settingsModal(){
       <div class="grow"><label>سعر الحصة</label><input type="number" id="sPrice" min="0" step="0.5" value="${settings.sessionPrice??5}"></div>
       <div style="width:90px"><label>العملة</label><input id="sCur" value="${esc(settings.currency)}"></div>
     </div>
+    <label>رابط المساعد الذكي 🤖 (اختياري)</label><input id="sAi" dir="ltr" value="${esc(settings.aiUrl||'')}" placeholder="https://halaqa-ai.xxxx.workers.dev">
     <label>التسجيل</label>
     <select id="sRec">
       <option value="video" ${settings.recMode==='video'?'selected':''}>فيديو + صوت</option>
@@ -984,7 +1045,7 @@ function settingsModal(){
     <p class="muted" style="font-size:14px;margin-top:8px">لما تخلص مدة الحصة يطلع لك تنبيه: تكملين حصة ثانية، أو دقائق مجانية، أو استراحة، أو تنهين الدرس. السعر الجديد يطبق على الدروس الجاية، وتقدرين تحطين سعر خاص لأي طالب من قسمه. التسجيل ينحفظ في "تسجيلات الحلقات" وينحذف بعد ٧ أيام.</p>
     <div class="row" style="margin-top:16px"><button class="btn grow" id="sSave">حفظ</button><button class="btn ghost" data-act="close">إلغاء</button></div>`);
   $('sSave').onclick = async () => {
-    Object.assign(settings, { teacherName:$('sName').value.trim(), sessionMin:Math.max(1, +$('sMin').value||45), sessionPrice:Math.max(0, +$('sPrice').value||0), currency:$('sCur').value.trim()||'$', recMode:$('sRec').value });
+    Object.assign(settings, { teacherName:$('sName').value.trim(), sessionMin:Math.max(1, +$('sMin').value||45), sessionPrice:Math.max(0, +$('sPrice').value||0), currency:$('sCur').value.trim()||'$', recMode:$('sRec').value, aiUrl:$('sAi').value.trim() });
     await setDoc(doc(db,'teachers',me.uid), settings, { merge:true }).catch(console.error);
     closeModal(); render(); toast('تم الحفظ ✅');
   };
@@ -1020,6 +1081,7 @@ document.addEventListener('click', async e => {
   else if (act==='paid'){ const l=lessons.find(x=>x.id===id); if(l) updateDoc(doc(db,'teachers',me.uid,'lessons',id), { paid:!l.paid }).catch(console.error); }
   else if (act==='stu') studentModal(id);
   else if (act==='prog') progModal(id);
+  else if (act==='ai') aiModal(id);
   else if (act==='sendLink') sendStudentLink(id);
   else if (act==='fam') familyModal(id);
   else if (act==='editStu') studentForm(id);
@@ -1029,6 +1091,7 @@ document.addEventListener('click', async e => {
   else if (act==='renameFam'){ const f=famById(id); const n=prompt('اسم العائلة الجديد:', f?.name||''); if (n && n.trim()) updateDoc(doc(db,'teachers',me.uid,'families',id), { name:n.trim() }).catch(console.error); }
 });
 $('settingsBtn').onclick = settingsModal;
+$('aiBtn').onclick = () => aiModal('');
 $('addManualBtn').onclick = () => editLesson(null);
 $('addStuBtn').onclick = () => studentForm(null, id => studentModal(id));
 $('archBtn').onclick = archivedModal;
