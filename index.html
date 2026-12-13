@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حلقة">
 <title>حلقة — دروس القرآن والعربي</title>
 <script>(function(){try{var t=localStorage.getItem('halaqa_theme')||'auto';var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -413,6 +420,26 @@ button.srow:hover .chev{transform:translateX(-3px)}
 .ai-input{transition:border-color .3s,box-shadow .3s}
 .ai-input:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,138,62,.16),0 12px 30px rgba(20,40,30,.14)}
 
+/* شريط تنبيه دخول الطالب */
+.joinbar{position:fixed;top:calc(68px + env(safe-area-inset-top));left:0;right:0;margin:0 auto;z-index:46;width:min(94vw,520px);display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(12,52,39,.96),rgba(29,107,79,.96));color:#f3ead6;box-shadow:0 16px 40px rgba(0,0,0,.35);border:1px solid rgba(226,196,138,.35);animation:popIn .45s var(--spring) both}
+.joinbar b{color:var(--gold3);font-size:17px}
+.joinbar .small{opacity:.85}
+.jb-ico{font-size:26px;animation:ring 1.2s ease-in-out infinite}
+.jb-x{color:#f3ead6;opacity:.7;font-size:18px;padding:4px 6px}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(0)}}
+.dot.ready{background:#2fbf71;animation:blink 1s infinite}
+/* المواعيد */
+.tm{font-weight:800;color:var(--gold);min-width:66px;font-size:15px}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days button{padding:8px 12px;border-radius:99px;background:var(--soft);font-weight:700;font-size:14px;color:var(--muted);transition:background .25s,color .25s,transform .2s var(--spring)}
+.days button.on{background:linear-gradient(180deg,#ecd394,#c99b4c);color:#2a1e08}
+.days button:active{transform:scale(.92)}
+.controls button.on{background:linear-gradient(180deg,#c99b4c,#a97c33)}
+.w-note a{color:var(--gold3)}
+.policy h3{font-size:18px;margin:14px 0 4px}
+.policy p,.policy li{font-size:15px;line-height:1.9;color:var(--ink)}
+.policy ul{padding-inline-start:20px}
 /* اختيار شيخ / شيخة */
 .gpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:20px;background:var(--card2);border:2px solid var(--line);font-size:18px;font-weight:800;color:var(--ink);transition:transform .25s var(--spring),border-color .25s,box-shadow .25s}
@@ -475,6 +502,7 @@ button.srow:hover .chev{transform:translateX(-3px)}
     </div>
     <button class="w-btn" id="loginBtn"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> الدخول بحساب Google</button>
     <p class="w-note">أول مرة؟ الزر نفسه يُنشئ لك حسابًا جديدًا 🌿</p>
+    <p class="w-note" style="margin-top:6px"><a href="#" data-act="privacy">سياسة الخصوصية</a></p>
   </div>
 </div>
 
@@ -490,6 +518,10 @@ button.srow:hover .chev{transform:translateX(-3px)}
     <!-- طلابي -->
     <section class="tab" data-tab="home">
       <div class="hero" id="hero"></div>
+      <div class="card hidden" id="todayCard">
+        <div class="card-h"><h2>دروس اليوم</h2><span class="count" id="todayDay"></span></div>
+        <div id="todayList"></div>
+      </div>
       <div class="card live hidden" id="liveCard">
         <div class="card-h"><h2>دروس مفتوحة الآن</h2></div>
         <div id="liveList"></div>
@@ -573,6 +605,9 @@ button.srow:hover .chev{transform:translateX(-3px)}
         <button class="srow" id="rTour"><svg class="si" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M12 7v5M12 14.5v.5"/></svg><div class="sl">شرح الموقع</div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="srow" id="rArch"><svg class="si" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><div class="sl">الطلاب المتوقفون</div><span class="sv" id="vArch"></span><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="srow" id="rCsv"><svg class="si" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><div class="sl">حفظ نسخة من الدفتر<small>ملف Excel</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="srow" id="rInstall"><svg class="si" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg><div class="sl">تثبيت التطبيق على الجوال<small>أيقونة على الشاشة الرئيسية</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="srow" id="rNotif"><svg class="si" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><div class="sl">تنبيهات دخول الطلاب<small>إشعار عند دخول الطالب إلى الدرس</small></div><span class="sv" id="vNotif"></span><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="srow" id="rPriv"><svg class="si" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div class="sl">سياسة الخصوصية</div><svg class="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
       </div>
 
       <div class="group-t">الحساب</div>
@@ -644,6 +679,7 @@ button.srow:hover .chev{transform:translateX(-3px)}
     <button id="micBtn"><span>🎤</span>الصوت</button>
     <button id="camBtn"><span>📷</span>الكاميرا</button>
     <button id="swBtn"><span>🔄</span>تبديل الكاميرا</button>
+    <button id="shareBtn" class="hidden"><span>🖥</span>مشاركة الشاشة</button>
     <button id="sessBtn" class="hidden"><span>⏱</span>الحصة</button>
     <button id="endBtn" class="end"><span>⏹</span>إنهاء</button>
   </div>
@@ -653,6 +689,7 @@ button.srow:hover .chev{transform:translateX(-3px)}
 <div id="onb" class="onb hidden"><div class="onb-card" id="onbCard"></div></div>
 <div id="modal" class="modal hidden"><div class="sheet" id="modalBody"></div></div>
 <div id="toast" class="toast hidden"></div>
+<div id="joinBar" class="joinbar hidden"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -670,6 +707,21 @@ const firebaseConfig = {
 };
 const AI_URL = 'https://halaqa-ai.onlyreallyzn.workers.dev';
 const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302'] }] };
+/* سيرفرات TURN من Cloudflare (عن طريق الـ Worker) — تخلي الاتصال يشتغل حتى على بيانات الجوال والشبكات الصعبة */
+let iceCache = null;
+async function getIce(){
+  if (iceCache && Date.now() - iceCache.at < 6*3600e3) return iceCache.cfg;
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(()=>ctl.abort(), 5000);
+    const r = await fetch(AI_URL + '/ice', { signal:ctl.signal, cache:'no-store' }); clearTimeout(tm);
+    const j = await r.json();
+    if (r.ok && Array.isArray(j.iceServers) && j.iceServers.length){
+      const cfg = { iceServers: [...ICE.iceServers, ...j.iceServers] };
+      iceCache = { at:Date.now(), cfg }; return cfg;
+    }
+  } catch(e){ console.warn('TURN غير متاح، نكمل بـ STUN', e); }
+  return ICE;
+}
 const KEEP_DAYS = 7, DAY = 864e5;
 const CURRENCIES = ['$','€','ر.س','د.إ','د.ك','ر.ق','د.ب','ر.ع','ج.م','د.أ'];
 
@@ -687,6 +739,10 @@ const dur = min => { min=Math.round(min||0); const h=Math.floor(min/60), m=min%6
 const L = 'ar-u-nu-latn';
 const fDate = ms => new Date(ms).toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'});
 const fTime = ms => new Date(ms).toLocaleTimeString(L,{hour:'numeric',minute:'2-digit'});
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DAY_ORDER = [6,0,1,2,3,4,5];   // يبدأ الأسبوع بالسبت
+const fmtHM = hm => { const [h,m] = String(hm).split(':').map(Number); const d = new Date(); d.setHours(h||0, m||0, 0, 0); return fTime(d.getTime()); };
+const schedTxt = s => [ (s.days||[]).length ? DAY_ORDER.filter(d=>s.days.includes(d)).map(d=>DAYS[d]).join('، ') : '', s.time ? fmtHM(s.time) : '' ].filter(Boolean).join(' · ');
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const monthKey = ms => { const d=new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; };
 const monthLabel = m => { const [y,mo]=m.split('-'); return `${MONTHS[+mo-1]} ${y}`; };
@@ -902,6 +958,7 @@ function openCallUI(title){
   $('micBtn').classList.remove('off'); $('camBtn').classList.remove('off');
   $('sessBtn').classList.toggle('hidden', C.role!=='t');
   $('sendLinkBtn').classList.toggle('hidden', C.role!=='t');
+  $('shareBtn').classList.toggle('hidden', !(C.role==='t' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && !/Android|iPhone|iPad/i.test(navigator.userAgent)));
   $('timer').style.color = '';
   syncFlip();
   clearInterval(C.tick); C.tick = setInterval(tick, 1000); tick();
@@ -909,8 +966,9 @@ function openCallUI(title){
 }
 function newPC(v, from){
   if (C.pc){ try{ C.pc.close(); }catch{} }
-  const pc = new RTCPeerConnection(ICE); C.pc=pc; C.pcV=v;
+  const pc = new RTCPeerConnection(C.ice || ICE); C.pc=pc; C.pcV=v;
   C.local.getTracks().forEach(t=>pc.addTrack(t, C.local));
+  if (C.share){ const snd = pc.getSenders().find(x=>x.track && x.track.kind==='video'); if (snd) snd.replaceTrack(C.share.track).catch(()=>{}); }
   pc.ontrack = e => {
     let s = e.streams[0];
     if (!s){ if (!C.remote) C.remote = new MediaStream(); C.remote.addTrack(e.track); s = C.remote; }
@@ -938,6 +996,7 @@ function onState(st){
   }
 }
 function cleanupCall(){
+  if (C.share){ try { C.share.track.stop(); } catch {} C.share = null; $('shareBtn').classList.remove('on'); }
   C.unsubs.forEach(u=>u()); C.unsubs=[];
   if (C.pc){ try{ C.pc.close(); }catch{} } C.pc=null;
   if (C.local) C.local.getTracks().forEach(t=>t.stop());
@@ -993,6 +1052,31 @@ $('swBtn').onclick = async () => {
   } catch(e){ console.error(e); toast('تعذّر تبديل الكاميرا'); }
 };
 
+/* مشاركة الشاشة (من الكمبيوتر) — لعرض مصحف PDF أو أي صفحة */
+$('shareBtn').onclick = async () => {
+  if (C.share){ stopShare(); return; }
+  const snd = C.pc && C.pc.getSenders().find(x=>x.track && x.track.kind==='video');
+  if (!snd){ toast('تبدأ المشاركة بعد دخول الطالب'); return; }
+  try {
+    const ds = await navigator.mediaDevices.getDisplayMedia({ video:true, audio:false });
+    const st = ds.getVideoTracks()[0];
+    C.share = { track:st, cam:snd.track };
+    await snd.replaceTrack(st);
+    $('localV').srcObject = new MediaStream([st]);
+    C.myFlip = false; applyFlip(); updateDoc(C.roomRef, { tFlip:false }).catch(()=>{});
+    st.onended = stopShare;
+    $('shareBtn').classList.add('on'); toast('🖥 بدأت مشاركة الشاشة');
+  } catch(e){ console.warn(e); }
+};
+async function stopShare(){
+  const S = C.share; if (!S) return; C.share = null;
+  try { S.track.stop(); } catch {}
+  const snd = C.pc && C.pc.getSenders().find(x=>x.track && x.track.kind==='video');
+  if (snd && S.cam) await snd.replaceTrack(S.cam).catch(()=>{});
+  $('localV').srcObject = C.local; syncFlip(); $('shareBtn').classList.remove('on');
+  toast('انتهت مشاركة الشاشة', 1500);
+}
+
 /* ============ الحصص أثناء الدرس ============ */
 function beep(){ try{ const a=new AudioContext(), o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.25,a.currentTime); o.start(); o.stop(a.currentTime+.5); setTimeout(()=>a.close(),900); }catch{} }
 function tick(){
@@ -1045,10 +1129,11 @@ $('sessBtn').onclick = () => showSess('manual');
 /* ============ المعلمة داخل الدرس ============ */
 async function teacherOpenRoom(lessonId){
   const lesson = lessons.find(l=>l.id===lessonId); if (!lesson) return;
-  closeModal();
+  closeModal(); $('joinBar').classList.add('hidden'); stopFlash();
   Object.assign(C, { role:'t', lessonId, lesson, rid:lesson.roomId, roomRef:doc(db,'rooms',lesson.roomId), cands:{}, handledJoin:0, answerSetV:0,
     startAt:lesson.startedAt||null, pc:null, pcV:0, room:{}, sess:null, myFlip:false, remoteFlip:false, facing:'user' });
   try { C.local = await getMedia(); } catch { return; }
+  C.ice = await getIce();
   openCallUI(lName(lesson));
   stageMsg(`بانتظار دخول <b>${esc(lName(lesson))}</b>…<small>إن لم يصله الرابط بعد، ${G('فاضغط','فاضغطي')} «📲 إرسال الرابط» في الأعلى</small>`);
   await updateDoc(C.roomRef, { status:'open', teacherName:settings.teacherName||'', teacherGender:settings.gender||'f', tFlip:!!C.myFlip }).catch(()=>{});
@@ -1111,6 +1196,7 @@ async function teacherEnd(){
 const stuHead = (title, sub) => `<div class="emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg></div><h1>${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}`;
 async function studentFlow(rid){
   C.role='s'; C.rid=rid; C.roomRef=doc(db,'rooms',rid);
+  getIce();   // نجهّز سيرفرات الاتصال من بدري
   let s = null; try { s = await getDoc(C.roomRef); } catch {}
   show('student');
   if (!s || !s.exists()){ $('stuBox').innerHTML = stuHead('الرابط غير صالح', 'تأكد من فتح الرابط كاملًا كما وصلك'); return; }
@@ -1123,6 +1209,7 @@ async function studentFlow(rid){
 }
 async function studentJoin(){
   try { C.local = await getMedia(); } catch { return; }
+  C.ice = await getIce();
   C.remoteFlip = false; C.seenOpen = C.room.status==='open';
   openCallUI('درس مع ' + (C.room.teacherName || tTitle(C.room)));
   stageMsg(`بانتظار ${tTitle(C.room)}…<small>ابقَ في هذه الصفحة، وسيبدأ الدرس تلقائيًّا</small>`);
@@ -1185,12 +1272,22 @@ function renderHome(){
   $('liveCard').classList.toggle('hidden', !open.length);
   $('liveList').innerHTML = open.map(l=>`<div class="lv">
       <div class="grow"><b class="sname">${esc(lName(l))}</b>${noteTag(lStu(l))}
-        <div class="small"><span class="dot ${l.status==='live'?'':'wait'}"></span>${l.status==='live'?'الدرس جارٍ':'بانتظار دخول الطالب'}</div></div>
+        <div class="small">${l.status==='live'?'<span class="dot"></span>الدرس جارٍ':roomWatch[l.roomId]?.waiting?'<span class="dot ready"></span><b>🙋 الطالب في الانتظار</b>':'<span class="dot wait"></span>بانتظار دخول الطالب'}</div></div>
       <button class="btn gold" data-act="enter" data-id="${l.id}">🎥 دخول</button>
       <button class="btn soft sm" data-act="link" data-id="${l.id}">📲 الرابط</button>
       ${l.status==='live'
         ? `<button class="btn plain sm" data-act="finish" data-id="${l.id}">إنهاء</button>`
         : `<button class="btn plain sm" data-act="del" data-id="${l.id}">إلغاء</button>`}</div>`).join('');
+
+  const now = new Date(), dow = now.getDay(), todayKey = now.toDateString();
+  const today = activeStudents().filter(s=>(s.days||[]).includes(dow)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+  $('todayCard').classList.toggle('hidden', !today.length);
+  $('todayDay').textContent = DAYS[dow];
+  $('todayList').innerHTML = today.map(s=>{
+    const done = lessonsOf(s.id).some(l=>l.startedAt && new Date(l.startedAt).toDateString()===todayKey), op = openLessonOf(s.id);
+    return `<div class="lv"><div class="tm">${s.time?fmtHM(s.time):'—'}</div><div class="grow"><b>${esc(s.name)}</b>${noteTag(s)}</div>
+      ${done ? '<span class="pill paid">تم ✓</span>' : `<button class="btn sm soft" data-act="remind" data-id="${s.id}">🔔 تذكير</button><button class="btn sm ${op?'gold':''}" data-act="startFor" data-id="${s.id}">${op?'🎥 مفتوح':'📞 بدء'}</button>`}</div>`;
+  }).join('');
 
   const act = activeStudents();
   $('stuCount').textContent = act.length;
@@ -1204,6 +1301,7 @@ function renderHome(){
       <div class="sinfo" data-act="stu" data-id="${s.id}">
         <div class="sname">${esc(s.name)}${noteTag(s)}</div>
         <div class="sprog">📖 ${s.progress?esc(s.progress):'<span class="muted">لم يُسجَّل موضع الوقوف</span>'}</div>
+        ${schedTxt(s)?`<div class="smeta">🗓 ${schedTxt(s)}</div>`:''}
         <div class="smeta">${last?`آخر درس ${fDate(last)}`:'لم يبدأ بعد'}${f?` · 🏠 ${esc(f.name)}`:''}${un?` · <span class="warn">متبقٍّ ${money(un)}</span>`:''}</div>
       </div>
       <div class="sacts">
@@ -1343,10 +1441,14 @@ function studentForm(sid, after){
     <input id="fFamNew" class="hidden" style="margin-top:8px" placeholder="اسم العائلة، مثلًا: عائلة أم خالد">
     <label>سعر خاص للحصة <span class="small">(اختياري)</span></label>
     <input type="number" inputmode="decimal" id="fRate" min="0" step="0.5" value="${s.rate??''}" placeholder="فارغ = السعر العام ${money(settings.sessionPrice)}">
+    <label>مواعيد الدروس <span class="small">(اختياري — تظهر في «دروس اليوم»)</span></label>
+    <div class="days" id="fDays">${DAY_ORDER.map(d=>`<button type="button" data-d="${d}" class="${(s.days||[]).includes(d)?'on':''}">${DAYS[d]}</button>`).join('')}</div>
+    <input type="time" id="fTime" value="${esc(s.time||'')}" style="margin-top:8px">
     ${sid?`<label class="check"><input type="checkbox" id="fArch" ${s.archived?'checked':''}> متوقف عن الدروس <span class="small muted">(يُخفى من القائمة وتبقى دروسه محفوظة)</span></label>`:''}
     <div class="acts"><button class="btn" id="fSave">حفظ</button><button class="btn soft" data-act="close">إلغاء</button></div>
     ${sid?'<button class="btn plain block" style="margin-top:12px;color:var(--red)" id="fDel">🗑 حذف الطالب</button>':''}`);
   const famSel = $('fFam');
+  $('fDays').onclick = e => { const b = e.target.closest('[data-d]'); if (b) b.classList.toggle('on'); };
   famSel.onchange = () => { $('fFamNew').classList.toggle('hidden', famSel.value!=='__new'); if (famSel.value==='__new') $('fFamNew').focus(); };
   const dup = () => {
     const n = $('fName').value.trim(), el = $('fDup');
@@ -1371,7 +1473,8 @@ function studentForm(sid, after){
         familyId = (await addDoc(tCol('families'), { name:fn, createdAt:Date.now() })).id;
       }
       const rv = $('fRate').value.trim();
-      const data = { name, note:$('fNote').value.trim(), familyId, rate: rv==='' ? null : +rv, archived: sid ? $('fArch').checked : false };
+      const data = { name, note:$('fNote').value.trim(), familyId, rate: rv==='' ? null : +rv, archived: sid ? $('fArch').checked : false,
+        days: [...document.querySelectorAll('#fDays .on')].map(b=>+b.dataset.d).sort(), time: $('fTime').value || '' };
       let id = sid;
       if (sid) await updateDoc(tRef('students',sid), data);
       else id = (await addDoc(tCol('students'), { ...data, createdAt:Date.now() })).id;
@@ -1507,6 +1610,97 @@ function editLesson(id){
 }
 
 /* ============ الإعدادات ============ */
+/* ============ تنبيه دخول الطالب ============ */
+const roomWatch = {};   // roomId -> { lessonId, joined, waiting, unsub }
+function syncRoomWatch(){
+  const open = lessons.filter(l=>(l.status==='waiting'||l.status==='live') && l.roomId);
+  const want = new Set(open.map(l=>l.roomId));
+  for (const rid in roomWatch) if (!want.has(rid)){ roomWatch[rid].unsub(); delete roomWatch[rid]; }
+  open.forEach(l => {
+    if (roomWatch[l.roomId]){ roomWatch[l.roomId].lessonId = l.id; return; }
+    const w = roomWatch[l.roomId] = { lessonId:l.id, joined:null, waiting:false, unsub:()=>{} };
+    w.unsub = onSnapshot(doc(db,'rooms',l.roomId), s => {
+      const d = s.data() || {}, j = d.studentJoinedAt || 0, left = d.studentLeftAt || 0;
+      const waiting = j > left && d.status !== 'ended' && j > Date.now() - 3*3600e3;
+      const first = w.joined === null, isNew = first ? (waiting && j > Date.now() - 10*60e3) : j > w.joined;
+      const changed = waiting !== w.waiting;
+      w.joined = j; w.waiting = waiting;
+      if (isNew && waiting && !(C.role==='t' && C.rid===l.roomId)) alertJoin(w.lessonId);
+      if (changed) renderHome();
+    }, e => console.warn(e));
+  });
+}
+function unwatchRooms(){ for (const rid in roomWatch){ roomWatch[rid].unsub(); delete roomWatch[rid]; } }
+let flashT = null, baseTitle = document.title;
+function flashTitle(t){ stopFlash(); let on = false; flashT = setInterval(()=>{ document.title = (on = !on) ? t : baseTitle; }, 1000); }
+function stopFlash(){ clearInterval(flashT); flashT = null; document.title = baseTitle; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) stopFlash(); });
+function alertJoin(lid){
+  const l = lessons.find(x=>x.id===lid); if (!l) return;
+  const name = lName(l), msg = `دخل الدرس وينتظر${G('ك','كِ')}`;
+  beep(); setTimeout(beep, 650); try { navigator.vibrate?.([200,120,200]); } catch {}
+  const bar = $('joinBar');
+  bar.innerHTML = `<span class="jb-ico">🔔</span><div class="grow"><b>${esc(name)}</b><div class="small">${msg}</div></div>
+    <button class="btn gold sm" data-act="enter" data-id="${lid}">🎥 دخول</button><button class="jb-x" title="إغلاق">✕</button>`;
+  bar.classList.remove('hidden');
+  bar.querySelector('.jb-x').onclick = () => bar.classList.add('hidden');
+  clearTimeout(alertJoin._t); alertJoin._t = setTimeout(()=>bar.classList.add('hidden'), 90000);
+  if (document.hidden){
+    flashTitle(`🔔 ${name} ينتظر`);
+    if ('Notification' in window && Notification.permission === 'granted'){
+      try { const n = new Notification('حلقة', { body:`${name} ${msg}`, tag:'join-'+lid, icon:'icon-192.png' }); n.onclick = () => { window.focus(); teacherOpenRoom(lid); n.close(); }; } catch {}
+    }
+  }
+}
+const notifState = () => !('Notification' in window) ? 'غير مدعوم' : Notification.permission==='granted' ? 'مفعّلة ✓' : Notification.permission==='denied' ? 'محظورة' : 'غير مفعّلة';
+async function enableNotif(){
+  if (!('Notification' in window)){
+    openModal(`<h2>🔔 التنبيهات</h2><p style="line-height:1.9">هذا المتصفح لا يدعم الإشعارات. على الآيفون تعمل الإشعارات بعد <b>تثبيت التطبيق</b> على الشاشة الرئيسية ثم فتحه منها.</p>
+      <p class="small muted" style="margin-top:8px">أما الصوت وشريط التنبيه داخل الموقع فيعملان دائمًا ما دام الموقع مفتوحًا.</p><div class="acts"><button class="btn" data-act="close">حسنًا</button></div>`);
+    return;
+  }
+  if (Notification.permission === 'denied'){ toast('الإشعارات محظورة من إعدادات المتصفح'); return; }
+  const p = await Notification.requestPermission();
+  toast(p==='granted' ? 'تم تفعيل التنبيهات 🔔' : 'لم تُفعَّل التنبيهات'); renderSettings();
+}
+
+/* ============ تثبيت التطبيق ============ */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+async function installApp(){
+  if (isStandalone()){ toast('التطبيق مثبّت بالفعل ✓'); return; }
+  if (installEvt){ installEvt.prompt(); const r = await installEvt.userChoice.catch(()=>null); installEvt = null; if (r && r.outcome==='accepted') toast('تم التثبيت ✓'); return; }
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  openModal(`<h2>📲 تثبيت التطبيق</h2>
+    ${ios ? `<ol class="policy" style="padding-inline-start:20px"><li>افتح الموقع في <b>Safari</b>.</li><li>اضغط زر المشاركة <b>⬆️</b> في الأسفل.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol>`
+          : `<ol class="policy" style="padding-inline-start:20px"><li>افتح قائمة المتصفح <b>⋮</b> في الأعلى.</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li></ol>`}
+    <p class="small muted" style="margin-top:8px">بعد التثبيت يُفتح «حلقة» من أيقونته مثل أي تطبيق، وقد يلزم تسجيل الدخول مرة واحدة داخله.</p>
+    <div class="acts"><button class="btn" data-act="close">حسنًا</button></div>`);
+}
+
+/* ============ سياسة الخصوصية ============ */
+function privacyModal(){
+  openModal(`<h2>سياسة الخصوصية</h2><div class="policy">
+    <p>«حلقة» أداة لتنظيم دروس القرآن الكريم واللغة العربية عن بُعد، ونحرص على أقل قدر ممكن من البيانات.</p>
+    <h3>البيانات التي نحفظها</h3>
+    <ul><li>اسم المعلم وبريده الإلكتروني من حساب Google عند تسجيل الدخول.</li>
+      <li>ما يُدخله المعلم بنفسه: أسماء الطلاب، والعائلات، والدروس، والمبالغ، والملاحظات، وموضع الوقوف، والمواعيد.</li>
+      <li>تُحفظ هذه البيانات في خدمة Google Firebase، ولا يطّلع عليها إلا صاحب الحساب.</li></ul>
+    <h3>المكالمات والتسجيلات</h3>
+    <ul><li>تتم المكالمة مباشرة بين جهازي المعلم والطالب، وقد تمر عبر خوادم اتصال وسيطة عند الحاجة دون حفظها.</li>
+      <li>تُحفظ التسجيلات على جهاز المعلم فقط، ولا تُرفع إلى أي خادم، وتُحذف تلقائيًّا بعد ٧ أيام.</li>
+      <li>يظهر للطالب أن الدرس يُسجَّل.</li></ul>
+    <h3>المساعد الذكي</h3>
+    <ul><li>عند استخدامه، يُرسل نص السؤال ومعلومات الطالب المختار (اسمه وموضع وقوفه وملاحظاته) إلى خدمة Google Gemini لتوليد الرد، ولا نحتفظ بالمحادثة.</li></ul>
+    <h3>ما لا نفعله</h3>
+    <ul><li>لا نبيع البيانات ولا نشاركها مع أي جهة إعلانية.</li><li>لا نستخدم ملفات تتبّع إعلانية.</li></ul>
+    <h3>حذف البيانات</h3>
+    <ul><li>يمكن حذف الحساب وجميع بياناته نهائيًّا من: الإعدادات ← حذف الحساب.</li></ul>
+    <p class="small muted">للاستفسار أو طلب المساعدة: التواصل مع من شارك معك رابط الموقع.</p></div>
+    <div class="acts"><button class="btn" data-act="close">إغلاق</button></div>`);
+}
+
 /* ============ المظهر + الخلفية الحيّة ============ */
 const themeMQ = matchMedia('(prefers-color-scheme: dark)');
 const getTheme = () => { try { return localStorage.getItem('halaqa_theme') || 'auto'; } catch { return 'auto'; } };
@@ -1580,6 +1774,7 @@ function renderSettings(){
   $('segRec').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===(settings.recMode||'video')));
   const arch = students.filter(s=>s.archived).length;
   $('vArch').textContent = arch || '';
+  $('vNotif').textContent = notifState();
 }
 $('setName').addEventListener('change', () => saveSettings({ teacherName:$('setName').value.trim() }));
 $('setName').addEventListener('keydown', e => { if (e.key==='Enter') $('setName').blur(); });
@@ -1598,6 +1793,9 @@ $('rArch').onclick = () => { if (students.some(s=>s.archived)) archivedModal(); 
 $('rCsv').onclick = () => exportCSV(true);
 $('rOut').onclick = () => { if (confirm('تسجيل الخروج؟')) signOut(auth); };
 $('rDel').onclick = deleteAccount;
+$('rInstall').onclick = installApp;
+$('rNotif').onclick = enableNotif;
+$('rPriv').onclick = privacyModal;
 
 /* ============ حذف الحساب ============ */
 async function delInBatches(refs){ for (let i=0;i<refs.length;i+=400){ const b = writeBatch(db); refs.slice(i,i+400).forEach(r=>b.delete(r)); await b.commit(); } }
@@ -1611,7 +1809,7 @@ async function deleteAccount(){
   const uid = me.uid;
   try {
     await setDoc(doc(db,'teachers',uid), { deleting:true }, { merge:true });
-    authUnsubs.forEach(f=>f()); authUnsubs = [];
+    authUnsubs.forEach(f=>f()); authUnsubs = []; unwatchRooms();
     const roomIds = new Set([...students.map(s=>s.roomId), ...lessons.map(l=>l.roomId)].filter(Boolean));
     for (const rid of roomIds){
       try {
@@ -1790,6 +1988,10 @@ document.addEventListener('click', e => {
     stu: () => studentModal(id),
     prog: () => progModal(id),
     ai: () => openAI(id),
+    privacy: privacyModal,
+    remind: () => { const st = stuById(id); if (!st) return;
+      const txt = `السلام عليكم يا ${st.name} 🌿\nتذكير بدرس اليوم${st.time?` الساعة ${fmtHM(st.time)}`:''} إن شاء الله.${st.roomId?`\nرابط الدرس:\n${linkFor(st.roomId)}`:''}`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); },
     aicopy: () => copy(AI.msgs[+id]?.text || ''),
     aiwa: () => window.open('https://wa.me/?text=' + encodeURIComponent(AI.msgs[+id]?.text || ''), '_blank'),
     sendLink: () => sendStudentLink(id),
@@ -1845,8 +2047,8 @@ const roomParam = new URLSearchParams(location.search).get('room');
 if (roomParam) studentFlow(roomParam);
 else {
   onAuthStateChanged(auth, async u => {
-    authUnsubs.forEach(f=>f()); authUnsubs = [];
-    if (!u){ me = null; show('login'); return; }
+    authUnsubs.forEach(f=>f()); authUnsubs = []; unwatchRooms();
+    if (!u){ me = null; $('joinBar').classList.add('hidden'); show('login'); return; }
     me = u;
     try {
       const s = await getDoc(doc(db,'teachers',u.uid));
@@ -1867,7 +2069,7 @@ else {
     if (!window._purgeT) window._purgeT = setInterval(()=>purgeOld().then(renderRecs), 3600e3);
     const err = e => { console.error(e); toast('تعذّرت قراءة الدفتر — يُرجى التحقق من الاتصال'); };
     const live = () => { render(); refreshView(); };
-    authUnsubs.push(onSnapshot(query(tCol('lessons'), orderBy('createdAt','desc')), snap => { lessons = snap.docs.map(d=>({ id:d.id, ...d.data() })); live(); }, err));
+    authUnsubs.push(onSnapshot(query(tCol('lessons'), orderBy('createdAt','desc')), snap => { lessons = snap.docs.map(d=>({ id:d.id, ...d.data() })); live(); syncRoomWatch(); }, err));
     authUnsubs.push(onSnapshot(tCol('students'), snap => { students = snap.docs.map(d=>({ id:d.id, ...d.data() })); live(); }, err));
     authUnsubs.push(onSnapshot(tCol('families'), snap => { families = snap.docs.map(d=>({ id:d.id, ...d.data() })); live(); }, err));
   });
