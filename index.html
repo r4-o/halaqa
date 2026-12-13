@@ -88,6 +88,7 @@ details.more summary{font-size:19px;font-weight:700;cursor:pointer}
 .sess-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffdf8;color:var(--ink);border-radius:18px;padding:20px;width:min(92vw,420px);z-index:60;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px}
 .sess-panel .sp-title{font-size:21px;font-weight:800;text-align:center;margin-bottom:4px;line-height:1.6}
 .sess-panel button{font-size:18px;padding:14px}
+.prog{font-size:16px;margin:6px 0 4px;background:#f3efe6;border-radius:10px;padding:7px 10px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -113,14 +114,14 @@ details.more summary{font-size:19px;font-weight:700;cursor:pointer}
     <div class="card hidden" id="waitCard"><h2>🔴 دروس مفتوحة الآن</h2><div id="waitList"></div></div>
 
     <div class="card">
-      <h2>👥 طلابي</h2>
-      <p class="hint">لبدء درس: اضغطي <b>«📞 ابدئي الدرس»</b> جنب اسم الطالب</p>
+      <h2>📒 دفتر الطلاب</h2>
+      <p class="hint">هنا أسماء طلابك ووين وقف كل واحد. لبدء درس اضغطي <b>«📞 ابدئي الدرس»</b>.</p>
       <div id="stuCards" class="stu-grid"></div>
       <button class="btn ghost big-btn" id="addStuBtn">＋ إضافة طالب جديد</button>
     </div>
 
     <div class="card">
-      <div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">📒 دفتر الدروس</h2><input type="month" id="monthIn" style="width:auto"></div>
+      <div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">🗓️ سجل الدروس والفلوس</h2><input type="month" id="monthIn" style="width:auto"></div>
       <div id="sumLine" class="sumline"></div>
       <div id="lessonCards"></div>
       <p class="muted hidden" id="emptyMsg" style="text-align:center;padding:16px">ما فيه دروس في هذا الشهر</p>
@@ -174,7 +175,6 @@ details.more summary{font-size:19px;font-weight:700;cursor:pointer}
     <button id="micBtn">🎤 المايك</button>
     <button id="camBtn">📷 الكاميرا</button>
     <button id="swBtn">🔄 قلب الكاميرا</button>
-    <button id="flipBtn">↔️ عكس الصورة</button>
     <button id="sessBtn" class="hidden">⏱ الحصة</button>
     <button class="red" id="endBtn">إنهاء الدرس</button>
   </div>
@@ -446,7 +446,7 @@ function tick(){
   const S = C.sess, now = Date.now(), lim = (+settings.sessionMin||45)*60000;
   if (S.phase==='session'){
     const el = now - S.phaseStart;
-    T.textContent = `الحصة ${S.n} · ${mmss(el)} / ${mmss(lim)}`; T.style.color = el>=lim ? '#ffb4a8' : '';
+    T.textContent = `⏱ ${S.n>1 ? `الحصة ${S.n} · ` : ''}${mmss(el)}`; T.style.color = el>=lim ? '#ffb4a8' : '';
     if (el>=lim && !S.prompted){ S.prompted=true; beep(); showSess('end'); }
   } else if (S.phase==='free'){
     const rem = S.freeEnd - now;
@@ -485,13 +485,7 @@ $('sessPanel').addEventListener('click', e => {
   tick();
 });
 $('sessBtn').onclick = () => showSess('manual');
-function applyFlip(){ $('localV').style.transform = C.myFlip ? 'scaleX(-1)' : ''; $('remoteV').style.transform = C.remoteFlip ? 'scaleX(-1)' : ''; }
-$('flipBtn').onclick = () => {
-  C.myFlip = !C.myFlip; applyFlip();
-  if (C.role==='t'){ settings.flipCam = C.myFlip; setDoc(doc(db,'teachers',me.uid), { flipCam:C.myFlip }, { merge:true }).catch(()=>{}); updateDoc(C.roomRef, { tFlip:C.myFlip }).catch(()=>{}); }
-  else { try{ localStorage.setItem('halaqa_flip', C.myFlip?'1':''); }catch{} updateDoc(C.roomRef, { sFlip:C.myFlip }).catch(()=>{}); }
-  toast(C.myFlip ? 'تم عكس الصورة ↔️' : 'رجعت الصورة مثل ما كانت');
-};
+function applyFlip(){ $('localV').style.transform = ''; $('remoteV').style.transform = ''; }
 $('swBtn').onclick = async () => {
   const cur = C.local && C.local.getVideoTracks()[0];
   if (!cur){ toast('ما فيه كاميرا شغالة'); return; }
@@ -571,6 +565,7 @@ async function teacherEnd(){
   await stopRecording();
   cleanupCall();
   renderRecs();
+  { const sid = C.lesson.studentId, lid = C.lessonId; if (sid) setTimeout(()=>progModal(sid, lid), 300); }
   toast(`انتهى الدرس ✅ ${sesWord(sessions)} — ${money(price)}` + (hadRec ? ' · الحلقة محفوظة في التسجيلات' : ''));
 }
 
@@ -581,14 +576,14 @@ async function studentFlow(rid){
   show('student');
   if (!s || !s.exists()){ $('stuBox').innerHTML='<div class="big">الرابط غير صحيح</div><p class="muted">تأكد من الرابط اللي وصلك من المعلمة</p>'; return; }
   const d=s.data(); C.room=d;
-  if (d.status==='ended'){ $('stuBox').innerHTML=endedHTML(); return; }
   $('stuBox').innerHTML = `<div class="big">أهلاً ${esc(d.studentName)} 🌿</div>
     <p class="muted">درسك مع ${esc(d.teacherName||'المعلمة')}</p>
+    ${d.status==='open' ? '' : '<p class="muted" style="font-size:14px;margin-top:8px">الشيخة ما فتحت الدرس للحين — ادخل وانتظرها 🌿</p>'}
     <p class="muted" style="font-size:13px;margin:14px 0">🔴 الدرس يتم تسجيله عند المعلمة</p>
     <button class="btn" id="joinBtn" style="width:100%;padding:14px">دخول الدرس</button>`;
   $('joinBtn').onclick = studentJoin;
 }
-const endedHTML = () => '<div class="big">انتهى الدرس 🌿</div><p class="muted">جزاك الله خيرًا، نشوفك الدرس الجاي إن شاء الله</p>';
+const endedHTML = () => '<div class="big">انتهى الدرس 🌿</div><p class="muted">جزاك الله خيرًا، نشوفك الدرس الجاي إن شاء الله</p><p class="muted" style="font-size:14px;margin-top:10px">📌 احفظ هذا الرابط — هو نفسه لكل دروسك</p>';
 async function studentJoin(){
   try { C.local = await getMedia(); } catch { return; }
   try { C.myFlip = !!localStorage.getItem('halaqa_flip'); } catch { C.myFlip = false; }
@@ -597,7 +592,8 @@ async function studentJoin(){
   stageMsg('بانتظار المعلمة…');
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d=s.data()||{}; C.room=d;
-    if (d.status==='ended'){ studentEnded(); return; }
+    if (d.status!=='ended') C.seenOpen = true;
+    if (d.status==='ended' && C.seenOpen){ studentEnded(); return; }
     C.startAt = d.startedAt || null;
     if (!!d.tFlip !== C.remoteFlip){ C.remoteFlip=!!d.tFlip; applyFlip(); }
     if (d.phase==='break') stageMsg('☕ استراحة قصيرة… الدرس يكمل بعد شوي'); else if (C.pc && C.pc.connectionState==='connected') stageMsg('');
@@ -667,9 +663,11 @@ function render(){
         ? `<button class="btn sm ghost" data-act="finish" data-id="${l.id}">إنهاء وتسجيل بالدفتر</button>`
         : `<button class="btn sm ghost" data-act="del" data-id="${l.id}">إلغاء</button>`}</div>`).join('');
 
-  $('stuCards').innerHTML = students.filter(s=>!s.archived).sort(byName).map(s=>{ const f=famById(s.familyId); return `<div class="scard">
-      <div class="grow" data-act="stu" data-id="${s.id}" style="cursor:pointer"><b class="sname">${esc(s.name)}</b>${sNote(s)}${f?`<div class="muted" style="font-size:14px">🏠 ${esc(f.name)}</div>`:''}</div>
-      <button class="btn call" data-act="startFor" data-id="${s.id}">📞 ابدئي الدرس</button></div>`; }).join('')
+  $('stuCards').innerHTML = students.filter(s=>!s.archived).sort(byName).map(s=>{ const f=famById(s.familyId), ls=lessonsOf(s.id), last=ls.reduce((a,l)=>Math.max(a,l.startedAt||0),0), un=statsOf(ls).un; return `<div class="scard">
+      <div class="grow" data-act="stu" data-id="${s.id}" style="cursor:pointer"><b class="sname">${esc(s.name)}</b>${sNote(s)}${f?` <span class="muted" style="font-size:14px">· 🏠 ${esc(f.name)}</span>`:''}
+        <div class="prog">📖 وقف عند: <b>${s.progress?esc(s.progress):'<span class="muted">ما انكتب للحين</span>'}</b></div>
+        <div class="muted" style="font-size:14px">${last?`آخر درس: ${fDate(last)}`:'ما درس للحين'}${un?` · <span style="color:#a0621a">باقي عليه ${money(un)}</span>`:''}</div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><button class="btn call" data-act="startFor" data-id="${s.id}">📞 ابدئي الدرس</button><button class="btn sm ghost" data-act="prog" data-id="${s.id}">✏️ وين وقف</button></div></div>`; }).join('')
     || '<p class="muted" style="font-size:16px;padding:6px 0">ما فيه طلاب للحين — اضغطي «إضافة طالب جديد» 👇</p>';
 
   const m = $('monthIn').value;
@@ -739,6 +737,7 @@ function studentModal(sid){
   const f = famById(s.familyId);
   openModal(`<h2>👤 ${esc(s.name)}</h2>
     <p class="muted" style="font-size:13px">${s.note?esc(s.note)+' · ':''}${f?`<a href="#" data-act="fam" data-id="${f.id}" style="color:var(--green)">🏠 ${esc(f.name)}</a> · `:''}سعر الحصة: ${money(rateFor(s))}${s.archived?' · 📦 مؤرشف':''}</p>
+    <div class="prog" data-act="prog" data-id="${s.id}" style="cursor:pointer">📖 وقف عند: <b>${s.progress?esc(s.progress):'—'}</b> ✏️</div>
     <div class="stats" style="margin-top:12px">
       <div class="stat"><b>${lessonsWord(mo.n)}</b><span>هذا الشهر · ${dur(mo.min)}</span></div>
       <div class="stat"><b>${money(mo.total)}</b><span>دخل هذا الشهر</span></div>
@@ -748,6 +747,7 @@ function studentModal(sid){
     <div class="row" style="margin-top:12px">
       ${s.archived?'':`<button class="btn gold grow" data-act="lessonFor" data-id="${s.id}">＋ درس جديد</button>`}
       ${at.un?`<button class="btn" data-act="payStu" data-id="${s.id}">دفع المتبقي ✓</button>`:''}
+      ${s.roomId?`<button class="btn wa" data-act="sendLink" data-id="${s.id}">📲 رابطه الثابت</button>`:''}
       <button class="btn ghost" data-act="editStu" data-id="${s.id}">تعديل</button>
     </div>
     <h3 style="margin:16px 0 4px;font-size:15px">دروسه</h3>
@@ -858,16 +858,41 @@ function newLesson(){
 }
 async function createLessonFor(sid){
   const s = stuById(sid); if (!s){ toast('ما لقينا الطالب'); return; }
-  const roomRef = doc(collection(db,'rooms')); const id = roomRef.id;
   try {
-    await setDoc(roomRef, { teacherUid:me.uid, teacherName:settings.teacherName||'', studentName:s.name, status:'open', v:0, createdAt:Date.now(), recording:false });
-    await setDoc(doc(db,'teachers',me.uid,'lessons',id), { studentId:sid, studentName:s.name, familyId:s.familyId||null, roomId:id, status:'waiting', createdAt:Date.now(), startedAt:null, endedAt:null, minutes:0, rate:rateFor(s), sessionPrice:rateFor(s), sessionMin:+settings.sessionMin||45, sessions:0, price:0, notes:'', paid:false });
-    showLink(id, true);
+    let roomId = s.roomId;
+    const base = { teacherUid:me.uid, teacherName:settings.teacherName||'', studentName:s.name, status:'open', startedAt:null, recording:false, phase:null };
+    if (roomId){ try { await updateDoc(doc(db,'rooms',roomId), base); } catch { roomId = null; } }
+    if (!roomId){
+      const roomRef = doc(collection(db,'rooms')); roomId = roomRef.id;
+      await setDoc(roomRef, { ...base, v:0, createdAt:Date.now() });
+      await updateDoc(doc(db,'teachers',me.uid,'students',sid), { roomId });
+      s.roomId = roomId;
+    }
+    const lref = doc(collection(db,'teachers',me.uid,'lessons'));
+    await setDoc(lref, { studentId:sid, studentName:s.name, familyId:s.familyId||null, roomId, status:'waiting', createdAt:Date.now(), startedAt:null, endedAt:null, minutes:0, rate:rateFor(s), sessionPrice:rateFor(s), sessionMin:+settings.sessionMin||45, sessions:0, price:0, notes:'', paid:false });
+    showLink(lref.id);
   } catch(e){ console.error(e); alert('صار خطأ — تأكدي إن قواعد Firestore منسوخة صح'); }
 }
-const waLink = (name, url) => 'https://wa.me/?text=' + encodeURIComponent(`السلام عليكم ${name} 🌿\nهذا رابط درسك، اضغط عليه وادخل:\n${url}`);
+function sendStudentLink(sid){ const s = stuById(sid); if (s && s.roomId) window.open(waLink(s.name, linkFor(s.roomId)), '_blank'); }
+function progModal(sid, lessonId){
+  const s = stuById(sid); if (!s) return;
+  openModal(`<h2>📖 وين وقف ${esc(s.name)}؟</h2>
+    <p class="hint">${lessonId ? 'الدرس انتهى ✅ — اكتبي وين وصل الطالب اليوم والواجب الجاي' : 'اكتبي وين وصل الطالب'}</p>
+    <textarea id="pTxt" rows="4" placeholder="مثلاً: سورة البقرة آية ٢٥ — الواجب: مراجعة من آية ١ إلى ٢٥">${esc(s.progress||'')}</textarea>
+    <div class="row" style="margin-top:14px"><button class="btn grow" id="pSave">حفظ</button><button class="btn ghost" data-act="close">${lessonId ? 'تخطي' : 'إلغاء'}</button></div>`);
+  setTimeout(()=>{ const t=$('pTxt'); if (t){ t.focus(); t.select(); } }, 50);
+  $('pSave').onclick = async () => {
+    const t = $('pTxt').value.trim();
+    try {
+      await updateDoc(doc(db,'teachers',me.uid,'students',sid), { progress:t, progressAt:Date.now() });
+      if (lessonId) await updateDoc(doc(db,'teachers',me.uid,'lessons',lessonId), { notes:t });
+      closeModal(); toast('انحفظ في دفتر الطلاب ✅');
+    } catch(e){ console.error(e); alert('ما انحفظ، حاولي مرة ثانية'); }
+  };
+}
+const waLink = (name, url) => 'https://wa.me/?text=' + encodeURIComponent(`السلام عليكم ${name} 🌿\nهذا رابط دروسك (نفس الرابط كل مرة)، اضغط عليه وادخل:\n${url}`);
 function startFor(sid){
-  const ex = lessons.find(l=>l.status==='waiting' && l.studentId===sid);
+  const ex = lessons.find(l=>(l.status==='waiting' || l.status==='live') && l.studentId===sid);
   if (ex) showLink(ex.id); else createLessonFor(sid);
 }
 function showLink(id){
@@ -875,6 +900,7 @@ function showLink(id){
   const url = linkFor(l?.roomId || id);
   openModal(`<h2>درس ${esc(name)}</h2>
     <p class="step">١- أرسلي الرابط للطالب</p>
+    <p class="hint" style="margin:4px 0 0">🔗 هذا رابطه الثابت — إذا أرسلتيه له قبل، ما يحتاج ترسلينه مرة ثانية</p>
     <a class="btn wa big-btn" target="_blank" href="${waLink(name,url)}">📲 إرسال الرابط بالواتساب</a>
     <button class="btn ghost big-btn" id="lCopy" style="font-size:16px;padding:12px">أو انسخي الرابط</button>
     <p class="step">٢- ادخلي الدرس وانتظري الطالب</p>
@@ -937,7 +963,7 @@ async function delLesson(id){
   if (l.status!=='waiting'){ alert('الدروس اللي بدأت محفوظة في الدفتر وما تنحذف'); return; }
   if (!confirm(`إلغاء رابط درس "${lName(l)}"؟ (الطالب ما دخل، فما ينحسب)`)) return;
   await deleteDoc(doc(db,'teachers',me.uid,'lessons',id)).catch(console.error);
-  if (l.roomId) await deleteDoc(doc(db,'rooms',l.roomId)).catch(()=>{});
+  if (l.roomId) await updateDoc(doc(db,'rooms',l.roomId), { status:'ended' }).catch(()=>{});
   for (const r of recsCache.filter(r=>r.lessonId===id)) await recDelete(r.id).catch(()=>{});
   closeModal(); renderRecs(); toast('تم الإلغاء');
 }
@@ -993,6 +1019,8 @@ document.addEventListener('click', async e => {
   }
   else if (act==='paid'){ const l=lessons.find(x=>x.id===id); if(l) updateDoc(doc(db,'teachers',me.uid,'lessons',id), { paid:!l.paid }).catch(console.error); }
   else if (act==='stu') studentModal(id);
+  else if (act==='prog') progModal(id);
+  else if (act==='sendLink') sendStudentLink(id);
   else if (act==='fam') familyModal(id);
   else if (act==='editStu') studentForm(id);
   else if (act==='lessonFor' || act==='startFor') startFor(id);
