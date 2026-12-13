@@ -466,8 +466,12 @@ button.srow:hover .chev{transform:translateX(-3px)}
 .sura-h{text-align:center;font-family:var(--serif);font-size:21px;color:#14513b;border:2px solid #e2c48a;border-radius:14px;padding:2px 8px;margin:12px 0 6px;background:#f6ecd6;line-height:1.8}
 .bsm{text-align:center;margin-bottom:4px}
 .mush-msg{text-align:center;font-family:var(--sans);font-size:16px;color:#6f7c74;padding:40px 10px}
-#call.mushaf-on #remoteV{position:absolute;z-index:6;width:28%;max-width:170px;height:auto;aspect-ratio:3/4;bottom:14px;right:14px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.4)}
-#call.mushaf-on #localV{z-index:6}
+/* المصحف مفتوح: نخفي الفيديو (الصوت يظل شغّال) */
+#call.mushaf-on #remoteV,#call.mushaf-on #localV{position:absolute;width:2px!important;height:2px!important;opacity:0;pointer-events:none;border:0}
+#call.mushaf-on .remote-off{display:none}
+.remote-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.remote-off div{display:flex;flex-direction:column;align-items:center;gap:10px;color:#cfd8d3;font-size:17px}
+.remote-off span{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;background:rgba(255,255,255,.07);border:1px solid rgba(226,196,138,.3)}
 .sprog .pbar{display:block;height:4px;border-radius:4px;margin-top:4px;background:linear-gradient(270deg,var(--gold) var(--p),rgba(0,0,0,.08) var(--p))}
 @media (max-width:600px){.mush-body{font-size:24px;padding:12px 14px 150px}}
 /* اختيار شيخ / شيخة */
@@ -511,6 +515,36 @@ button.srow:hover .chev{transform:translateX(-3px)}
   .controls button{min-width:0;flex:1;padding:8px 4px;font-size:12px}
   .controls button span{font-size:20px}
   .timer{font-size:16px}
+}
+
+/* ================= أزرار المكالمة الفخمة ================= */
+#call .controls{gap:4px;justify-content:space-around;padding:12px 8px;padding-bottom:max(14px,env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(8,26,20,.55),rgba(8,26,20,.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(226,196,138,.18)}
+#call .controls button{flex:1;min-width:0;max-width:86px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none!important;color:#d9e2dc;box-shadow:none}
+#call .controls .ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.16),rgba(255,255,255,.04) 60%);border:1px solid rgba(226,196,138,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35);transition:transform .25s var(--spring),background .3s,border-color .3s,box-shadow .3s}
+#call .controls svg{width:24px;height:24px;fill:none;stroke:#f3ead6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#call .controls .i-off{display:none}
+#call .controls em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.2px;opacity:.9}
+#call .controls button:hover .ic{transform:translateY(-2px);border-color:rgba(226,196,138,.55)}
+#call .controls button:active .ic{transform:scale(.9)}
+#call .controls button.off .ic{background:#f3ead6;border-color:#f3ead6}
+#call .controls button.off svg{stroke:#14251d}
+#call .controls button.off .i-on{display:none}
+#call .controls button.off .i-off{display:block}
+#call .controls button.on .ic{background:linear-gradient(180deg,#ecd394,#b88a3e);border-color:#ecd394;box-shadow:0 0 0 4px rgba(226,196,138,.18),0 8px 20px rgba(184,138,62,.35)}
+#call .controls button.on svg{stroke:#2a1e08}
+#call .controls .end .ic{background:linear-gradient(180deg,#e05a4c,#b5392d);border-color:rgba(255,255,255,.2);box-shadow:0 8px 22px rgba(181,57,45,.45)}
+#call .controls .end svg{stroke:#fff;fill:rgba(255,255,255,.15)}
+#call .controls .rip{display:none}
+#call .call-top{background:linear-gradient(180deg,rgba(8,26,20,.9),rgba(8,26,20,0));position:relative;z-index:7}
+#call .timer{background:rgba(255,255,255,.08);border:1px solid rgba(226,196,138,.25);padding:4px 12px;border-radius:99px;font-size:16px}
+@media (max-width:600px){
+  #call .controls{padding:10px 4px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  #call .controls .ic{width:46px;height:46px}
+  #call .controls svg{width:21px;height:21px}
+  #call .controls em{font-size:11px}
 }
 </style>
 </head>
@@ -702,6 +736,7 @@ button.srow:hover .chev{transform:translateX(-3px)}
   </div>
   <div class="stage">
     <video id="remoteV" autoplay playsinline></video>
+    <div id="remoteOff" class="remote-off hidden"><div><span>📷</span><b id="remoteOffT">الكاميرا مغلقة</b></div></div>
     <div id="stageMsg" class="stage-msg"></div>
     <video id="localV" autoplay playsinline muted></video>
     <div id="mushaf" class="mushaf hidden">
@@ -721,13 +756,13 @@ button.srow:hover .chev{transform:translateX(-3px)}
     </div>
   </div>
   <div class="controls">
-    <button id="micBtn"><span>🎤</span>الصوت</button>
-    <button id="camBtn"><span>📷</span>الكاميرا</button>
-    <button id="swBtn"><span>🔄</span>تبديل الكاميرا</button>
-    <button id="mushafBtn" class="hidden"><span>📖</span>المصحف</button>
-    <button id="shareBtn" class="hidden"><span>🖥</span>مشاركة الشاشة</button>
-    <button id="sessBtn" class="hidden"><span>⏱</span>الحصة</button>
-    <button id="endBtn" class="end"><span>⏹</span>إنهاء</button>
+    <button id="micBtn"><span class="ic"><svg class="i-on" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M15 9.3V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 5 2.2M5 11a7 7 0 0 0 11.6 5.3M19 11a7 7 0 0 1-.6 2.8M12 18v3M9 21h6M3 3l18 18"/></svg></span><em>الصوت</em></button>
+    <button id="camBtn"><span class="ic"><svg class="i-on" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="3"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3M10.5 6H12a3 3 0 0 1 3 3v1.5M15 15v0a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 2-2.8M3 3l18 18"/></svg></span><em>الكاميرا</em></button>
+    <button id="swBtn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg></span><em>تبديل</em></button>
+    <button id="mushafBtn" class="hidden"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></span><em>المصحف</em></button>
+    <button id="shareBtn" class="hidden"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 13V7M9 10l3-3 3 3"/></svg></span><em>الشاشة</em></button>
+    <button id="sessBtn" class="hidden"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></span><em>الحصة</em></button>
+    <button id="endBtn" class="end"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 13.5c4.7-4 12.3-4 17 0l-1.6 2.6a1 1 0 0 1-1.3.4l-2.6-1.2a1 1 0 0 1-.6-.9v-1.6a12 12 0 0 0-4.8 0v1.6a1 1 0 0 1-.6.9l-2.6 1.2a1 1 0 0 1-1.3-.4z"/></svg></span><em>إنهاء</em></button>
   </div>
   <div id="sessPanel" class="sess-panel hidden"></div>
 </div>
@@ -934,6 +969,135 @@ function connectRemoteAudio(){
   try { remoteSrc && remoteSrc.disconnect(); } catch {}
   try { remoteSrc = actx.createMediaStreamSource(C.remote); remoteSrc.connect(dest); } catch(e){ console.warn(e); }
 }
+/* نرسم المكالمة كاملة على لوحة: الشيخ + الطالب بأسمائهم، والمصحف إذا كان مفتوحًا */
+const RW = 960, RH = 540;
+let comp = null;
+const mushImg = { key:'', cv:null };
+function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawCover(ctx, v, x, y, w, h, mirror){
+  const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) return false;
+  const sc = Math.max(w/vw, h/vh), sw = w/sc, sh = h/sc, sx = (vw-sw)/2, sy = (vh-sh)/2;
+  ctx.save(); rrect(ctx, x, y, w, h, 16); ctx.clip();
+  if (mirror){ ctx.translate(x+w, y); ctx.scale(-1, 1); ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h); }
+  else ctx.drawImage(v, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore(); return true;
+}
+function drawTile(ctx, who, x, y, w, h){
+  const isT = who === 't', mine = (C.role === 't') === isT;
+  const v = mine ? $('localV') : $('remoteV');
+  const camOn = mine ? !!(C.camTrack || C.share) : C.remoteCamOn;
+  const mirror = mine ? C.myFlip : C.remoteFlip;
+  const name = isT ? (settings.teacherName || G('الشيخ','الشيخة')) : (C.lesson ? lName(C.lesson) : 'الطالب');
+  ctx.save(); rrect(ctx, x, y, w, h, 16); ctx.fillStyle = '#10261d'; ctx.fill(); ctx.restore();
+  const drawn = camOn && v && v.readyState >= 2 && drawCover(ctx, v, x, y, w, h, mirror);
+  if (!drawn){
+    const r = Math.min(w, h) * .17;
+    ctx.beginPath(); ctx.arc(x+w/2, y+h/2 - 8, r, 0, Math.PI*2); ctx.fillStyle = '#1d6b4f'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(226,196,138,.6)'; ctx.stroke();
+    ctx.fillStyle = '#ecd39c'; ctx.font = `700 ${Math.round(r)}px Amiri, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText((name || '؟').trim().charAt(0), x+w/2, y+h/2 - 6);
+  }
+  const fs = Math.max(13, Math.round(h * .055));
+  ctx.font = `700 ${fs}px Tajawal, sans-serif`; ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  const label = (isT ? '🎓 ' : '') + name, lw = ctx.measureText(label).width + 24;
+  ctx.save(); rrect(ctx, x + w - lw - 10, y + h - fs*2 - 8, lw, fs*2, fs); ctx.fillStyle = 'rgba(8,26,20,.75)'; ctx.fill(); ctx.restore();
+  ctx.fillStyle = '#f3ead6'; ctx.fillText(label, x + w - 22, y + h - fs - 8);
+  ctx.save(); rrect(ctx, x, y, w, h, 16); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(226,196,138,.35)'; ctx.stroke(); ctx.restore();
+}
+function mushafCanvas(w, h){
+  const key = `${M.page}|${M.ay}|${w}x${h}|${M.ayahs ? M.ayahs.length : 0}`;
+  if (mushImg.key === key && mushImg.cv) return mushImg.cv;
+  const cv = mushImg.cv || document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fbf6e9'; ctx.fillRect(0, 0, w, h);
+  const items = [];
+  for (const a of (M.ayahs || [])){
+    let t = a.t;
+    if (a.n === 1){
+      items.push({ center:true, text:`سورة ${suraName(a.s)}`, head:true });
+      if (a.s !== 1 && a.s !== 9){ const wd = t.split(' '); if (plain(wd[0]) === 'بسم'){ items.push({ center:true, text:wd.slice(0,4).join(' ') }); t = wd.slice(4).join(' '); } }
+    }
+    const key2 = `${a.s}:${a.n}`;
+    t.split(' ').filter(Boolean).forEach(wd => items.push({ word:wd, ay:key2 }));
+    items.push({ word:`﴿${toAr(a.n)}﴾`, ay:key2, mark:true });
+  }
+  const pad = 18;
+  let fs = 30, lines;
+  const layout = size => {
+    ctx.font = `${size}px "Amiri Quran", Amiri, serif`;
+    const sp = ctx.measureText(' ').width, out = []; let line = [], lw = 0;
+    for (const it of items){
+      if (it.center){ if (line.length) out.push(line); out.push([it]); line = []; lw = 0; continue; }
+      const ww = ctx.measureText(it.word).width;
+      if (lw + ww > w - pad*2 && line.length){ out.push(line); line = []; lw = 0; }
+      line.push({ ...it, w:ww }); lw += ww + sp;
+    }
+    if (line.length) out.push(line);
+    return { out, sp };
+  };
+  let L;
+  for (; fs >= 13; fs -= 1){ L = layout(fs); if (L.out.length * fs * 1.75 + pad*2 <= h) break; }
+  lines = L.out; const lh = fs * 1.75;
+  ctx.direction = 'rtl'; ctx.textBaseline = 'middle';
+  let y = pad + lh/2;
+  for (const ln of lines){
+    if (ln[0].center){
+      const it = ln[0]; ctx.textAlign = 'center';
+      if (it.head){ ctx.save(); rrect(ctx, pad, y - lh*.42, w - pad*2, lh*.84, 10); ctx.fillStyle = '#f6ecd6'; ctx.fill(); ctx.strokeStyle = '#e2c48a'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+        ctx.font = `700 ${Math.round(fs*.8)}px Amiri, serif`; ctx.fillStyle = '#14513b'; }
+      else { ctx.font = `${fs}px "Amiri Quran", Amiri, serif`; ctx.fillStyle = '#1c2a23'; }
+      ctx.fillText(it.text, w/2, y); y += lh; continue;
+    }
+    ctx.font = `${fs}px "Amiri Quran", Amiri, serif`; ctx.textAlign = 'right';
+    const tot = ln.reduce((s2, t2) => s2 + t2.w, 0), gaps = ln.length - 1;
+    const full = ln !== lines[lines.length-1] && gaps > 0, gap = full ? (w - pad*2 - tot) / gaps : L.sp;
+    let x = w - pad;
+    for (const t2 of ln){
+      if (M.ay && t2.ay === M.ay){ ctx.fillStyle = 'rgba(226,196,138,.55)'; ctx.fillRect(x - t2.w - (t2 === ln[ln.length-1] ? 0 : gap), y - lh*.42, t2.w + (t2 === ln[ln.length-1] ? 0 : gap), lh*.84); }
+      ctx.fillStyle = t2.mark ? '#a97c33' : '#1c2a23';
+      ctx.fillText(t2.word, x, y); x -= t2.w + gap;
+    }
+    y += lh;
+  }
+  mushImg.cv = cv; mushImg.key = key; return cv;
+}
+function drawFrame(ctx){
+  const g = ctx.createLinearGradient(0, 0, RW, RH); g.addColorStop(0, '#0c3427'); g.addColorStop(1, '#09261c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, RW, RH);
+  // الشريط العلوي
+  ctx.direction = 'rtl'; ctx.textBaseline = 'middle';
+  ctx.font = '700 22px Amiri, serif'; ctx.fillStyle = '#ecd39c'; ctx.textAlign = 'right';
+  ctx.fillText(`حلقة · ${C.lesson ? lName(C.lesson) : ''}`, RW - 20, 24);
+  ctx.font = '500 15px Tajawal, sans-serif'; ctx.fillStyle = '#cfd8d3'; ctx.textAlign = 'left';
+  ctx.fillText(`${new Date().toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})}  ·  ${$('timer').textContent}`, 20, 24);
+  const top = 48, bot = RH - 12;
+  if (M.open && M.ayahs){
+    const side = 250, mw = RW - side - 36, mh = bot - top;
+    const mc = mushafCanvas(mw, mh);
+    ctx.save(); rrect(ctx, 12, top, mw, mh, 16); ctx.clip(); ctx.drawImage(mc, 12, top); ctx.restore();
+    ctx.save(); rrect(ctx, 12, top, mw, mh, 16); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(226,196,138,.6)'; ctx.stroke(); ctx.restore();
+    const th = (mh - 12) / 2, tx = RW - side - 12;
+    drawTile(ctx, 't', tx, top, side, th);
+    drawTile(ctx, 's', tx, top + th + 12, side, th);
+  } else {
+    const tw = (RW - 36) / 2, th = bot - top;
+    drawTile(ctx, 't', RW - 12 - tw, top, tw, th);   // الشيخ يمين
+    drawTile(ctx, 's', 12, top, tw, th);             // الطالب يسار
+  }
+}
+function startCompositor(){
+  const cv = document.createElement('canvas'); cv.width = RW; cv.height = RH;
+  if (!cv.captureStream) return null;
+  const ctx = cv.getContext('2d');
+  try { document.fonts && document.fonts.load('24px "Amiri Quran"'); } catch {}
+  drawFrame(ctx);
+  const stream = cv.captureStream(15);
+  const timer = setInterval(() => { try { drawFrame(ctx); } catch(e){ console.warn(e); } }, 66);
+  return { cv, stream, timer };
+}
+function stopCompositor(){ if (comp){ clearInterval(comp.timer); try { comp.stream.getTracks().forEach(t=>t.stop()); } catch {} comp = null; } }
+document.addEventListener('click', () => { try { actx && actx.state === 'suspended' && actx.resume(); } catch {} }, true);
+
 function startRecording(){
   if (rec || settings.recMode==='off' || typeof MediaRecorder==='undefined') return;
   try {
@@ -941,13 +1105,18 @@ function startRecording(){
     dest = actx.createMediaStreamDestination();
     if (C.local.getAudioTracks().length) actx.createMediaStreamSource(C.local).connect(dest);
     connectRemoteAudio();
-    recVideoTrack = settings.recMode==='audio' ? null
-      : (C.remote && C.remote.getVideoTracks().find(t=>t.readyState==='live')) || (C.local && C.local.getVideoTracks().find(t=>t.readyState==='live')) || null;
+    try { actx.resume && actx.resume(); } catch {}
+    recVideoTrack = null;
+    if (settings.recMode !== 'audio'){
+      comp = startCompositor();
+      recVideoTrack = comp ? comp.stream.getVideoTracks()[0]
+        : (C.remote && C.remote.getVideoTracks().find(t=>t.readyState==='live')) || null;   // متصفح قديم: نسجّل فيديو الطالب فقط
+    }
     const isAudio = !recVideoTrack;
     const stream = new MediaStream([...(recVideoTrack?[recVideoTrack]:[]), ...dest.stream.getAudioTracks()]);
     const types = isAudio ? ['audio/webm;codecs=opus','audio/webm','audio/mp4'] : ['video/webm;codecs=vp8,opus','video/webm','video/mp4'];
     const mimeType = types.find(t=>MediaRecorder.isTypeSupported(t)) || '';
-    rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond:900000, audioBitsPerSecond:64000 });
+    rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond:1200000, audioBitsPerSecond:64000 });
     const ext = mimeType.includes('mp4') ? (isAudio?'m4a':'mp4') : 'webm';
     const meta = recMeta = { id:C.lessonId+'_'+Date.now(), lessonId:C.lessonId, studentName:lName(C.lesson), startedAt:C.startAt,
       createdAt:Date.now(), mime:mimeType || (isAudio?'audio/webm':'video/webm'), ext, size:0, done:false, audio:isAudio };
@@ -960,12 +1129,12 @@ function startRecording(){
     };
     rec.start(5000);
     $('recBadge').classList.remove('hidden');
-  } catch(e){ console.error(e); toast('هذا المتصفح لا يدعم التسجيل'); rec=null; }
+  } catch(e){ console.error(e); toast('هذا المتصفح لا يدعم التسجيل'); rec=null; stopCompositor(); }
 }
 function stopRecording(){
   return new Promise(res => {
     if (!rec){ res(); return; }
-    const r=rec, meta=recMeta; rec=null;
+    const r=rec, meta=recMeta; rec=null; stopCompositor();
     r.onstop = async () => {
       try { await writeChain; meta.done=true; meta.endedAt=Date.now(); await recPut({ ...meta }); } catch(e){ console.error(e); }
       try { actx.close(); } catch {} actx=null; remoteSrc=null;
@@ -980,7 +1149,7 @@ window.addEventListener('beforeunload', e => { if (C.role==='t' && rec){ e.preve
 /* ============ المكالمة (WebRTC) ============ */
 const C = { role:null, rid:null, roomRef:null, room:{}, pc:null, pcV:0, cands:{}, local:null, remote:null, unsubs:[],
   startAt:null, tick:null, lessonId:null, lesson:null, joinV:0, answeredV:0, handledJoin:0, answerSetV:0, rejoinT:null,
-  sess:null, myFlip:false, remoteFlip:false, facing:'user', seenOpen:false };
+  sess:null, myFlip:false, remoteFlip:false, facing:'user', seenOpen:false, camTrack:null, share:null };
 
 let wake = null;   // يخلي الشاشة شغالة أثناء الدرس
 async function keepAwake(on){
@@ -991,35 +1160,56 @@ async function keepAwake(on){
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && C.local) keepAwake(true); });
 
+/* يبدأ الدرس بالصوت فقط، والكاميرا يشغّلها كل واحد بنفسه */
 async function getMedia(){
-  try {
-    return await navigator.mediaDevices.getUserMedia({ video:{ width:{ideal:640}, height:{ideal:480}, facingMode:'user' }, audio:{ echoCancellation:true, noiseSuppression:true } });
-  } catch {
-    try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); toast('تعذّر تشغيل الكاميرا — سيعمل الصوت فقط'); return s; }
-    catch(e2){ alert('يجب السماح للموقع باستخدام الميكروفون والكاميرا.\nاضغط «سماح» عندما يطلب المتصفح ذلك.'); throw e2; }
-  }
+  try { return await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }
+  catch(e){ alert('يجب السماح للموقع باستخدام الميكروفون.\nاضغط «سماح» عندما يطلب المتصفح ذلك.'); throw e; }
+}
+const vTx = () => C.pc && C.pc.getTransceivers().find(t => (t.receiver && t.receiver.track && t.receiver.track.kind==='video') || (t.sender && t.sender.track && t.sender.track.kind==='video'));
+function showLocal(){
+  const t = (C.share && C.share.track) || C.camTrack;
+  $('localV').srcObject = t ? new MediaStream([t]) : null;
+  $('localV').classList.toggle('hidden', !t);
+}
+function remoteCam(on){
+  C.remoteCamOn = !!on;
+  $('remoteOffT').textContent = C.role==='t' ? 'كاميرا الطالب مغلقة' : `كاميرا ${tTitle(C.room)} مغلقة`;
+  $('remoteOff').classList.toggle('hidden', !!on);
+}
+async function setCam(on){
+  if (on){
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:C.facing||'user', width:{ideal:640}, height:{ideal:480} } });
+      C.camTrack = s.getVideoTracks()[0];
+    } catch(e){ console.warn(e); toast('تعذّر تشغيل الكاميرا — يُرجى السماح بها من المتصفح'); return; }
+  } else { try { C.camTrack && C.camTrack.stop(); } catch {} C.camTrack = null; }
+  if (!C.share){ const tx = vTx(); if (tx) await tx.sender.replaceTrack(C.camTrack).catch(()=>{}); }
+  showLocal(); syncFlip();
+  $('camBtn').classList.toggle('off', !C.camTrack);
+  toast(C.camTrack ? '📷 الكاميرا تعمل' : '📷 الكاميرا مغلقة', 1500);
 }
 function stageMsg(t){ const m=$('stageMsg'); if (!t){ m.classList.add('hidden'); return; } m.innerHTML=t; m.classList.remove('hidden'); }
 function openCallUI(title){
   $('call').classList.remove('hidden');
   $('callTitle').textContent = title;
-  $('localV').srcObject = C.local; $('remoteV').srcObject = null;
-  $('micBtn').classList.remove('off'); $('camBtn').classList.remove('off');
+  C.camTrack = null; showLocal(); $('remoteV').srcObject = null; remoteCam(false);
+  $('micBtn').classList.remove('off'); $('camBtn').classList.add('off');
   $('sessBtn').classList.toggle('hidden', C.role!=='t');
   $('sendLinkBtn').classList.toggle('hidden', C.role!=='t');
   $('mushafBtn').classList.toggle('hidden', C.role!=='t');
-  Object.assign(M, { open:false, page:1, ay:null, rendered:null }); showMushaf(null);
+  Object.assign(M, { open:false, page:1, ay:null, rendered:null, ayahs:null }); showMushaf(null);
   $('shareBtn').classList.toggle('hidden', !(C.role==='t' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && !/Android|iPhone|iPad/i.test(navigator.userAgent)));
   $('timer').style.color = '';
   syncFlip();
   clearInterval(C.tick); C.tick = setInterval(tick, 1000); tick();
   keepAwake(true);
+  setTimeout(()=>toast('📷 الكاميرا مغلقة — يمكن تشغيلها من الزر في الأسفل', 3500), 600);
 }
 function newPC(v, from){
   if (C.pc){ try{ C.pc.close(); }catch{} }
   const pc = new RTCPeerConnection(C.ice || ICE); C.pc=pc; C.pcV=v;
-  C.local.getTracks().forEach(t=>pc.addTrack(t, C.local));
-  if (C.share){ const snd = pc.getSenders().find(x=>x.track && x.track.kind==='video'); if (snd) snd.replaceTrack(C.share.track).catch(()=>{}); }
+  C.local.getAudioTracks().forEach(t=>pc.addTrack(t, C.local));
+  if (from==='t') pc.addTransceiver((C.share && C.share.track) || C.camTrack || 'video', { direction:'sendrecv', streams:[C.local] });
   pc.ontrack = e => {
     let s = e.streams[0];
     if (!s){ if (!C.remote) C.remote = new MediaStream(); C.remote.addTrack(e.track); s = C.remote; }
@@ -1051,6 +1241,7 @@ function cleanupCall(){
   C.unsubs.forEach(u=>u()); C.unsubs=[];
   if (C.pc){ try{ C.pc.close(); }catch{} } C.pc=null;
   if (C.local) C.local.getTracks().forEach(t=>t.stop());
+  try { C.camTrack && C.camTrack.stop(); } catch {} C.camTrack = null;
   C.local=null; C.remote=null; C.cands={}; C.sess=null;
   clearInterval(C.tick); clearTimeout(C.rejoinT);
   $('call').classList.add('hidden'); $('recBadge').classList.add('hidden'); $('sessPanel').classList.add('hidden');
@@ -1066,24 +1257,25 @@ function toggleTrack(kind, btn){
   toast(ts[0].enabled ? (kind==='audio'?'🎤 الصوت يعمل':'📷 الكاميرا تعمل') : (kind==='audio'?'🔇 الصوت مغلق':'📷 الكاميرا مغلقة'), 1500);
 }
 $('micBtn').onclick = () => toggleTrack('audio', $('micBtn'));
-$('camBtn').onclick = () => toggleTrack('video', $('camBtn'));
+$('camBtn').onclick = () => setCam(!C.camTrack);
 $('endBtn').onclick = () => C.role==='t' ? teacherEnd() : studentLeave();
 $('sendLinkBtn').onclick = () => window.open(waLink(C.lesson ? lName(C.lesson) : '', linkFor(C.rid)), '_blank');
 
 /* الكاميرا الأمامية تطلع مثل المراية، والخلفية عادية */
 function applyFlip(){ $('localV').style.transform = C.myFlip ? 'scaleX(-1)' : ''; $('remoteV').style.transform = C.remoteFlip ? 'scaleX(-1)' : ''; }
 function isFrontCam(){
-  const t = C.local && C.local.getVideoTracks()[0]; if (!t) return false;
+  const t = C.camTrack; if (!t || C.share) return false;
   const f = t.getSettings && t.getSettings().facingMode;
   return f ? f==='user' : C.facing!=='environment';
 }
 function syncFlip(){
   C.myFlip = isFrontCam(); applyFlip();
-  if (C.roomRef) updateDoc(C.roomRef, C.role==='t' ? { tFlip:C.myFlip } : { sFlip:C.myFlip }).catch(()=>{});
+  const val = (C.camTrack || C.share) ? C.myFlip : 'off';   // 'off' = الكاميرا مغلقة
+  if (C.roomRef) updateDoc(C.roomRef, C.role==='t' ? { tFlip:val } : { sFlip:val }).catch(()=>{});
 }
 $('swBtn').onclick = async () => {
-  const cur = C.local && C.local.getVideoTracks()[0];
-  if (!cur){ toast('لا توجد كاميرا تعمل'); return; }
+  const cur = C.camTrack;
+  if (!cur){ toast('يُرجى تشغيل الكاميرا أولًا من زر 📷'); return; }
   try {
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput' && d.deviceId);
     let v;
@@ -1093,13 +1285,10 @@ $('swBtn').onclick = async () => {
     let ns;
     try { ns = await navigator.mediaDevices.getUserMedia({ video:{ ...v, width:{ideal:640}, height:{ideal:480} } }); }
     catch { ns = await navigator.mediaDevices.getUserMedia({ video:true }); toast('لم يُعثر على كاميرا أخرى'); }
-    const nt = ns.getVideoTracks()[0];
-    C.local.removeTrack(cur); C.local.addTrack(nt);
-    $('localV').srcObject = C.local;
-    const snd = C.pc && C.pc.getSenders().find(s=>s.track ? s.track.kind==='video' : false) || C.pc?.getSenders().find(s=>!s.track);
-    if (snd) await snd.replaceTrack(nt);
-    $('camBtn').classList.remove('off');
-    syncFlip();
+    C.camTrack = ns.getVideoTracks()[0];
+    const fm = C.camTrack.getSettings && C.camTrack.getSettings().facingMode; if (fm) C.facing = fm;
+    if (!C.share){ const tx = vTx(); if (tx) await tx.sender.replaceTrack(C.camTrack); }
+    showLocal(); syncFlip();
     toast('تم تبديل الكاميرا 📷', 1500);
   } catch(e){ console.error(e); toast('تعذّر تبديل الكاميرا'); }
 };
@@ -1107,14 +1296,14 @@ $('swBtn').onclick = async () => {
 /* مشاركة الشاشة (من الكمبيوتر) — لعرض مصحف PDF أو أي صفحة */
 $('shareBtn').onclick = async () => {
   if (C.share){ stopShare(); return; }
-  const snd = C.pc && C.pc.getSenders().find(x=>x.track && x.track.kind==='video');
+  const tx = vTx(), snd = tx && tx.sender;
   if (!snd){ toast('تبدأ المشاركة بعد دخول الطالب'); return; }
   try {
     const ds = await navigator.mediaDevices.getDisplayMedia({ video:true, audio:false });
     const st = ds.getVideoTracks()[0];
-    C.share = { track:st, cam:snd.track };
+    C.share = { track:st };
     await snd.replaceTrack(st);
-    $('localV').srcObject = new MediaStream([st]);
+    showLocal();
     C.myFlip = false; applyFlip(); updateDoc(C.roomRef, { tFlip:false }).catch(()=>{});
     st.onended = stopShare;
     $('shareBtn').classList.add('on'); toast('🖥 بدأت مشاركة الشاشة');
@@ -1123,9 +1312,9 @@ $('shareBtn').onclick = async () => {
 async function stopShare(){
   const S = C.share; if (!S) return; C.share = null;
   try { S.track.stop(); } catch {}
-  const snd = C.pc && C.pc.getSenders().find(x=>x.track && x.track.kind==='video');
-  if (snd && S.cam) await snd.replaceTrack(S.cam).catch(()=>{});
-  $('localV').srcObject = C.local; syncFlip(); $('shareBtn').classList.remove('on');
+  const tx = vTx();
+  if (tx) await tx.sender.replaceTrack(C.camTrack).catch(()=>{});
+  showLocal(); syncFlip(); $('shareBtn').classList.remove('on');
   toast('انتهت مشاركة الشاشة', 1500);
 }
 
@@ -1175,7 +1364,7 @@ async function showMushaf(state){
     try {
       const ayahs = await loadPage(p);
       if (M.page !== p) return;
-      $('mBody').innerHTML = mushafHTML(ayahs, M.ay); M.rendered = p;
+      $('mBody').innerHTML = mushafHTML(ayahs, M.ay); M.rendered = p; M.ayahs = ayahs;
       const first = ayahs[0], last = ayahs[ayahs.length-1];
       $('mTitle').textContent = first.s === last.s ? `سورة ${suraName(first.s)}` : `${suraName(first.s)} — ${suraName(last.s)}`;
       $('mSub').textContent = `صفحة ${toAr(p)} · الجزء ${toAr(first.juz)}`;
@@ -1286,10 +1475,10 @@ async function teacherOpenRoom(lessonId){
   C.ice = await getIce();
   openCallUI(lName(lesson));
   stageMsg(`بانتظار دخول <b>${esc(lName(lesson))}</b>…<small>إن لم يصله الرابط بعد، ${G('فاضغط','فاضغطي')} «📲 إرسال الرابط» في الأعلى</small>`);
-  await updateDoc(C.roomRef, { status:'open', mushaf:null, teacherName:settings.teacherName||'', teacherGender:settings.gender||'f', tFlip:!!C.myFlip }).catch(()=>{});
+  await updateDoc(C.roomRef, { status:'open', mushaf:null, teacherName:settings.teacherName||'', teacherGender:settings.gender||'f', tFlip:'off' }).catch(()=>{});
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d = s.data()||{}; C.room = d;
-    if (!!d.sFlip !== C.remoteFlip){ C.remoteFlip = !!d.sFlip; applyFlip(); }
+    { const rf = d.sFlip === true; if (rf !== C.remoteFlip){ C.remoteFlip = rf; applyFlip(); } remoteCam(d.sFlip !== 'off'); }
     if (d.studentJoinedAt && d.studentJoinedAt > C.handledJoin){ C.handledJoin = d.studentJoinedAt; teacherOffer(); return; }
     if (d.answer && d.answerV===C.pcV && C.pc && C.answerSetV!==C.pcV){
       C.answerSetV = C.pcV;
@@ -1317,7 +1506,7 @@ async function teacherConnected(){
     await updateDoc(tRef('lessons',C.lessonId), { startedAt:C.startAt, status:'live', sessions:C.sess.n }).catch(console.error);
   }
   updateDoc(C.roomRef, { startedAt:C.startAt, recording:settings.recMode!=='off' }).catch(()=>{});
-  if (rec && recVideoTrack && recVideoTrack.readyState==='ended') await stopRecording();
+  if (rec && !comp && recVideoTrack && recVideoTrack.readyState==='ended') await stopRecording();
   startRecording();
 }
 async function teacherEnd(){
@@ -1368,7 +1557,7 @@ async function studentJoin(){
     if (d.status!=='ended') C.seenOpen = true;
     if (d.status==='ended' && C.seenOpen){ studentEnded(); return; }
     C.startAt = d.startedAt || null;
-    if (!!d.tFlip !== C.remoteFlip){ C.remoteFlip = !!d.tFlip; applyFlip(); }
+    { const rf = d.tFlip === true; if (rf !== C.remoteFlip){ C.remoteFlip = rf; applyFlip(); } remoteCam(d.tFlip !== 'off'); }
     if (d.phase==='break') stageMsg('☕ استراحة قصيرة…<small>سيُستأنف الدرس بعد قليل</small>');
     else if (C.pc && C.pc.connectionState==='connected') stageMsg('');
     $('recBadge').classList.toggle('hidden', !d.recording);
@@ -1382,13 +1571,15 @@ async function studentJoin(){
 }
 function studentRequestJoin(){
   C.joinV = C.room.v || 0;
-  updateDoc(C.roomRef, { studentJoinedAt:Date.now(), sFlip:!!C.myFlip }).catch(console.error);
+  updateDoc(C.roomRef, { studentJoinedAt:Date.now(), sFlip:(C.camTrack || C.share) ? !!C.myFlip : 'off' }).catch(console.error);
 }
 async function studentAnswer(d){
   C.answeredV = d.v;
   const pc = newPC(d.v, 's');
   try {
     await pc.setRemoteDescription(d.offer); flushCands();
+    const tx = vTx();
+    if (tx){ tx.direction = 'sendrecv'; try { tx.sender.setStreams && tx.sender.setStreams(C.local); } catch {} const tr = (C.share && C.share.track) || C.camTrack; if (tr) await tx.sender.replaceTrack(tr); }
     const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
     await updateDoc(C.roomRef, { answer:{ type:ans.type, sdp:ans.sdp }, answerV:d.v });
   } catch(e){ console.error(e); }
@@ -1853,7 +2044,7 @@ function privacyModal(){
     <h3>المكالمات والتسجيلات</h3>
     <ul><li>تتم المكالمة مباشرة بين جهازي المعلم والطالب، وقد تمر عبر خوادم اتصال وسيطة عند الحاجة دون حفظها.</li>
       <li>تُحفظ التسجيلات على جهاز المعلم فقط، ولا تُرفع إلى أي خادم، وتُحذف تلقائيًّا بعد ٧ أيام.</li>
-      <li>يظهر للطالب أن الدرس يُسجَّل.</li></ul>
+      <li>يشمل التسجيل صورة المعلم والطالب وصوتيهما وصفحة المصحف عند فتحها، ويظهر للطالب أن الدرس يُسجَّل.</li></ul>
     <h3>المساعد الذكي</h3>
     <ul><li>عند استخدامه، يُرسل نص السؤال ومعلومات الطالب المختار (اسمه وموضع وقوفه وملاحظاته) إلى خدمة Google Gemini لتوليد الرد، ولا نحتفظ بالمحادثة.</li></ul>
     <h3>ما لا نفعله</h3>
