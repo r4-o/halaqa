@@ -51,7 +51,7 @@ button.pill{border:0}
 .wait-item:last-child{border:0}
 #call{position:fixed;inset:0;background:#0f1713;color:#fff;z-index:50;display:flex;flex-direction:column}
 .call-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:10px;flex-wrap:wrap}
-.timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
+.timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;font-size:19px}
 .rec{display:inline-flex;align-items:center;gap:6px;background:rgba(192,57,43,.2);color:#ff8a7e;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700;margin-inline-start:8px}
 .rec i{width:9px;height:9px;border-radius:50%;background:#ff4d3d;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
@@ -85,6 +85,9 @@ details.more summary{font-size:19px;font-weight:700;cursor:pointer}
 .sub{font-size:16px;margin:16px 0 8px}
 .step{font-size:18px;font-weight:700;margin-top:16px}
 .controls button{font-size:17px;padding:14px 18px}
+.sess-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffdf8;color:var(--ink);border-radius:18px;padding:20px;width:min(92vw,420px);z-index:60;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px}
+.sess-panel .sp-title{font-size:21px;font-weight:800;text-align:center;margin-bottom:4px;line-height:1.6}
+.sess-panel button{font-size:18px;padding:14px}
 </style>
 </head>
 <body>
@@ -170,8 +173,12 @@ details.more summary{font-size:19px;font-weight:700;cursor:pointer}
   <div class="controls">
     <button id="micBtn">🎤 المايك</button>
     <button id="camBtn">📷 الكاميرا</button>
+    <button id="swBtn">🔄 قلب الكاميرا</button>
+    <button id="flipBtn">↔️ عكس الصورة</button>
+    <button id="sessBtn" class="hidden">⏱ الحصة</button>
     <button class="red" id="endBtn">إنهاء الدرس</button>
   </div>
+  <div id="sessPanel" class="sess-panel hidden"></div>
 </div>
 
 <div id="modal" class="modal hidden"><div class="card" id="modalBody"></div></div>
@@ -229,7 +236,7 @@ $('modal').addEventListener('click', e => { if (e.target.id==='modal') closeModa
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('تم النسخ ✅'); }catch{ prompt('انسخي الرابط:', t); } }
 
 let me = null;
-let settings = { teacherName:'', rate:0, currency:'$', recMode:'video', curV2:true };
+let settings = { teacherName:'', sessionMin:45, sessionPrice:5, currency:'$', recMode:'video', curV2:true, flipCam:false };
 const money = x => { const n = Math.round((+x||0)*100)/100, c = settings.currency||''; return c==='$' ? '$' + n : n + ' ' + c; };
 let lessons = [];
 let currentDone = [];
@@ -382,7 +389,10 @@ function openCallUI(title){
   $('endBtn').textContent = C.role==='t' ? 'إنهاء الدرس' : 'خروج';
   $('micBtn').classList.remove('off'); $('camBtn').classList.remove('off');
   clearInterval(C.tick);
-  C.tick=setInterval(()=>{ $('timer').textContent = C.startAt ? clock(Date.now()-C.startAt) : '00:00:00'; }, 1000);
+  $('sessBtn').classList.toggle('hidden', C.role!=='t');
+  $('timer').style.color='';
+  applyFlip();
+  C.tick=setInterval(tick, 1000); tick();
 }
 function newPC(v, from){
   if (C.pc){ try{ C.pc.close(); }catch{} }
@@ -420,24 +430,102 @@ function cleanupCall(){
   if (C.local) C.local.getTracks().forEach(t=>t.stop());
   C.local=null; C.remote=null; C.cands={};
   clearInterval(C.tick); clearTimeout(C.rejoinT);
-  $('call').classList.add('hidden'); $('recBadge').classList.add('hidden'); $('copyLinkBtn').classList.add('hidden');
+  $('call').classList.add('hidden'); $('recBadge').classList.add('hidden'); $('copyLinkBtn').classList.add('hidden'); $('sessPanel').classList.add('hidden'); C.sess=null;
 }
 $('micBtn').onclick = () => { if(!C.local) return; const t=C.local.getAudioTracks(); t.forEach(x=>x.enabled=!x.enabled); $('micBtn').classList.toggle('off', t[0] && !t[0].enabled); };
 $('camBtn').onclick = () => { if(!C.local) return; const t=C.local.getVideoTracks(); t.forEach(x=>x.enabled=!x.enabled); $('camBtn').classList.toggle('off', t[0] && !t[0].enabled); };
 $('endBtn').onclick = () => C.role==='t' ? teacherEnd() : studentLeave();
 $('copyLinkBtn').onclick = () => window.open(waLink(C.lesson ? lName(C.lesson) : '', linkFor(C.rid)), '_blank');
 
+/* ====== الحصص + الكاميرا ====== */
+const mmss = ms => { const s=Math.max(0,Math.floor(ms/1000)); return pad(Math.floor(s/60))+':'+pad(s%60); };
+function beep(){ try{ const a=new AudioContext(), o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.25,a.currentTime); o.start(); o.stop(a.currentTime+.5); setTimeout(()=>a.close(),900); }catch{} }
+function tick(){
+  const T = $('timer');
+  if (C.role!=='t' || !C.sess){ T.textContent = C.startAt ? clock(Date.now()-C.startAt) : '00:00:00'; return; }
+  const S = C.sess, now = Date.now(), lim = (+settings.sessionMin||45)*60000;
+  if (S.phase==='session'){
+    const el = now - S.phaseStart;
+    T.textContent = `الحصة ${S.n} · ${mmss(el)} / ${mmss(lim)}`; T.style.color = el>=lim ? '#ffb4a8' : '';
+    if (el>=lim && !S.prompted){ S.prompted=true; beep(); showSess('end'); }
+  } else if (S.phase==='free'){
+    const rem = S.freeEnd - now;
+    T.textContent = `🎁 دقائق مجانية · ${mmss(rem)}`; T.style.color = '#9fe0b8';
+    if (rem<=0 && !S.prompted){ S.prompted=true; beep(); showSess('freeEnd'); }
+  } else { T.textContent = `☕ استراحة · ${mmss(now-S.phaseStart)}`; T.style.color = '#ffd88a'; }
+}
+function showSess(kind){
+  const S = C.sess; if (!S) return;
+  const sp = C.lesson?.sessionPrice ?? C.lesson?.rate ?? settings.sessionPrice;
+  const q = '<br><small style="font-weight:500">وش تبين تسوين الحين؟</small>';
+  const title = kind==='end' ? `✅ انتهت الحصة ${S.n}${q}` : kind==='freeEnd' ? `🎁 انتهت الدقائق المجانية${q}` : S.phase==='break' ? '☕ أنتِ في استراحة' : '⏱ خيارات الحصة';
+  const canResume = S.phase==='break' && S.pausedEl!=null;
+  $('sessPanel').innerHTML = `<div class="sp-title">${title}</div>
+    ${canResume?`<button class="btn gold" data-sp="resume">▶ كمّلي الحصة ${S.n}</button>`:''}
+    <button class="btn ${canResume?'':'gold'}" data-sp="next">▶ حصة جديدة — الحصة ${S.n+1} (${money(sp)})</button>
+    <div class="row" style="gap:8px"><button class="btn grow" data-sp="free5">🎁 ٥ دقائق مجانية</button><button class="btn grow" data-sp="free10">🎁 ١٠ دقائق مجانية</button></div>
+    ${S.phase!=='break'?'<button class="btn" data-sp="break">☕ استراحة</button>':''}
+    <button class="btn red" data-sp="end">⏹ إنهاء الدرس</button>
+    <button class="btn ghost" data-sp="close">إخفاء</button>`;
+  $('sessPanel').classList.remove('hidden');
+}
+function saveSess(){ if (C.sess) updateDoc(doc(db,'teachers',me.uid,'lessons',C.lessonId), { sessions:C.sess.n, freeMinutes:C.sess.free||0 }).catch(console.error); }
+$('sessPanel').addEventListener('click', e => {
+  const b = e.target.closest('[data-sp]'); if (!b) return;
+  const S = C.sess, a = b.dataset.sp, now = Date.now();
+  $('sessPanel').classList.add('hidden');
+  if (a==='close' || !S) return;
+  if (a==='end'){ teacherEnd(); return; }
+  if (S.phase==='break'){ try{ if (rec && rec.state==='paused') rec.resume(); }catch{} }
+  if (a==='next'){ S.n++; Object.assign(S, { phase:'session', phaseStart:now, prompted:false, pausedEl:null }); saveSess(); toast(`بدأت الحصة ${S.n} ✅`); }
+  else if (a==='resume'){ Object.assign(S, { phase:'session', phaseStart:now-(S.pausedEl||0), prompted:false, pausedEl:null }); }
+  else if (a==='free5' || a==='free10'){ const m = a==='free5'?5:10; S.free=(S.free||0)+m; Object.assign(S, { phase:'free', freeEnd:now+m*60000, prompted:false, pausedEl:null }); saveSess(); toast(`🎁 ${m} دقائق مجانية — ما تنحسب`); }
+  else if (a==='break'){ const lim=(+settings.sessionMin||45)*60000; S.pausedEl = (S.phase==='session' && now-S.phaseStart<lim) ? now-S.phaseStart : null; Object.assign(S, { phase:'break', phaseStart:now }); try{ if (rec && rec.state==='recording') rec.pause(); }catch{} }
+  updateDoc(C.roomRef, { phase:S.phase }).catch(()=>{});
+  tick();
+});
+$('sessBtn').onclick = () => showSess('manual');
+function applyFlip(){ $('localV').style.transform = C.myFlip ? 'scaleX(-1)' : ''; $('remoteV').style.transform = C.remoteFlip ? 'scaleX(-1)' : ''; }
+$('flipBtn').onclick = () => {
+  C.myFlip = !C.myFlip; applyFlip();
+  if (C.role==='t'){ settings.flipCam = C.myFlip; setDoc(doc(db,'teachers',me.uid), { flipCam:C.myFlip }, { merge:true }).catch(()=>{}); updateDoc(C.roomRef, { tFlip:C.myFlip }).catch(()=>{}); }
+  else { try{ localStorage.setItem('halaqa_flip', C.myFlip?'1':''); }catch{} updateDoc(C.roomRef, { sFlip:C.myFlip }).catch(()=>{}); }
+  toast(C.myFlip ? 'تم عكس الصورة ↔️' : 'رجعت الصورة مثل ما كانت');
+};
+$('swBtn').onclick = async () => {
+  const cur = C.local && C.local.getVideoTracks()[0];
+  if (!cur){ toast('ما فيه كاميرا شغالة'); return; }
+  try {
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput' && d.deviceId);
+    let v;
+    if (devs.length > 1){ const i = devs.findIndex(d=>d.deviceId===cur.getSettings().deviceId); v = { deviceId:{ exact: devs[(i+1)%devs.length].deviceId } }; }
+    else { C.facing = C.facing==='environment' ? 'user' : 'environment'; v = { facingMode:C.facing }; }
+    cur.stop();
+    let ns;
+    try { ns = await navigator.mediaDevices.getUserMedia({ video:{ ...v, width:{ideal:640}, height:{ideal:480} } }); }
+    catch { ns = await navigator.mediaDevices.getUserMedia({ video:true }); toast('ما لقينا كاميرا ثانية'); }
+    const nt = ns.getVideoTracks()[0];
+    C.local.removeTrack(cur); C.local.addTrack(nt);
+    $('localV').srcObject = C.local;
+    const snd = C.pc && C.pc.getSenders().find(s=>s.track && s.track.kind==='video');
+    if (snd) await snd.replaceTrack(nt);
+    $('camBtn').classList.remove('off');
+    toast('تم قلب الكاميرا 📷');
+  } catch(e){ console.error(e); toast('ما قدرنا نقلب الكاميرا'); }
+};
+
 /* ====== المعلمة داخل المكالمة ====== */
 async function teacherOpenRoom(lessonId){
   const lesson = lessons.find(l=>l.id===lessonId); if (!lesson) return;
-  Object.assign(C, { role:'t', lessonId, lesson, rid:lesson.roomId, roomRef:doc(db,'rooms',lesson.roomId), cands:{}, handledJoin:0, answerSetV:0, startAt:lesson.startedAt||null, pc:null, pcV:0, room:{} });
+  Object.assign(C, { role:'t', lessonId, lesson, rid:lesson.roomId, roomRef:doc(db,'rooms',lesson.roomId), cands:{}, handledJoin:0, answerSetV:0, startAt:lesson.startedAt||null, pc:null, pcV:0, room:{}, sess:null, myFlip:!!settings.flipCam, remoteFlip:false });
   try { C.local = await getMedia(); } catch { return; }
   openCallUI('درس: ' + lesson.studentName);
   $('copyLinkBtn').classList.remove('hidden');
   stageMsg('بانتظار دخول <b>'+esc(lesson.studentName)+'</b>…<br><small>إذا ما أرسلتي الرابط، اضغطي "إرسال الرابط للطالب" فوق</small>');
-  await updateDoc(C.roomRef, { status:'open', teacherName:settings.teacherName||'' }).catch(()=>{});
+  await updateDoc(C.roomRef, { status:'open', teacherName:settings.teacherName||'', tFlip:!!C.myFlip }).catch(()=>{});
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d=s.data()||{}; C.room=d;
+    if (!!d.sFlip !== C.remoteFlip){ C.remoteFlip=!!d.sFlip; applyFlip(); }
     if (d.studentJoinedAt && d.studentJoinedAt > C.handledJoin){ C.handledJoin=d.studentJoinedAt; teacherOffer(); return; }
     if (d.answer && d.answerV===C.pcV && C.pc && C.answerSetV!==C.pcV){
       C.answerSetV=C.pcV;
@@ -457,9 +545,10 @@ async function teacherOffer(){
   await updateDoc(C.roomRef, { offer:{ type:off.type, sdp:off.sdp }, v, answer:null, answerV:null });
 }
 async function teacherConnected(){
+  if (!C.sess) C.sess = { n: C.lesson.sessions || 1, phase:'session', phaseStart: Date.now(), prompted:false, free: C.lesson.freeMinutes || 0 };
   if (!C.startAt){
     C.startAt = Date.now();
-    await updateDoc(doc(db,'teachers',me.uid,'lessons',C.lessonId), { startedAt:C.startAt, status:'live' }).catch(console.error);
+    await updateDoc(doc(db,'teachers',me.uid,'lessons',C.lessonId), { startedAt:C.startAt, status:'live', sessions:C.sess.n }).catch(console.error);
   }
   updateDoc(C.roomRef, { startedAt:C.startAt, recording: settings.recMode!=='off' }).catch(()=>{});
   if (rec && recVideoTrack && recVideoTrack.readyState==='ended') await stopRecording();
@@ -473,15 +562,16 @@ async function teacherEnd(){
   if (!confirm('إنهاء الدرس؟')) return;
   const end = Date.now();
   const minutes = Math.max(1, Math.round((end - C.startAt)/60000));
-  const rate = Number(C.lesson.rate ?? settings.rate) || 0;
-  const price = calcPrice(minutes, rate);
-  await updateDoc(doc(db,'teachers',me.uid,'lessons',C.lessonId), { status:'done', endedAt:end, minutes, price }).catch(console.error);
-  await updateDoc(C.roomRef, { status:'ended', recording:false }).catch(()=>{});
+  const sessions = (C.sess && C.sess.n) || C.lesson.sessions || 1;
+  const sp = Number(C.lesson.sessionPrice ?? C.lesson.rate ?? settings.sessionPrice) || 0;
+  const price = Math.round(sessions*sp*100)/100;
+  await updateDoc(doc(db,'teachers',me.uid,'lessons',C.lessonId), { status:'done', endedAt:end, minutes, sessions, sessionPrice:sp, rate:sp, freeMinutes:(C.sess && C.sess.free)||0, price }).catch(console.error);
+  await updateDoc(C.roomRef, { status:'ended', recording:false, phase:'ended' }).catch(()=>{});
   const hadRec = !!rec;
   await stopRecording();
   cleanupCall();
   renderRecs();
-  toast(`انتهى الدرس ✅ ${dur(minutes)} — ${money(price)}` + (hadRec ? ' · الحلقة محفوظة في التسجيلات' : ''));
+  toast(`انتهى الدرس ✅ ${sesWord(sessions)} — ${money(price)}` + (hadRec ? ' · الحلقة محفوظة في التسجيلات' : ''));
 }
 
 /* ====== الطالب ====== */
@@ -501,12 +591,16 @@ async function studentFlow(rid){
 const endedHTML = () => '<div class="big">انتهى الدرس 🌿</div><p class="muted">جزاك الله خيرًا، نشوفك الدرس الجاي إن شاء الله</p>';
 async function studentJoin(){
   try { C.local = await getMedia(); } catch { return; }
+  try { C.myFlip = !!localStorage.getItem('halaqa_flip'); } catch { C.myFlip = false; }
+  C.remoteFlip = false;
   openCallUI('درس مع ' + (C.room.teacherName || 'المعلمة'));
   stageMsg('بانتظار المعلمة…');
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d=s.data()||{}; C.room=d;
     if (d.status==='ended'){ studentEnded(); return; }
     C.startAt = d.startedAt || null;
+    if (!!d.tFlip !== C.remoteFlip){ C.remoteFlip=!!d.tFlip; applyFlip(); }
+    if (d.phase==='break') stageMsg('☕ استراحة قصيرة… الدرس يكمل بعد شوي'); else if (C.pc && C.pc.connectionState==='connected') stageMsg('');
     $('recBadge').classList.toggle('hidden', !d.recording);
     if (d.offer && d.v > C.joinV && d.v !== C.answeredV) studentAnswer(d);
   }));
@@ -517,7 +611,7 @@ async function studentJoin(){
 }
 function studentRequestJoin(){
   C.joinV = C.room.v || 0;
-  updateDoc(C.roomRef, { studentJoinedAt: Date.now() }).catch(console.error);
+  updateDoc(C.roomRef, { studentJoinedAt: Date.now(), sFlip: !!C.myFlip }).catch(console.error);
 }
 async function studentAnswer(d){
   C.answeredV = d.v;
@@ -550,10 +644,11 @@ const sum = (arr,f) => arr.reduce((a,l)=>a+(+f(l)||0),0);
 const doneLessons = () => lessons.filter(l=>l.status==='done');
 const lessonsOf = sid => doneLessons().filter(l=>l.studentId===sid);
 const inMonth = (l,m) => monthKey(l.startedAt||l.createdAt)===m;
-const rateFor = s => (s && s.rate!=null && s.rate!=='') ? +s.rate : (+settings.rate||0);
+const rateFor = s => (s && s.rate!=null && s.rate!=='') ? +s.rate : (+settings.sessionPrice||0);
 const statsOf = list => ({ n:list.length, min:sum(list,l=>l.minutes), total:sum(list,l=>l.price), un:sum(list.filter(l=>!l.paid),l=>l.price) });
 const unCell = v => `<td style="color:${v?'#a0621a':'inherit'};white-space:nowrap">${money(v)}</td>`;
 const lessonsWord = n => n===1 ? 'درس' : n===2 ? 'درسين' : `${n} دروس`;
+const sesWord = n => n===1 ? 'حصة واحدة' : n===2 ? 'حصتين' : `${n} حصص`;
 function refreshView(){
   if (!view || $('modal').classList.contains('hidden')) return;
   const sc = $('modalBody').scrollTop;
@@ -590,7 +685,7 @@ function render(){
   $('emptyMsg').classList.toggle('hidden', done.length>0);
   $('lessonCards').innerHTML = done.map(l=>{ const hasRec = recsCache.some(r=>r.lessonId===l.id); return `<div class="lcard">
     <div class="grow"><b style="font-size:18px">${esc(lName(l))}</b>${sNote(lStu(l))}
-      <div class="muted" style="font-size:15px">${fDate(l.startedAt)} · ${fTime(l.startedAt)} · ${dur(l.minutes)}</div>
+      <div class="muted" style="font-size:15px">${fDate(l.startedAt)} · ${fTime(l.startedAt)} · ${dur(l.minutes)}${l.sessions?` · ${sesWord(l.sessions)}`:''}</div>
       ${l.notes?`<div class="notes">${esc(l.notes)}</div>`:''}</div>
     <b style="font-size:18px">${money(l.price)}</b>
     <button class="pill ${l.paid?'paid':'unpaid'}" style="font-size:14px;padding:8px 12px" data-act="paid" data-id="${l.id}">${l.paid?'مدفوع ✓':'غير مدفوع'}</button>
@@ -643,7 +738,7 @@ function studentModal(sid){
   const m = $('monthIn').value, mo = statsOf(all.filter(l=>inMonth(l,m))), at = statsOf(all);
   const f = famById(s.familyId);
   openModal(`<h2>👤 ${esc(s.name)}</h2>
-    <p class="muted" style="font-size:13px">${s.note?esc(s.note)+' · ':''}${f?`<a href="#" data-act="fam" data-id="${f.id}" style="color:var(--green)">🏠 ${esc(f.name)}</a> · `:''}سعر الساعة: ${money(rateFor(s))}${s.archived?' · 📦 مؤرشف':''}</p>
+    <p class="muted" style="font-size:13px">${s.note?esc(s.note)+' · ':''}${f?`<a href="#" data-act="fam" data-id="${f.id}" style="color:var(--green)">🏠 ${esc(f.name)}</a> · `:''}سعر الحصة: ${money(rateFor(s))}${s.archived?' · 📦 مؤرشف':''}</p>
     <div class="stats" style="margin-top:12px">
       <div class="stat"><b>${lessonsWord(mo.n)}</b><span>هذا الشهر · ${dur(mo.min)}</span></div>
       <div class="stat"><b>${money(mo.total)}</b><span>دخل هذا الشهر</span></div>
@@ -699,8 +794,8 @@ function studentForm(sid, after){
     <label>العائلة (للإخوان اللي أهلهم يدفعون لهم مع بعض)</label>
     <select id="fFam"><option value="">بدون عائلة</option>${famOpts}<option value="__new">＋ عائلة جديدة…</option></select>
     <input id="fFamNew" class="hidden" style="margin-top:8px" placeholder="اسم العائلة، مثلاً: عائلة أم خالد">
-    <label>سعر الساعة الخاص فيه (اختياري)</label>
-    <input type="number" id="fRate" min="0" step="0.5" value="${s.rate??''}" placeholder="فاضي = السعر العام (${money(settings.rate)})">
+    <label>سعر الحصة الخاص فيه (اختياري)</label>
+    <input type="number" id="fRate" min="0" step="0.5" value="${s.rate??''}" placeholder="فاضي = السعر العام (${money(settings.sessionPrice)})">
     ${sid?`<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin-top:12px"><input type="checkbox" id="fArch" style="width:auto" ${s.archived?'checked':''}> أرشفة (ما عاد يدرس — دروسه تظل محفوظة)</label>`:''}
     <div class="row" style="margin-top:16px"><button class="btn grow" id="fSave">حفظ</button><button class="btn ghost" data-act="close">إلغاء</button></div>`);
   const famSel = $('fFam');
@@ -766,7 +861,7 @@ async function createLessonFor(sid){
   const roomRef = doc(collection(db,'rooms')); const id = roomRef.id;
   try {
     await setDoc(roomRef, { teacherUid:me.uid, teacherName:settings.teacherName||'', studentName:s.name, status:'open', v:0, createdAt:Date.now(), recording:false });
-    await setDoc(doc(db,'teachers',me.uid,'lessons',id), { studentId:sid, studentName:s.name, familyId:s.familyId||null, roomId:id, status:'waiting', createdAt:Date.now(), startedAt:null, endedAt:null, minutes:0, rate:rateFor(s), price:0, notes:'', paid:false });
+    await setDoc(doc(db,'teachers',me.uid,'lessons',id), { studentId:sid, studentName:s.name, familyId:s.familyId||null, roomId:id, status:'waiting', createdAt:Date.now(), startedAt:null, endedAt:null, minutes:0, rate:rateFor(s), sessionPrice:rateFor(s), sessionMin:+settings.sessionMin||45, sessions:0, price:0, notes:'', paid:false });
     showLink(id, true);
   } catch(e){ console.error(e); alert('صار خطأ — تأكدي إن قواعد Firestore منسوخة صح'); }
 }
@@ -789,35 +884,37 @@ function showLink(id){
   $('lEnter').onclick = () => { closeModal(); teacherOpenRoom(id); };
 }
 function editLesson(id){
-  const l = id ? lessons.find(x=>x.id===id) : { studentId:'', studentName:'', startedAt:Date.now(), minutes:60, rate:+settings.rate||0, notes:'', paid:false };
+  const l = id ? lessons.find(x=>x.id===id) : { studentId:'', studentName:'', startedAt:Date.now(), minutes:+settings.sessionMin||45, sessions:1, sessionPrice:+settings.sessionPrice||0, notes:'', paid:false };
   if (!l) return;
   const act = students.filter(s=>!s.archived || s.id===l.studentId).sort(byName);
   const opts = (l.studentId ? '' : (id ? `<option value="">${esc(l.studentName)} (غير مربوط)</option>` : '<option value="">— اختاري —</option>'))
              + act.map(s=>`<option value="${s.id}" ${s.id===l.studentId?'selected':''}>${esc(sLabel(s))}</option>`).join('');
+  const sp0 = l.sessionPrice ?? l.rate ?? rateFor(lStu(l));
   openModal(`<h2>${id?'تعديل الدرس':'إضافة درس يدوي'}</h2>
     <label>الطالب</label><select id="eStu">${opts}</select>
     <label>التاريخ والوقت</label><input type="datetime-local" id="eStart" value="${toLocal(l.startedAt||l.createdAt)}">
     <div class="row">
-      <div class="grow"><label>المدة (دقائق)</label><input type="number" id="eMin" min="0" value="${l.minutes||0}"></div>
-      <div class="grow"><label>سعر الساعة (${esc(settings.currency)})</label><input type="number" id="eRate" min="0" step="0.5" value="${l.rate??0}"></div>
+      <div class="grow"><label>عدد الحصص</label><input type="number" id="eSes" min="0" step="1" value="${l.sessions ?? 1}"></div>
+      <div class="grow"><label>سعر الحصة (${esc(settings.currency)})</label><input type="number" id="eRate" min="0" step="0.5" value="${sp0}"></div>
     </div>
-    <p style="margin-top:10px">المبلغ: <b id="ePrice"></b></p>
+    <p style="margin-top:10px;font-size:18px">المبلغ: <b id="ePrice"></b></p>
+    <label>المدة الفعلية بالدقائق (للعلم بس)</label><input type="number" id="eMin" min="0" value="${l.minutes||0}">
     <label>ملاحظات الدرس (وين وصل، الواجب…)</label><textarea id="eNotes" rows="3">${esc(l.notes||'')}</textarea>
-    <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin-top:12px"><input type="checkbox" id="ePaid" style="width:auto" ${l.paid?'checked':''}> تم الدفع</label>
-    <p class="muted" style="font-size:12.5px;margin-top:10px">🔒 الدرس محفوظ في الدفتر للأبد — تقدرين تعدلينه بس ما ينحذف.</p>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px;margin-top:12px"><input type="checkbox" id="ePaid" style="width:auto" ${l.paid?'checked':''}> تم الدفع</label>
+    <p class="muted" style="font-size:13px;margin-top:10px">🔒 الدرس محفوظ في الدفتر للأبد — تقدرين تعدلينه بس ما ينحذف.</p>
     <div class="row" style="margin-top:12px">
       <button class="btn grow" id="eSave">حفظ</button>
       <button class="btn ghost" data-act="close">إلغاء</button>
     </div>`);
-  const upd = () => $('ePrice').textContent = money(calcPrice($('eMin').value, $('eRate').value));
-  upd(); $('eMin').oninput = upd; $('eRate').oninput = upd;
+  const upd = () => $('ePrice').textContent = money(Math.round((+$('eSes').value||0)*(+$('eRate').value||0)*100)/100);
+  upd(); $('eSes').oninput = upd; $('eRate').oninput = upd;
   if (!id) $('eStu').onchange = () => { const s=stuById($('eStu').value); if (s){ $('eRate').value = rateFor(s); upd(); } };
   $('eSave').onclick = async () => {
     const sid = $('eStu').value, s = stuById(sid);
     if (!id && !s){ toast('اختاري الطالب'); return; }
     const start = new Date($('eStart').value).getTime() || Date.now();
-    const minutes = Math.max(0, +$('eMin').value || 0), rate = +$('eRate').value || 0;
-    const data = { startedAt:start, endedAt:start+minutes*60000, minutes, rate, price:calcPrice(minutes,rate), notes:$('eNotes').value, paid:$('ePaid').checked, status:'done' };
+    const minutes = Math.max(0, +$('eMin').value || 0), sessions = Math.max(0, Math.round(+$('eSes').value || 0)), sp = +$('eRate').value || 0;
+    const data = { startedAt:start, endedAt:start+minutes*60000, minutes, sessions, sessionPrice:sp, rate:sp, price:Math.round(sessions*sp*100)/100, notes:$('eNotes').value, paid:$('ePaid').checked, status:'done' };
     if (s) Object.assign(data, { studentId:s.id, studentName:s.name, familyId:s.familyId||null });
     try {
       if (id) await updateDoc(doc(db,'teachers',me.uid,'lessons',id), data);
@@ -829,10 +926,10 @@ function editLesson(id){
 async function finishLesson(id){
   const l = lessons.find(x=>x.id===id); if (!l || !l.startedAt) return;
   const minutes = Math.max(1, Math.round((Date.now()-l.startedAt)/60000));
-  const rate = +l.rate || 0;
-  await updateDoc(doc(db,'teachers',me.uid,'lessons',id), { status:'done', endedAt:Date.now(), minutes, price:calcPrice(minutes,rate) }).catch(console.error);
+  const sessions = l.sessions || 1, sp = +(l.sessionPrice ?? l.rate ?? settings.sessionPrice) || 0;
+  await updateDoc(doc(db,'teachers',me.uid,'lessons',id), { status:'done', endedAt:Date.now(), minutes, sessions, sessionPrice:sp, price:Math.round(sessions*sp*100)/100 }).catch(console.error);
   if (l.roomId) updateDoc(doc(db,'rooms',l.roomId), { status:'ended', recording:false }).catch(()=>{});
-  toast('انضاف للدفتر — عدلي المدة إذا ما كانت صحيحة');
+  toast('انضاف للدفتر — عدلي عدد الحصص إذا ما كان صحيح');
   setTimeout(()=>editLesson(id), 400);
 }
 async function delLesson(id){
@@ -848,8 +945,9 @@ function settingsModal(){
   openModal(`<h2>⚙️ الإعدادات</h2>
     <label>اسمك (يظهر للطالب)</label><input id="sName" value="${esc(settings.teacherName)}" placeholder="مثلاً: الشيخة …">
     <div class="row">
-      <div class="grow"><label>سعر الساعة العام</label><input type="number" id="sRate" min="0" step="0.5" value="${settings.rate||0}"></div>
-      <div style="width:110px"><label>العملة</label><input id="sCur" value="${esc(settings.currency)}"></div>
+      <div class="grow"><label>مدة الحصة (دقائق)</label><input type="number" id="sMin" min="1" value="${settings.sessionMin||45}"></div>
+      <div class="grow"><label>سعر الحصة</label><input type="number" id="sPrice" min="0" step="0.5" value="${settings.sessionPrice??5}"></div>
+      <div style="width:90px"><label>العملة</label><input id="sCur" value="${esc(settings.currency)}"></div>
     </div>
     <label>التسجيل</label>
     <select id="sRec">
@@ -857,18 +955,18 @@ function settingsModal(){
       <option value="audio" ${settings.recMode==='audio'?'selected':''}>صوت فقط (ملف أصغر)</option>
       <option value="off" ${settings.recMode==='off'?'selected':''}>بدون تسجيل</option>
     </select>
-    <p class="muted" style="font-size:12.5px;margin-top:8px">التسجيل ينحفظ داخل الموقع في قسم "تسجيلات الحلقات"، وينحذف تلقائيًا بعد ٧ أيام. السعر الجديد يطبق على الدروس الجاية فقط، وتقدرين تحطين سعر خاص لأي طالب من قسمه.</p>
+    <p class="muted" style="font-size:14px;margin-top:8px">لما تخلص مدة الحصة يطلع لك تنبيه: تكملين حصة ثانية، أو دقائق مجانية، أو استراحة، أو تنهين الدرس. السعر الجديد يطبق على الدروس الجاية، وتقدرين تحطين سعر خاص لأي طالب من قسمه. التسجيل ينحفظ في "تسجيلات الحلقات" وينحذف بعد ٧ أيام.</p>
     <div class="row" style="margin-top:16px"><button class="btn grow" id="sSave">حفظ</button><button class="btn ghost" data-act="close">إلغاء</button></div>`);
   $('sSave').onclick = async () => {
-    settings = { teacherName:$('sName').value.trim(), rate:+$('sRate').value||0, currency:$('sCur').value.trim(), recMode:$('sRec').value };
+    Object.assign(settings, { teacherName:$('sName').value.trim(), sessionMin:Math.max(1, +$('sMin').value||45), sessionPrice:Math.max(0, +$('sPrice').value||0), currency:$('sCur').value.trim()||'$', recMode:$('sRec').value });
     await setDoc(doc(db,'teachers',me.uid), settings, { merge:true }).catch(console.error);
     closeModal(); render(); toast('تم الحفظ ✅');
   };
 }
 function exportCSV(all){
-  const rows = [['التاريخ','الطالب','وصف الطالب','العائلة','من','إلى','الدقائق','سعر الساعة','المبلغ','مدفوع','ملاحظات']];
+  const rows = [['التاريخ','الطالب','وصف الطالب','العائلة','من','إلى','الدقائق','الحصص','سعر الحصة','المبلغ','مدفوع','ملاحظات']];
   const list = all ? doneLessons().sort((a,b)=>(a.startedAt||0)-(b.startedAt||0)) : currentDone;
-  list.forEach(l=>{ const s=lStu(l); rows.push([new Date(l.startedAt).toLocaleDateString(L), lName(l), s?.note||'', famById(s?.familyId)?.name||'', fTime(l.startedAt), l.endedAt?fTime(l.endedAt):'', l.minutes, l.rate, l.price, l.paid?'نعم':'لا', l.notes||'']); });
+  list.forEach(l=>{ const s=lStu(l); rows.push([new Date(l.startedAt).toLocaleDateString(L), lName(l), s?.note||'', famById(s?.familyId)?.name||'', fTime(l.startedAt), l.endedAt?fTime(l.endedAt):'', l.minutes, l.sessions??'', l.sessionPrice??l.rate, l.price, l.paid?'نعم':'لا', l.notes||'']); });
   const csv = '﻿' + rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
   const a=document.createElement('a'); a.href=url; a.download = all ? 'دفتر الدروس كامل.csv' : `دفتر الدروس ${$('monthIn').value}.csv`; a.click();
@@ -925,7 +1023,7 @@ else {
     me = u;
     try {
       const s = await getDoc(doc(db,'teachers',u.uid));
-      if (s.exists()){ Object.assign(settings, s.data()); if (!settings.curV2){ if (settings.currency==='€' || !settings.currency) settings.currency='$'; settings.curV2=true; setDoc(doc(db,'teachers',u.uid), { currency:settings.currency, curV2:true }, { merge:true }).catch(()=>{}); } }
+      if (s.exists()){ Object.assign(settings, s.data()); if (settings.sessionPrice==null){ settings.sessionMin=45; settings.sessionPrice=5; setDoc(doc(db,'teachers',u.uid), { sessionMin:45, sessionPrice:5 }, { merge:true }).catch(()=>{}); } if (!settings.curV2){ if (settings.currency==='€' || !settings.currency) settings.currency='$'; settings.curV2=true; setDoc(doc(db,'teachers',u.uid), { currency:settings.currency, curV2:true }, { merge:true }).catch(()=>{}); } }
       else { settings.teacherName = u.displayName || ''; await setDoc(doc(db,'teachers',u.uid), settings); }
     } catch(e){ console.error(e); }
     $('who').textContent = settings.teacherName || u.email;
