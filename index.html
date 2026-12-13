@@ -546,6 +546,82 @@ button.srow:hover .chev{transform:translateX(-3px)}
   #call .controls svg{width:21px;height:21px}
   #call .controls em{font-size:11px}
 }
+
+/* ================= لمسات v4 ================= */
+/* المصحف: شريط أدوات أنيق */
+.mush-h{padding:10px 12px;background:linear-gradient(180deg,#14513b,#0c3427);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.mush-h .pg{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(226,196,138,.12);border:1px solid rgba(226,196,138,.4)}
+.mush-h .pg svg,.mush-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mush-h .pg svg{stroke:#ecd39c}
+.mush-h .mt2 b{font-size:21px}
+.mush-tools{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;padding:8px 10px;background:#f6efdd;border-bottom:1px solid #e7dcc7}
+.mush-tools label{margin:0;display:flex;align-items:center;gap:6px;background:#fffdf7;border:1px solid #e2d3b0;border-radius:14px;padding:0 10px;height:42px;color:#14513b}
+.mt-sura{flex:1;min-width:0}
+.mt-sura select{flex:1;min-width:0;border:0;background:transparent;box-shadow:none!important;padding:0;height:40px;font-weight:700;font-size:15px;color:#1c2a23;-webkit-appearance:none;appearance:none}
+.mt-ay span{font-size:13px;font-weight:700;color:#a97c33}
+.mt-ay input{width:46px;border:0;background:transparent;box-shadow:none!important;padding:0;text-align:center;font-weight:800;font-size:16px;color:#1c2a23}
+.mt-pin{height:42px;display:flex;align-items:center;gap:5px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#ecd394,#b88a3e);color:#2a1e08;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(184,138,62,.3);flex-shrink:0}
+.mt-x{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:1px solid #e2d3b0;color:#6f7c74;flex-shrink:0}
+.mushaf{animation:mushIn .45s var(--ease) both}
+.mushaf.closing{animation:mushOut .35s ease-in both}
+@keyframes mushIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes mushOut{to{opacity:0;transform:translateY(40px) scale(.97)}}
+html[data-theme=dark] .mush-tools select,html[data-theme=dark] .mush-tools input{color:#1c2a23}
+
+/* تكبير كاميرتي */
+#localV{cursor:pointer;transition:all .35s var(--ease)}
+#call.swap #localV{inset:0;left:0;bottom:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;border-radius:0;border:0;object-fit:contain;background:#000;z-index:1}
+#call.swap #remoteV{position:absolute;bottom:14px;left:14px;width:28%;max-width:190px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.3);z-index:3;cursor:pointer;background:#1c2a23}
+#call.swap .remote-off{inset:auto;left:14px;bottom:14px;width:28%;max-width:190px;aspect-ratio:3/4;border-radius:14px;background:#1c2a23;z-index:4;pointer-events:auto;cursor:pointer}
+#call.swap .remote-off span{width:48px;height:48px;font-size:22px}
+#call.swap .remote-off b{font-size:12px;text-align:center;padding:0 6px}
+
+/* الاستراحة على الشاشتين */
+.break-ov{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:radial-gradient(600px 400px at 50% 40%,rgba(29,107,79,.55),rgba(6,20,15,.92));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .4s both}
+.bo-card{text-align:center;color:#f3ead6;display:flex;flex-direction:column;align-items:center;gap:6px;animation:popIn .5s var(--spring) both}
+.bo-card b{font-family:var(--serif);font-size:30px;color:var(--gold3)}
+.bo-card small{opacity:.75;font-size:15px}
+.bo-time{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#fff;text-shadow:0 0 24px rgba(236,211,156,.35)}
+.bo-card .btn{margin-top:14px;padding:14px 26px;font-size:17px}
+.bo-cup{position:relative;width:110px;height:110px;margin-bottom:6px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(226,196,138,.12);border:1px solid rgba(226,196,138,.4);box-shadow:0 0 40px rgba(226,196,138,.18)}
+.bo-cup svg{width:62px;height:62px;fill:none;stroke:#ecd39c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bo-cup i{position:absolute;top:14px;width:4px;height:18px;border-radius:4px;background:rgba(236,211,156,.75);animation:steam 2.2s ease-in-out infinite}
+.bo-cup i:nth-child(1){left:42px}.bo-cup i:nth-child(2){left:53px;animation-delay:.5s}.bo-cup i:nth-child(3){left:64px;animation-delay:1s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleY(.6)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px) scaleY(1.2)}}
+.break-ov.closing{animation:fadeIn .3s reverse both}
+
+/* لوحة الحصة الجديدة */
+#sessPanel.sess-panel{inset:0;margin:0;width:auto;height:auto;max-height:none;padding:16px;border-radius:0;box-shadow:none;background:rgba(4,14,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;flex-direction:row;align-items:center;justify-content:center;animation:fadeIn .25s both;overflow:auto}
+.sp-card{width:min(94vw,440px);border-radius:28px;padding:18px;color:#f3ead6;position:relative;
+  background:linear-gradient(160deg,rgba(29,107,79,.96),rgba(10,38,28,.98));border:1px solid rgba(226,196,138,.35);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);animation:popIn .45s var(--spring) both}
+.sp-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sp-ring{--p:0;width:72px;height:72px;border-radius:50%;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(closest-side,#0e3426 78%,transparent 80% 100%),conic-gradient(#ecd39c calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.sp-ring b{font-size:26px;line-height:1;color:#fff}
+.sp-ring small{font-size:11px;opacity:.75}
+.sp-ht{flex:1;min-width:0}
+.sp-ht b{display:block;font-family:var(--serif);font-size:23px;color:var(--gold3);line-height:1.35}
+.sp-ht small{opacity:.8;font-size:14px}
+.sp-x{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);color:#f3ead6;font-size:16px;flex-shrink:0}
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-tile{display:flex;align-items:center;gap:10px;text-align:start;padding:12px;border-radius:18px;color:#f3ead6;background:rgba(255,255,255,.06);border:1px solid rgba(226,196,138,.2);
+  transition:transform .25s var(--spring),background .25s,border-color .25s;animation:fadeUp .45s var(--ease) both}
+.sp-tile:nth-child(2){animation-delay:.04s}.sp-tile:nth-child(3){animation-delay:.08s}.sp-tile:nth-child(4){animation-delay:.12s}.sp-tile:nth-child(5){animation-delay:.16s}.sp-tile:nth-child(6){animation-delay:.2s}
+.sp-tile:hover{background:rgba(255,255,255,.1);border-color:rgba(226,196,138,.45)}
+.sp-tile:active{transform:scale(.95)}
+.sp-tile i{width:42px;height:42px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(226,196,138,.14)}
+.sp-tile svg{width:22px;height:22px;fill:none;stroke:#ecd39c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sp-tile b{display:block;font-size:16px;line-height:1.3}
+.sp-tile small{display:block;font-size:12.5px;opacity:.75}
+.sp-tile.wide{grid-column:1/-1}
+.sp-tile.gold{background:linear-gradient(180deg,#ecd394,#b88a3e);color:#2a1e08;border-color:#ecd394;box-shadow:0 10px 24px rgba(184,138,62,.3)}
+.sp-tile.gold i{background:rgba(42,30,8,.12)}
+.sp-tile.gold svg{stroke:#2a1e08}
+.sp-tile.red{background:rgba(201,73,60,.18);border-color:rgba(224,90,76,.45)}
+.sp-tile.red i{background:rgba(224,90,76,.25)}
+.sp-tile.red svg{stroke:#ffb4a8}
+.num{font-family:-apple-system,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -736,21 +812,25 @@ button.srow:hover .chev{transform:translateX(-3px)}
   </div>
   <div class="stage">
     <video id="remoteV" autoplay playsinline></video>
+    <div id="breakOv" class="break-ov hidden"><div class="bo-card">
+      <div class="bo-cup"><i></i><i></i><i></i><svg viewBox="0 0 64 64"><path d="M12 26h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path d="M46 30h4a6 6 0 0 1 0 12h-5"/><path d="M8 58h44"/></svg></div>
+      <b>استراحة قصيرة</b><div class="bo-time" id="boTime">00:00</div><small id="boSub">سيُستأنف الدرس بعد قليل</small>
+      <button class="btn gold hidden" id="boResume">▶ استئناف الدرس</button>
+    </div></div>
     <div id="remoteOff" class="remote-off hidden"><div><span>📷</span><b id="remoteOffT">الكاميرا مغلقة</b></div></div>
     <div id="stageMsg" class="stage-msg"></div>
     <video id="localV" autoplay playsinline muted></video>
     <div id="mushaf" class="mushaf hidden">
       <div class="mush-h">
-        <button class="pg" id="mPrevPg" title="الصفحة السابقة">›</button>
+        <button class="pg" id="mPrevPg" title="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
         <div class="mt2"><b id="mTitle">المصحف</b><small id="mSub"></small></div>
-        <button class="pg" id="mNextPg" title="الصفحة التالية">‹</button>
+        <button class="pg" id="mNextPg" title="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
       </div>
       <div class="mush-tools" id="mTools">
-        <select id="mSura"></select>
-        <input id="mAyah" type="number" inputmode="numeric" min="1" placeholder="آية">
-        <button class="btn sm" id="mGo">انتقال</button>
-        <button class="btn sm gold" id="mPin">📌 حفظ كموضع وقوف</button>
-        <button class="btn sm soft" id="mClose">إغلاق</button>
+        <label class="mt-sura"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><select id="mSura"></select></label>
+        <label class="mt-ay"><span>آية</span><input id="mAyah" type="number" inputmode="numeric" min="1" value="1"></label>
+        <button class="mt-pin" id="mPin" title="حفظ كموضع وقوف"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>حفظ</span></button>
+        <button class="mt-x" id="mClose" title="إغلاق المصحف"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="mush-body" id="mBody"></div>
     </div>
@@ -1171,6 +1251,13 @@ function showLocal(){
   $('localV').srcObject = t ? new MediaStream([t]) : null;
   $('localV').classList.toggle('hidden', !t);
 }
+function toggleSwap(){
+  if (!$('call').classList.contains('swap') && !(C.camTrack || C.share)){ toast('يُرجى تشغيل الكاميرا أولًا'); return; }
+  $('call').classList.toggle('swap');
+}
+$('localV').addEventListener('click', toggleSwap);
+$('remoteV').addEventListener('click', () => { if ($('call').classList.contains('swap')) toggleSwap(); });
+$('remoteOff').addEventListener('click', () => { if ($('call').classList.contains('swap')) toggleSwap(); });
 function remoteCam(on){
   C.remoteCamOn = !!on;
   $('remoteOffT').textContent = C.role==='t' ? 'كاميرا الطالب مغلقة' : `كاميرا ${tTitle(C.room)} مغلقة`;
@@ -1186,7 +1273,8 @@ async function setCam(on){
   if (!C.share){ const tx = vTx(); if (tx) await tx.sender.replaceTrack(C.camTrack).catch(()=>{}); }
   showLocal(); syncFlip();
   $('camBtn').classList.toggle('off', !C.camTrack);
-  toast(C.camTrack ? '📷 الكاميرا تعمل' : '📷 الكاميرا مغلقة', 1500);
+  if (!C.camTrack && !C.share) $('call').classList.remove('swap');
+  toast(C.camTrack ? '📷 الكاميرا تعمل — اضغط على مربعك لتكبيره' : '📷 الكاميرا مغلقة', 2200);
 }
 function stageMsg(t){ const m=$('stageMsg'); if (!t){ m.classList.add('hidden'); return; } m.innerHTML=t; m.classList.remove('hidden'); }
 function openCallUI(title){
@@ -1245,7 +1333,8 @@ function cleanupCall(){
   C.local=null; C.remote=null; C.cands={}; C.sess=null;
   clearInterval(C.tick); clearTimeout(C.rejoinT);
   $('call').classList.add('hidden'); $('recBadge').classList.add('hidden'); $('sessPanel').classList.add('hidden');
-  M.open = false; $('mushaf').classList.add('hidden'); $('call').classList.remove('mushaf-on');
+  M.open = false; $('mushaf').classList.add('hidden'); $('call').classList.remove('mushaf-on','swap');
+  $('breakOv').classList.add('hidden');
   keepAwake(false);
 }
 function toggleTrack(kind, btn){
@@ -1350,8 +1439,15 @@ function mushafHTML(ayahs, hl){
 }
 async function showMushaf(state){
   const box = $('mushaf');
-  if (!state || !state.open){ box.classList.add('hidden'); $('call').classList.remove('mushaf-on'); $('mushafBtn').classList.remove('on'); M.open = false; return; }
-  M.open = true; box.classList.remove('hidden'); $('call').classList.add('mushaf-on'); $('mushafBtn').classList.add('on');
+  if (!state || !state.open){
+    M.open = false; $('mushafBtn').classList.remove('on');
+    if (!box.classList.contains('hidden') && !box.classList.contains('closing')){
+      box.classList.add('closing');
+      setTimeout(()=>{ if (!M.open){ box.classList.add('hidden'); $('call').classList.remove('mushaf-on'); } box.classList.remove('closing'); }, 340);
+    } else if (box.classList.contains('hidden')) $('call').classList.remove('mushaf-on');
+    return;
+  }
+  M.open = true; box.classList.remove('hidden','closing'); $('call').classList.add('mushaf-on'); $('mushafBtn').classList.add('on');
   box.classList.toggle('t', C.role==='t');
   $('mTools').classList.toggle('hidden', C.role!=='t');
   $('mPrevPg').style.visibility = $('mNextPg').style.visibility = C.role==='t' ? 'visible' : 'hidden';
@@ -1391,12 +1487,16 @@ $('mushafBtn').onclick = async () => {
 $('mPrevPg').onclick = () => { if (M.page > 1) setMushaf(M.page - 1, null); };
 $('mNextPg').onclick = () => { if (M.page < 604) setMushaf(M.page + 1, null); };
 $('mClose').onclick = () => { M.open = false; showMushaf(null); pushMushaf(); };
-$('mGo').onclick = async () => {
+async function goSuraAyah(){
   const n = +$('mSura').value, max = SURAHS[n-1][1];
   let ay = Math.round(+$('mAyah').value || 1); if (ay < 1) ay = 1;
-  if (ay > max){ toast(`سورة ${suraName(n)} عدد آياتها ${toAr(max)}`); return; }
+  if (ay > max){ toast(`سورة ${suraName(n)} عدد آياتها ${toAr(max)}`); ay = max; $('mAyah').value = max; }
   try { setMushaf(await pageOf(n, ay), `${n}:${ay}`); } catch { toast('تعذّر الانتقال — يُرجى التحقق من الاتصال'); }
-};
+}
+$('mSura').onchange = () => { $('mAyah').value = 1; $('mAyah').max = SURAHS[+$('mSura').value-1][1]; goSuraAyah(); };
+$('mAyah').addEventListener('change', goSuraAyah);
+$('mAyah').addEventListener('keydown', e => { if (e.key==='Enter') $('mAyah').blur(); });
+$('mAyah').addEventListener('focus', () => $('mAyah').select());
 $('mBody').addEventListener('click', e => {
   if (C.role !== 't') return;
   const a = e.target.closest('.ay'); if (!a) return;
@@ -1418,9 +1518,26 @@ $('mPin').onclick = async () => {
 
 /* ============ الحصص أثناء الدرس ============ */
 function beep(){ try{ const a=new AudioContext(), o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.25,a.currentTime); o.start(); o.stop(a.currentTime+.5); setTimeout(()=>a.close(),900); }catch{} }
+function syncBreak(){
+  const isBreak = C.role==='t' ? (C.sess && C.sess.phase==='break') : C.room.phase==='break';
+  const ov = $('breakOv');
+  if (isBreak){
+    if (ov.classList.contains('hidden')){ ov.classList.remove('hidden','closing'); }
+    $('boResume').classList.toggle('hidden', C.role!=='t');
+    $('boSub').textContent = C.role==='t' ? 'يتوقف عدّ الحصة أثناء الاستراحة' : 'سيُستأنف الدرس بعد قليل';
+  } else if (!ov.classList.contains('hidden') && !ov.classList.contains('closing')){
+    ov.classList.add('closing'); setTimeout(()=>{ ov.classList.add('hidden'); ov.classList.remove('closing'); }, 300);
+  }
+}
 function tick(){
   const T = $('timer');
-  if (C.role!=='t' || !C.sess){ T.textContent = C.startAt ? clock(Date.now()-C.startAt) : '00:00'; return; }
+  if (C.role==='s' && C.room && (C.room.phase==='break' || C.room.phase==='free')){
+    const now = Date.now();
+    if (C.room.phase==='break'){ const t = mmss(now - (C.room.phaseAt || now)); T.textContent = `☕ استراحة · ${t}`; T.style.color = '#ffd88a'; $('boTime').textContent = t; }
+    else { T.textContent = `🎁 مجاني · ${mmss((C.room.freeEnd || now) - now)}`; T.style.color = '#9fe0b8'; }
+    return;
+  }
+  if (C.role!=='t' || !C.sess){ T.style.color = ''; T.textContent = C.startAt ? clock(Date.now()-C.startAt) : '00:00'; return; }
   const S = C.sess, now = Date.now(), lim = (+settings.sessionMin||45)*60000;
   if (S.phase==='session'){
     const el = now - S.phaseStart;
@@ -1430,28 +1547,41 @@ function tick(){
     const rem = S.freeEnd - now;
     T.textContent = `🎁 مجاني · ${mmss(rem)}`; T.style.color = '#9fe0b8';
     if (rem<=0 && !S.prompted){ S.prompted=true; beep(); showSess('freeEnd'); }
-  } else { T.textContent = `☕ استراحة · ${mmss(now-S.phaseStart)}`; T.style.color = '#ffd88a'; }
+  } else { const t = mmss(now-S.phaseStart); T.textContent = `☕ استراحة · ${t}`; T.style.color = '#ffd88a'; $('boTime').textContent = t; }
 }
+const SP_ICO = {"plus": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v8M8 12h8\"/>", "play": "<path d=\"M8 5l11 7-11 7z\"/>", "gift": "<rect x=\"3\" y=\"9\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M12 9v12M3 13h18M12 9C10 5 6 5 6.5 7.5 7 9 12 9 12 9zM12 9c2-4 6-4 5.5-1.5C17 9 12 9 12 9z\"/>", "cup": "<path d=\"M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z\"/><path d=\"M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3\"/>", "stop": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2.5\"/>"};
+const spi = k => `<i><svg viewBox="0 0 24 24">${SP_ICO[k]}</svg></i>`;
 function showSess(kind){
   const S = C.sess;
   if (!S){ toast('تبدأ الحصة عند دخول الطالب'); return; }
   const sp = C.lesson?.sessionPrice ?? C.lesson?.rate ?? settings.sessionPrice;
-  const ask = `<small>${G('ماذا تريد أن تفعل؟','ماذا تريدين أن تفعلي؟')}</small>`;
-  const title = kind==='end' ? `انتهت الحصة ${S.n} ✅${ask}` : kind==='freeEnd' ? `انتهت الدقائق المجانية 🎁${ask}` : S.phase==='break' ? 'استراحة ☕' : `الحصة ${S.n}`;
+  const now = Date.now(), lim = (+settings.sessionMin||45)*60000;
+  const el = S.phase==='session' ? now - S.phaseStart : (S.pausedEl || 0);
+  const pct = Math.min(100, Math.round(el / lim * 100));
+  const ask = G('ماذا تريد أن تفعل الآن؟','ماذا تريدين أن تفعلي الآن؟');
+  const title = kind==='end' ? `انتهت الحصة ${toAr(S.n)} ✅` : kind==='freeEnd' ? 'انتهت الدقائق المجانية 🎁' : S.phase==='break' ? 'استراحة ☕' : S.phase==='free' ? 'دقائق مجانية 🎁' : `الحصة ${toAr(S.n)}`;
+  const sub = (kind==='end' || kind==='freeEnd') ? ask : S.phase==='session' ? `مضى ${toAr(Math.floor(el/60000))} من ${toAr(settings.sessionMin||45)} دقيقة` : ask;
   const canResume = S.phase==='break' && S.pausedEl!=null;
-  $('sessPanel').innerHTML = `<div class="sp-title">${title}</div>
-    ${canResume?`<button class="btn gold" data-sp="resume">▶ استئناف الحصة ${S.n}</button>`:''}
-    <button class="btn ${canResume?'':'gold'}" data-sp="next">▶ حصة جديدة (الحصة ${S.n+1} · ${money(sp)})</button>
-    <div class="cols"><button class="btn" data-sp="free5">🎁 ٥ دقائق مجانية</button><button class="btn" data-sp="free10">🎁 ١٠ دقائق مجانية</button></div>
-    ${S.phase!=='break'?'<button class="btn soft" data-sp="break">☕ استراحة</button>':''}
-    <button class="btn red" data-sp="end">⏹ إنهاء الدرس</button>
-    <button class="btn plain" data-sp="close">إخفاء</button>`;
+  $('sessPanel').innerHTML = `<div class="sp-card">
+    <div class="sp-head"><div class="sp-ring" style="--p:${pct}"><b>${S.n}</b><small>الحصة</small></div>
+      <div class="sp-ht"><b>${title}</b><small>${sub}</small></div><button class="sp-x" data-sp="close" title="إخفاء">✕</button></div>
+    <div class="sp-grid">
+      ${canResume ? `<button class="sp-tile gold wide" data-sp="resume">${spi('play')}<span><b>استئناف الحصة ${toAr(S.n)}</b><small>من حيث توقفت</small></span></button>` : ''}
+      <button class="sp-tile ${canResume?'':'gold'} wide" data-sp="next">${spi('plus')}<span><b>حصة جديدة</b><small>الحصة ${toAr(S.n+1)} · <span class="num">${money(sp)}</span></small></span></button>
+      <button class="sp-tile" data-sp="free5">${spi('gift')}<span><b>٥ دقائق</b><small>مجانية</small></span></button>
+      <button class="sp-tile" data-sp="free10">${spi('gift')}<span><b>١٠ دقائق</b><small>مجانية</small></span></button>
+      ${S.phase!=='break' ? `<button class="sp-tile" data-sp="break">${spi('cup')}<span><b>استراحة</b><small>يتوقف العدّ</small></span></button>` : ''}
+      <button class="sp-tile red ${S.phase==='break'?'wide':''}" data-sp="end">${spi('stop')}<span><b>إنهاء الدرس</b><small>وحفظه في الدفتر</small></span></button>
+    </div></div>`;
   $('sessPanel').classList.remove('hidden');
 }
 function saveSess(){ if (C.sess) updateDoc(tRef('lessons',C.lessonId), { sessions:C.sess.n, freeMinutes:C.sess.free||0 }).catch(console.error); }
 $('sessPanel').addEventListener('click', e => {
-  const b = e.target.closest('[data-sp]'); if (!b) return;
-  const S = C.sess, a = b.dataset.sp, now = Date.now();
+  if (e.target.id === 'sessPanel'){ $('sessPanel').classList.add('hidden'); return; }
+  const b = e.target.closest('[data-sp]'); if (b) sessAct(b.dataset.sp);
+});
+function sessAct(a){
+  const S = C.sess, now = Date.now();
   $('sessPanel').classList.add('hidden');
   if (a==='close' || !S) return;
   if (a==='end'){ teacherEnd(); return; }
@@ -1460,9 +1590,10 @@ $('sessPanel').addEventListener('click', e => {
   else if (a==='resume'){ Object.assign(S, { phase:'session', phaseStart:now-(S.pausedEl||0), prompted:false, pausedEl:null }); }
   else if (a==='free5' || a==='free10'){ const m = a==='free5'?5:10; S.free=(S.free||0)+m; Object.assign(S, { phase:'free', freeEnd:now+m*60000, prompted:false, pausedEl:null }); saveSess(); toast(`🎁 ${m} دقائق مجانية لا تُحتسب`); }
   else if (a==='break'){ const lim=(+settings.sessionMin||45)*60000; S.pausedEl = (S.phase==='session' && now-S.phaseStart<lim) ? now-S.phaseStart : null; Object.assign(S, { phase:'break', phaseStart:now }); try{ if (rec && rec.state==='recording') rec.pause(); }catch{} }
-  updateDoc(C.roomRef, { phase:S.phase }).catch(()=>{});
-  tick();
-});
+  updateDoc(C.roomRef, { phase:S.phase, phaseAt:S.phaseStart, freeEnd:S.freeEnd || null }).catch(()=>{});
+  syncBreak(); tick();
+}
+$('boResume').onclick = () => { const S = C.sess; if (!S) return; sessAct(S.pausedEl!=null ? 'resume' : 'next'); };
 $('sessBtn').onclick = () => showSess('manual');
 
 /* ============ المعلمة داخل الدرس ============ */
@@ -1558,8 +1689,8 @@ async function studentJoin(){
     if (d.status==='ended' && C.seenOpen){ studentEnded(); return; }
     C.startAt = d.startedAt || null;
     { const rf = d.tFlip === true; if (rf !== C.remoteFlip){ C.remoteFlip = rf; applyFlip(); } remoteCam(d.tFlip !== 'off'); }
-    if (d.phase==='break') stageMsg('☕ استراحة قصيرة…<small>سيُستأنف الدرس بعد قليل</small>');
-    else if (C.pc && C.pc.connectionState==='connected') stageMsg('');
+    syncBreak(); tick();
+    if (C.pc && C.pc.connectionState==='connected') stageMsg('');
     $('recBadge').classList.toggle('hidden', !d.recording);
     { const ms = d.mushaf || null, key = JSON.stringify(ms); if (key !== C.mushKey){ C.mushKey = key; showMushaf(ms); } }
     if (d.offer && d.v > C.joinV && d.v !== C.answeredV) studentAnswer(d);
