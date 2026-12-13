@@ -14,7 +14,7 @@
 <title>حلقة — دروس القرآن والعربي</title>
 <script>(function(){try{var t=localStorage.getItem('halaqa_theme')||'auto';var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* ================= الألوان والخطوط ================= */
 :root{
@@ -440,6 +440,30 @@ button.srow:hover .chev{transform:translateX(-3px)}
 .policy h3{font-size:18px;margin:14px 0 4px}
 .policy p,.policy li{font-size:15px;line-height:1.9;color:var(--ink)}
 .policy ul{padding-inline-start:20px}
+/* المصحف داخل الدرس */
+.mushaf{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#fbf6e9 radial-gradient(800px 400px at 50% 0%,#fffdf6,transparent);color:#1c2a23;animation:fadeIn .3s both}
+.mush-h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,#14513b,#0f3d2d);color:#f3ead6}
+.mush-h .mt2{flex:1;text-align:center;line-height:1.3}
+.mush-h .mt2 b{display:block;font-family:var(--serif);font-size:20px;color:var(--gold3)}
+.mush-h .mt2 small{opacity:.8;font-size:13px}
+.mush-h .pg{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);color:#f3ead6;font-size:22px;font-weight:800}
+.mush-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#f3ead6;border-bottom:1px solid #e7dcc7}
+.mush-tools select,.mush-tools input{width:auto;padding:7px 10px;font-size:14px;border-radius:10px}
+.mush-tools input{width:72px}
+.mush-tools .btn{padding:7px 10px;font-size:13px}
+.mush-body{flex:1;overflow:auto;padding:16px 18px 150px;font-family:'Amiri Quran','Amiri',serif;font-size:27px;line-height:2.35;text-align:justify;direction:rtl;-webkit-overflow-scrolling:touch}
+.mush-body .ay{border-radius:8px;transition:background .3s,box-shadow .3s;cursor:default}
+.mushaf.t .mush-body .ay{cursor:pointer}
+.mushaf.t .mush-body .ay:hover{background:rgba(226,196,138,.18)}
+.mush-body .ay.hl{background:rgba(226,196,138,.55);box-shadow:0 0 0 3px rgba(226,196,138,.35)}
+.mush-body .ayn{color:#a97c33;font-size:.8em;white-space:nowrap}
+.sura-h{text-align:center;font-family:var(--serif);font-size:21px;color:#14513b;border:2px solid #e2c48a;border-radius:14px;padding:2px 8px;margin:12px 0 6px;background:#f6ecd6;line-height:1.8}
+.bsm{text-align:center;margin-bottom:4px}
+.mush-msg{text-align:center;font-family:var(--sans);font-size:16px;color:#6f7c74;padding:40px 10px}
+#call.mushaf-on #remoteV{position:absolute;z-index:6;width:28%;max-width:170px;height:auto;aspect-ratio:3/4;bottom:14px;right:14px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.4)}
+#call.mushaf-on #localV{z-index:6}
+.sprog .pbar{display:block;height:4px;border-radius:4px;margin-top:4px;background:linear-gradient(270deg,var(--gold) var(--p),rgba(0,0,0,.08) var(--p))}
+@media (max-width:600px){.mush-body{font-size:24px;padding:12px 14px 150px}}
 /* اختيار شيخ / شيخة */
 .gpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:20px;background:var(--card2);border:2px solid var(--line);font-size:18px;font-weight:800;color:var(--ink);transition:transform .25s var(--spring),border-color .25s,box-shadow .25s}
@@ -674,11 +698,27 @@ button.srow:hover .chev{transform:translateX(-3px)}
     <video id="remoteV" autoplay playsinline></video>
     <div id="stageMsg" class="stage-msg"></div>
     <video id="localV" autoplay playsinline muted></video>
+    <div id="mushaf" class="mushaf hidden">
+      <div class="mush-h">
+        <button class="pg" id="mPrevPg" title="الصفحة السابقة">›</button>
+        <div class="mt2"><b id="mTitle">المصحف</b><small id="mSub"></small></div>
+        <button class="pg" id="mNextPg" title="الصفحة التالية">‹</button>
+      </div>
+      <div class="mush-tools" id="mTools">
+        <select id="mSura"></select>
+        <input id="mAyah" type="number" inputmode="numeric" min="1" placeholder="آية">
+        <button class="btn sm" id="mGo">انتقال</button>
+        <button class="btn sm gold" id="mPin">📌 حفظ كموضع وقوف</button>
+        <button class="btn sm soft" id="mClose">إغلاق</button>
+      </div>
+      <div class="mush-body" id="mBody"></div>
+    </div>
   </div>
   <div class="controls">
     <button id="micBtn"><span>🎤</span>الصوت</button>
     <button id="camBtn"><span>📷</span>الكاميرا</button>
     <button id="swBtn"><span>🔄</span>تبديل الكاميرا</button>
+    <button id="mushafBtn" class="hidden"><span>📖</span>المصحف</button>
     <button id="shareBtn" class="hidden"><span>🖥</span>مشاركة الشاشة</button>
     <button id="sessBtn" class="hidden"><span>⏱</span>الحصة</button>
     <button id="endBtn" class="end"><span>⏹</span>إنهاء</button>
@@ -739,6 +779,9 @@ const dur = min => { min=Math.round(min||0); const h=Math.floor(min/60), m=min%6
 const L = 'ar-u-nu-latn';
 const fDate = ms => new Date(ms).toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'});
 const fTime = ms => new Date(ms).toLocaleTimeString(L,{hour:'numeric',minute:'2-digit'});
+const SURAHS = [["الفاتحة",7],["البقرة",286],["آل عمران",200],["النساء",176],["المائدة",120],["الأنعام",165],["الأعراف",206],["الأنفال",75],["التوبة",129],["يونس",109],["هود",123],["يوسف",111],["الرعد",43],["إبراهيم",52],["الحجر",99],["النحل",128],["الإسراء",111],["الكهف",110],["مريم",98],["طه",135],["الأنبياء",112],["الحج",78],["المؤمنون",118],["النور",64],["الفرقان",77],["الشعراء",227],["النمل",93],["القصص",88],["العنكبوت",69],["الروم",60],["لقمان",34],["السجدة",30],["الأحزاب",73],["سبأ",54],["فاطر",45],["يس",83],["الصافات",182],["ص",88],["الزمر",75],["غافر",85],["فصلت",54],["الشورى",53],["الزخرف",89],["الدخان",59],["الجاثية",37],["الأحقاف",35],["محمد",38],["الفتح",29],["الحجرات",18],["ق",45],["الذاريات",60],["الطور",49],["النجم",62],["القمر",55],["الرحمن",78],["الواقعة",96],["الحديد",29],["المجادلة",22],["الحشر",24],["الممتحنة",13],["الصف",14],["الجمعة",11],["المنافقون",11],["التغابن",18],["الطلاق",12],["التحريم",12],["الملك",30],["القلم",52],["الحاقة",52],["المعارج",44],["نوح",28],["الجن",28],["المزمل",20],["المدثر",56],["القيامة",40],["الإنسان",31],["المرسلات",50],["النبأ",40],["النازعات",46],["عبس",42],["التكوير",29],["الانفطار",19],["المطففين",36],["الانشقاق",25],["البروج",22],["الطارق",17],["الأعلى",19],["الغاشية",26],["الفجر",30],["البلد",20],["الشمس",15],["الليل",21],["الضحى",11],["الشرح",8],["التين",8],["العلق",19],["القدر",5],["البينة",8],["الزلزلة",8],["العاديات",11],["القارعة",11],["التكاثر",8],["العصر",3],["الهمزة",9],["الفيل",5],["قريش",4],["الماعون",7],["الكوثر",3],["الكافرون",6],["النصر",3],["المسد",5],["الإخلاص",4],["الفلق",5],["الناس",6]];
+const toAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const suraName = n => SURAHS[n-1] ? SURAHS[n-1][0] : '';
 const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const DAY_ORDER = [6,0,1,2,3,4,5];   // يبدأ الأسبوع بالسبت
 const fmtHM = hm => { const [h,m] = String(hm).split(':').map(Number); const d = new Date(); d.setHours(h||0, m||0, 0, 0); return fTime(d.getTime()); };
@@ -958,6 +1001,8 @@ function openCallUI(title){
   $('micBtn').classList.remove('off'); $('camBtn').classList.remove('off');
   $('sessBtn').classList.toggle('hidden', C.role!=='t');
   $('sendLinkBtn').classList.toggle('hidden', C.role!=='t');
+  $('mushafBtn').classList.toggle('hidden', C.role!=='t');
+  Object.assign(M, { open:false, page:1, ay:null, rendered:null }); showMushaf(null);
   $('shareBtn').classList.toggle('hidden', !(C.role==='t' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && !/Android|iPhone|iPad/i.test(navigator.userAgent)));
   $('timer').style.color = '';
   syncFlip();
@@ -1003,6 +1048,7 @@ function cleanupCall(){
   C.local=null; C.remote=null; C.cands={}; C.sess=null;
   clearInterval(C.tick); clearTimeout(C.rejoinT);
   $('call').classList.add('hidden'); $('recBadge').classList.add('hidden'); $('sessPanel').classList.add('hidden');
+  M.open = false; $('mushaf').classList.add('hidden'); $('call').classList.remove('mushaf-on');
   keepAwake(false);
 }
 function toggleTrack(kind, btn){
@@ -1077,6 +1123,104 @@ async function stopShare(){
   toast('انتهت مشاركة الشاشة', 1500);
 }
 
+/* ============ المصحف داخل الدرس (نص مصحف المدينة من alquran.cloud) ============ */
+const QAPI = 'https://api.alquran.cloud/v1';
+const qPages = {};
+const plain = t => String(t).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[ٱأإآ]/g,'ا');
+async function qFetch(url){
+  const ctl = new AbortController(); const tm = setTimeout(()=>ctl.abort(), 12000);
+  try { const r = await fetch(url, { signal:ctl.signal }); const j = await r.json(); if (!r.ok || j.code !== 200) throw new Error('quran api'); return j.data; }
+  finally { clearTimeout(tm); }
+}
+async function loadPage(p){
+  if (qPages[p]) return qPages[p];
+  const d = await qFetch(`${QAPI}/page/${p}/quran-uthmani`);
+  return qPages[p] = d.ayahs.map(a => ({ s:a.surah.number, n:a.numberInSurah, t:a.text, juz:a.juz }));
+}
+async function pageOf(sura, ayah){ return (await qFetch(`${QAPI}/ayah/${sura}:${ayah}/quran-uthmani`)).page; }
+const M = { open:false, page:1, ay:null, rendered:null };
+function mushafHTML(ayahs, hl){
+  let h = '';
+  for (const a of ayahs){
+    let t = a.t, bsm = '';
+    if (a.n === 1){
+      h += `<div class="sura-h">سورة ${suraName(a.s)}</div>`;
+      if (a.s !== 1 && a.s !== 9){ const w = t.split(' '); if (plain(w[0]) === 'بسم'){ bsm = w.slice(0,4).join(' '); t = w.slice(4).join(' '); } }
+      if (bsm) h += `<div class="bsm">${bsm}</div>`;
+    }
+    const key = `${a.s}:${a.n}`;
+    h += `<span class="ay ${hl===key?'hl':''}" data-ay="${key}">${t} <span class="ayn">﴿${toAr(a.n)}﴾</span></span> `;
+  }
+  return h;
+}
+async function showMushaf(state){
+  const box = $('mushaf');
+  if (!state || !state.open){ box.classList.add('hidden'); $('call').classList.remove('mushaf-on'); $('mushafBtn').classList.remove('on'); M.open = false; return; }
+  M.open = true; box.classList.remove('hidden'); $('call').classList.add('mushaf-on'); $('mushafBtn').classList.add('on');
+  box.classList.toggle('t', C.role==='t');
+  $('mTools').classList.toggle('hidden', C.role!=='t');
+  $('mPrevPg').style.visibility = $('mNextPg').style.visibility = C.role==='t' ? 'visible' : 'hidden';
+  const p = Math.min(604, Math.max(1, +state.page || 1));
+  $('mSub').textContent = `صفحة ${toAr(p)}`;
+  const samePage = M.rendered === p;
+  M.page = p; M.ay = state.ay || null;
+  if (!samePage){
+    $('mBody').innerHTML = '<div class="mush-msg">جارٍ تحميل الصفحة…</div>';
+    try {
+      const ayahs = await loadPage(p);
+      if (M.page !== p) return;
+      $('mBody').innerHTML = mushafHTML(ayahs, M.ay); M.rendered = p;
+      const first = ayahs[0], last = ayahs[ayahs.length-1];
+      $('mTitle').textContent = first.s === last.s ? `سورة ${suraName(first.s)}` : `${suraName(first.s)} — ${suraName(last.s)}`;
+      $('mSub').textContent = `صفحة ${toAr(p)} · الجزء ${toAr(first.juz)}`;
+      $('mBody').scrollTop = 0;
+    } catch(e){ console.warn(e); M.rendered = null; $('mBody').innerHTML = '<div class="mush-msg">تعذّر تحميل المصحف — يُرجى التحقق من الاتصال.</div>'; return; }
+  } else {
+    $('mBody').querySelectorAll('.ay').forEach(x => x.classList.toggle('hl', x.dataset.ay === M.ay));
+  }
+  const hl = M.ay && $('mBody').querySelector(`.ay[data-ay="${M.ay}"]`);
+  if (hl) hl.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function pushMushaf(){ if (C.role==='t' && C.roomRef) updateDoc(C.roomRef, { mushaf:{ open:M.open, page:M.page, ay:M.ay || null } }).catch(()=>{}); }
+async function setMushaf(page, ay){ M.open = true; await showMushaf({ open:true, page, ay }); pushMushaf(); }
+$('mSura').innerHTML = SURAHS.map((x,i)=>`<option value="${i+1}">${i+1}. ${x[0]}</option>`).join('');
+$('mushafBtn').onclick = async () => {
+  if (M.open){ M.open = false; showMushaf(null); pushMushaf(); return; }
+  const stu = C.lesson && lStu(C.lesson);
+  let page = M.page || 1, ay = M.ay;
+  if (!M.rendered && stu && stu.progSurah){
+    try { page = await pageOf(stu.progSurah, stu.progAyah || 1); ay = `${stu.progSurah}:${stu.progAyah || 1}`; $('mSura').value = stu.progSurah; $('mAyah').value = stu.progAyah || 1; } catch {}
+  }
+  setMushaf(page, ay);
+};
+$('mPrevPg').onclick = () => { if (M.page > 1) setMushaf(M.page - 1, null); };
+$('mNextPg').onclick = () => { if (M.page < 604) setMushaf(M.page + 1, null); };
+$('mClose').onclick = () => { M.open = false; showMushaf(null); pushMushaf(); };
+$('mGo').onclick = async () => {
+  const n = +$('mSura').value, max = SURAHS[n-1][1];
+  let ay = Math.round(+$('mAyah').value || 1); if (ay < 1) ay = 1;
+  if (ay > max){ toast(`سورة ${suraName(n)} عدد آياتها ${toAr(max)}`); return; }
+  try { setMushaf(await pageOf(n, ay), `${n}:${ay}`); } catch { toast('تعذّر الانتقال — يُرجى التحقق من الاتصال'); }
+};
+$('mBody').addEventListener('click', e => {
+  if (C.role !== 't') return;
+  const a = e.target.closest('.ay'); if (!a) return;
+  M.ay = M.ay === a.dataset.ay ? null : a.dataset.ay;
+  $('mBody').querySelectorAll('.ay').forEach(x => x.classList.toggle('hl', x.dataset.ay === M.ay));
+  if (M.ay){ const [sn, an] = M.ay.split(':'); $('mSura').value = sn; $('mAyah').value = an; }
+  pushMushaf();
+});
+$('mPin').onclick = async () => {
+  const stu = C.lesson && lStu(C.lesson);
+  if (!stu){ toast('لم يُعثر على الطالب'); return; }
+  if (!M.ay){ toast('يُرجى الضغط على الآية أولًا'); return; }
+  const [sn, an] = M.ay.split(':').map(Number);
+  const note = stu.progNote || '';
+  const text = `${suraName(sn)} آية ${toAr(an)}${note ? ' — ' + note : ''}`;
+  try { await updateDoc(tRef('students', stu.id), { progress:text, progSurah:sn, progAyah:an, progressAt:Date.now() }); toast(`📌 حُفظ: ${suraName(sn)} آية ${toAr(an)}`); }
+  catch(e){ console.error(e); toast('تعذّر الحفظ'); }
+};
+
 /* ============ الحصص أثناء الدرس ============ */
 function beep(){ try{ const a=new AudioContext(), o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.25,a.currentTime); o.start(); o.stop(a.currentTime+.5); setTimeout(()=>a.close(),900); }catch{} }
 function tick(){
@@ -1136,7 +1280,7 @@ async function teacherOpenRoom(lessonId){
   C.ice = await getIce();
   openCallUI(lName(lesson));
   stageMsg(`بانتظار دخول <b>${esc(lName(lesson))}</b>…<small>إن لم يصله الرابط بعد، ${G('فاضغط','فاضغطي')} «📲 إرسال الرابط» في الأعلى</small>`);
-  await updateDoc(C.roomRef, { status:'open', teacherName:settings.teacherName||'', teacherGender:settings.gender||'f', tFlip:!!C.myFlip }).catch(()=>{});
+  await updateDoc(C.roomRef, { status:'open', mushaf:null, teacherName:settings.teacherName||'', teacherGender:settings.gender||'f', tFlip:!!C.myFlip }).catch(()=>{});
   C.unsubs.push(onSnapshot(C.roomRef, s => {
     const d = s.data()||{}; C.room = d;
     if (!!d.sFlip !== C.remoteFlip){ C.remoteFlip = !!d.sFlip; applyFlip(); }
@@ -1210,7 +1354,7 @@ async function studentFlow(rid){
 async function studentJoin(){
   try { C.local = await getMedia(); } catch { return; }
   C.ice = await getIce();
-  C.remoteFlip = false; C.seenOpen = C.room.status==='open';
+  C.remoteFlip = false; C.seenOpen = C.room.status==='open'; C.mushKey = undefined;
   openCallUI('درس مع ' + (C.room.teacherName || tTitle(C.room)));
   stageMsg(`بانتظار ${tTitle(C.room)}…<small>ابقَ في هذه الصفحة، وسيبدأ الدرس تلقائيًّا</small>`);
   C.unsubs.push(onSnapshot(C.roomRef, s => {
@@ -1222,6 +1366,7 @@ async function studentJoin(){
     if (d.phase==='break') stageMsg('☕ استراحة قصيرة…<small>سيُستأنف الدرس بعد قليل</small>');
     else if (C.pc && C.pc.connectionState==='connected') stageMsg('');
     $('recBadge').classList.toggle('hidden', !d.recording);
+    { const ms = d.mushaf || null, key = JSON.stringify(ms); if (key !== C.mushKey){ C.mushKey = key; showMushaf(ms); } }
     if (d.offer && d.v > C.joinV && d.v !== C.answeredV) studentAnswer(d);
   }));
   C.unsubs.push(onSnapshot(collection(db,'rooms',C.rid,'candidates'), snap => snap.docChanges().forEach(ch => {
@@ -1300,7 +1445,7 @@ function renderHome(){
       <div class="ava" data-act="stu" data-id="${s.id}">${esc((s.name||'؟').trim().charAt(0))}</div>
       <div class="sinfo" data-act="stu" data-id="${s.id}">
         <div class="sname">${esc(s.name)}${noteTag(s)}</div>
-        <div class="sprog">📖 ${s.progress?esc(s.progress):'<span class="muted">لم يُسجَّل موضع الوقوف</span>'}</div>
+        <div class="sprog">📖 ${s.progress?esc(s.progress):'<span class="muted">لم يُسجَّل موضع الوقوف</span>'}${s.progSurah&&SURAHS[s.progSurah-1]?`<i class="pbar" style="--p:${Math.min(100,Math.round((s.progAyah||1)/SURAHS[s.progSurah-1][1]*100))}%"></i>`:''}</div>
         ${schedTxt(s)?`<div class="smeta">🗓 ${schedTxt(s)}</div>`:''}
         <div class="smeta">${last?`آخر درس ${fDate(last)}`:'لم يبدأ بعد'}${f?` · 🏠 ${esc(f.name)}`:''}${un?` · <span class="warn">متبقٍّ ${money(un)}</span>`:''}</div>
       </div>
@@ -1500,17 +1645,29 @@ async function payAll(list, label){
 }
 
 function progModal(sid, lessonId){
-  const s = stuById(sid); if (!s) return;
-  openModal(`<h2>📖 أين وقف ${esc(s.name)}؟</h2>
-    <p class="hint">${lessonId ? 'انتهى الدرس ✅ يُرجى تدوين ما وصل إليه اليوم والواجب' : 'تدوين ما وصل إليه الطالب'}</p>
-    <textarea id="pTxt" rows="4" placeholder="مثلًا: سورة البقرة آية ٢٥ — الواجب: مراجعة من ١ إلى ٢٥">${esc(s.progress||'')}</textarea>
+  const st = stuById(sid); if (!st) return;
+  const ps = st.progSurah || 0, pa = st.progAyah || '';
+  const note0 = st.progNote != null ? st.progNote : (ps ? '' : (st.progress || ''));
+  openModal(`<h2>📖 أين وقف ${esc(st.name)}؟</h2>
+    <p class="hint">${lessonId ? 'انتهى الدرس ✅ يُرجى تحديد ما وصل إليه اليوم' : 'تحديد ما وصل إليه الطالب'}</p>
+    <div class="cols">
+      <div><label>السورة</label><select id="pSura"><option value="">— اختيار —</option>${SURAHS.map((x,i)=>`<option value="${i+1}" ${ps===i+1?'selected':''}>${i+1}. ${x[0]}</option>`).join('')}</select></div>
+      <div><label>الآية</label><input type="number" inputmode="numeric" id="pAyah" min="1" value="${pa}"></div>
+    </div>
+    <p class="small muted" id="pMax" style="margin-top:6px"></p>
+    <label>ملاحظات أو واجب <span class="small">(اختياري)</span></label>
+    <textarea id="pTxt" rows="3" placeholder="مثلًا: الواجب مراجعة من آية ١ إلى ٢٥">${esc(note0)}</textarea>
     <div class="acts"><button class="btn" id="pSave">حفظ</button><button class="btn soft" data-act="close">${lessonId?'لاحقًا':'إلغاء'}</button></div>`);
-  setTimeout(()=>{ const t=$('pTxt'); if (t){ t.focus(); t.select(); } }, 60);
+  const upd = () => { const n = +$('pSura').value; $('pMax').textContent = n ? `عدد آيات سورة ${suraName(n)}: ${toAr(SURAHS[n-1][1])}` : ''; if (n) $('pAyah').max = SURAHS[n-1][1]; };
+  $('pSura').onchange = () => { upd(); $('pAyah').focus(); }; upd();
   $('pSave').onclick = async () => {
-    const t = $('pTxt').value.trim();
+    const n = +$('pSura').value, note = $('pTxt').value.trim();
+    let ay = Math.round(+$('pAyah').value || 0);
+    if (n){ const max = SURAHS[n-1][1]; if (!ay) ay = 1; if (ay > max){ toast(`سورة ${suraName(n)} عدد آياتها ${toAr(max)}`); $('pAyah').focus(); return; } }
+    const text = n ? `${suraName(n)} آية ${toAr(ay)}${note ? ' — ' + note : ''}` : note;
     try {
-      await updateDoc(tRef('students',sid), { progress:t, progressAt:Date.now() });
-      if (lessonId) await updateDoc(tRef('lessons',lessonId), { notes:t });
+      await updateDoc(tRef('students',sid), { progress:text, progSurah:n || null, progAyah:n ? ay : null, progNote:note, progressAt:Date.now() });
+      if (lessonId) await updateDoc(tRef('lessons',lessonId), { notes:text });
       closeModal(); toast('تم الحفظ ✅');
     } catch(e){ console.error(e); alert('تعذّر الحفظ — يُرجى المحاولة مجددًا'); }
   };
@@ -1850,7 +2007,7 @@ const ONB = () => [
   { ico:'🌿', t:'أهلًا وسهلًا', lead:'لنُجهّز حسابك في دقيقة واحدة', form:true },
   { ico:'👥', t:'إضافة الطلاب', items:['من قسم «طلابي» يُضاف الطالب بزر «＋ إضافة طالب»','عند تكرار الاسم، يُكتب وصف يميّز بين الطلاب','يُجمع الإخوة في عائلة واحدة لتُحتسب رسومهم معًا'] },
   { ico:'📞', t:'بدء الدرس', items:['بزر «📞 بدء الدرس» بجوار اسم الطالب',`يُرسل الرابط إلى الطالب عبر واتساب، وهو رابط ثابت لا يتغير`,'ثم «🎥 دخول الدرس» وانتظار الطالب'] },
-  { ico:'⏱', t:'أثناء الدرس', items:[`بعد ${settings.sessionMin||45} دقيقة يظهر تنبيه`,'ويمكن الاختيار بين: حصة جديدة، أو دقائق مجانية، أو استراحة، أو إنهاء الدرس','زر «🔄 تبديل الكاميرا» لعرض المصحف على الطالب','يُسجَّل الدرس تلقائيًّا 🎬'] },
+  { ico:'⏱', t:'أثناء الدرس', items:[`بعد ${settings.sessionMin||45} دقيقة يظهر تنبيه`,'ويمكن الاختيار بين: حصة جديدة، أو دقائق مجانية، أو استراحة، أو إنهاء الدرس','زر «📖 المصحف» يعرض صفحة المصحف للطالب، وتظهر له الآية التي تُحدَّد بالضغط عليها','يُسجَّل الدرس تلقائيًّا 🎬'] },
   { ico:'📒', t:'بعد الدرس', items:['يُطلب تدوين موضع وقوف الطالب، فيُحفظ عند اسمه','يحسب «الدفتر» الحصص والمبالغ، ويُضغط على «غير مدفوع» عند السداد','تُحذف التسجيلات بعد ٧ أيام، فيُرجى تنزيل ما يلزم'] },
   { ico:'🤖', t:'المساعد الذكي', items:['📝 يقترح واجبًا بحسب موضع وقوف الطالب','💬 يكتب رسالة لطيفة لولي الأمر','❓ يُعِدّ أسئلة مراجعة','⚠️ يُرجى التحقق من الآيات والأحكام قبل الإرسال'] },
 ];
