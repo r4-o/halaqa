@@ -909,6 +909,7 @@ html[data-theme=dark] .q-res.ok,html[data-theme=dark] .q-res.no{color:#1c2a23}
 .rc.on{border-color:#b88a3e;background:linear-gradient(180deg,#fbf3df,#f3e3bd);color:#3c2d0d}.rc.on small{color:#6b5a35}
 .rc-lib{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;border:1px dashed var(--line);margin-bottom:12px;font-size:14.5px;line-height:1.6;cursor:pointer}
 .rc-lib input{width:20px;height:20px;margin-top:3px;flex-shrink:0;accent-color:#14513b}
+.listen-row{display:flex;flex-wrap:wrap;gap:6px}.listen.soft{background:rgba(20,81,59,.1);color:#14513b}.listen.soft.on{background:#b88a3e;color:#2a1e08}
 </style>
 </head>
 <body>
@@ -2272,7 +2273,7 @@ function stuProgHTML(d){
   const where = p.surah ? `سورة ${suraName(p.surah)} — الآية ${toAr(p.ayah||1)}` : esc(p.text || '');
   return `<div class="s-prog">
     ${where ? `<div class="sp-row"><span>📖</span><div><small>وصلتَ إلى</small><b>${where}</b></div></div>` : ''}
-    ${p.surah ? `<div class="sp-row"><span>🔊</span><div><small>استمع للتلاوة من موضعك</small><button class="listen" data-act="listen" data-id="${p.surah}:${p.ayah||1}">▶ تشغيل بصوت العفاسي</button></div></div>` : ''}
+    ${p.surah ? `<div class="sp-row"><span>🔊</span><div><small>استمع للسورة بصوت العفاسي</small><div class="listen-row"><button class="listen" data-act="listen" data-id="${p.surah}:1" data-l="▶ سورة ${suraName(p.surah)} كاملة">▶ سورة ${suraName(p.surah)} كاملة</button>${(p.ayah||1) > 1 ? `<button class="listen soft" data-act="listen" data-id="${p.surah}:${p.ayah}" data-l="من الآية ${toAr(p.ayah)}">من الآية ${toAr(p.ayah)}</button>` : ''}</div></div></div>` : ''}
     ${p.homework ? `<div class="sp-row"><span>📝</span><div><small>الواجب</small><b>${esc(p.homework)}</b></div></div>` : ''}
     ${p.at ? `<div class="sp-when">آخر تحديث: ${fDate(p.at)}</div>` : ''}</div>`;
 }
@@ -3570,7 +3571,8 @@ document.addEventListener('click', e => {
     dueMsg: () => { const g = dueGroups().find(x => x.key === id); if (g) msgModal('📲 تذكير بالمستحقّات', 'رسالة لطيفة جاهزة، ويمكن تعديلها قبل الإرسال', dueText(g), '<button class="btn plain sm" data-act="dues">‹ رجوع للمستحقّات</button>'); },
     duePay: async () => { const g = dueGroups().find(x => x.key === id); if (!g) return; await payAll(g.ls, g.name); setTimeout(duesModal, 800); },
     listen: () => { const [sn, an] = id.split(':').map(Number); if (AUD.key){ stopAyah(); return; }
-      playAyah(sn, an, { cont:true, onState:k => { document.querySelectorAll('.listen').forEach(x => { x.classList.toggle('on', !!k); x.textContent = k ? `⏸ إيقاف — آية ${toAr(k.split(':')[1])}` : '▶ تشغيل بصوت العفاسي'; }); } }); },
+      const btn = b;
+      playAyah(sn, an, { cont:true, onState:k => { document.querySelectorAll('.listen').forEach(x => { const mine = x === btn; x.classList.toggle('on', !!k && mine); x.textContent = k && mine ? `⏸ إيقاف — آية ${toAr(k.split(':')[1])} من ${toAr(SURAHS[sn-1][1])}` : x.dataset.l; }); } }); },
     errDel: () => { const [sid, k] = id.split('|'); const st = stuById(sid); if (!st) return; const list = (st.errs||[]).filter(x => x.k !== k);
       updateDoc(tRef('students', sid), { errs:list }).catch(console.error); syncRoom(st, { errs:list }); },
     errClear: () => { const st = stuById(id); if (!st || !confirm('مسح كل كلمات المراجعة؟')) return; updateDoc(tRef('students', id), { errs:[] }).catch(console.error); syncRoom(st, { errs:[] }); },
