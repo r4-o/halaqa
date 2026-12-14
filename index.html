@@ -924,11 +924,11 @@ html[data-theme=dark] .q-res.ok,html[data-theme=dark] .q-res.no{color:#1c2a23}
 .ded-orn{position:absolute;top:-22px;left:0;right:0;margin:auto;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#ecd394,#b88a3e);color:#14513b;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .ded-emb svg{width:70px;height:70px}
 .ded-k{display:block;letter-spacing:6px;color:#e2c48a;font-weight:800;font-size:14px;margin-top:4px}
-.ded h2{font-family:var(--serif);font-size:30px;margin:4px 0 14px;background:linear-gradient(90deg,#e2c48a,#fff3d4,#e2c48a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ded p{font-family:var(--serif);font-size:19px;line-height:1.95;color:#efe6cf;margin:0 0 14px}
-.ded-h{font-family:'Amiri Quran',Amiri,serif;font-size:24px;color:#ecd39c;padding:12px;margin:6px 0 16px;border-top:1px solid rgba(226,196,138,.3);border-bottom:1px solid rgba(226,196,138,.3)}
+.ded h2{font-family:var(--sans);font-weight:800;font-size:27px;margin:4px 0 14px;background:linear-gradient(90deg,#e2c48a,#fff3d4,#e2c48a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ded p{font-family:var(--sans);font-size:17.5px;font-weight:500;line-height:2;color:#f6efdc;margin:0 0 14px}
+.ded-h{font-family:var(--sans);font-weight:800;font-size:20px;color:#ecd39c;padding:12px;margin:6px 0 16px;border-top:1px solid rgba(226,196,138,.3);border-bottom:1px solid rgba(226,196,138,.3)}
 .ded-h small{display:block;font-family:var(--sans);font-size:12px;color:#b9c7bf;margin-top:2px}
-.ded-sig{font-family:var(--serif);font-size:17px;color:#e2c48a;margin:4px 0 18px}
+.ded-sig{font-family:var(--sans);font-weight:700;font-size:16px;color:#e2c48a;margin:4px 0 18px}
 .ded-btn{padding:14px 34px;border-radius:18px;font-size:17px;font-weight:800;color:#2a1e08;background:linear-gradient(180deg,#f2dca6,#c9a052);box-shadow:0 10px 26px rgba(201,160,82,.35)}
 html.lite .ded-ov.in .ded>*{animation:none;opacity:1;transform:none}
 /* v10 */
@@ -982,6 +982,10 @@ html[data-theme=dark] .tk-rep{background:#173326;color:#bfe3cd}
 .rd-sh-h{display:flex;justify-content:space-between;align-items:center;color:var(--acc)}.rd-sh-h .btn{margin:0}
 .rd-acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rd-acts .btn{margin:0}
 .rd-tf b{display:block;color:var(--acc);margin-top:8px;font-size:14px}.rd-tf p{font-size:15.5px;line-height:1.9;margin:4px 0}
+.adm-badge{margin-inline-start:auto;margin-inline-end:8px;padding:5px 10px;border-radius:12px;font-size:12.5px;font-weight:800;color:#2a1e08;background:linear-gradient(180deg,#f2dca6,#c9a052);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+body:has(#dash.hidden) #joinBar{display:none!important}
+.adm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.adm-top .btn{margin:0}.adm-top .adm-badge{margin:0}
+#admin .s-card{text-align:start}
 </style>
 </head>
 <body>
@@ -1013,6 +1017,7 @@ html[data-theme=dark] .tk-rep{background:#173326;color:#bfe3cd}
 
 <div id="parent" class="dark scr hidden"><div class="s-card wide" id="parBox"></div></div>
 <div id="quiz" class="dark scr hidden"><div class="s-card wide" id="quizBox"></div></div>
+<div id="admin" class="dark scr hidden"><div class="s-card wide" id="admBox"></div></div>
 <div id="reader" class="dark scr hidden"><div class="s-card wide rd-card" id="rdBox"></div></div>
 <div id="group" class="dark scr hidden"><div class="s-card wide" id="grBox"></div></div>
 
@@ -1021,6 +1026,7 @@ html[data-theme=dark] .tk-rep{background:#173326;color:#bfe3cd}
   <div class="bgfx"><i></i><i></i><canvas id="stars"></canvas></div>
   <header class="top">
     <div class="logo"><svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg>حلقة</div>
+    <button id="admSw" class="adm-badge hidden">🛡 مدير</button>
     <span id="who" class="who"></span>
   </header>
 
@@ -1341,7 +1347,7 @@ const daysWord = d => d===1 ? 'يوم واحد' : d===2 ? 'يومان' : `${d} �
 const mb = b => ((b||0)/1048576).toFixed((b||0)>1e8?0:1) + ' MB';
 
 const EMB_SVG = `<svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg>`;
-const SCREENS = ['loading','login','dash','student','parent','quiz','group','reader'];
+const SCREENS = ['loading','login','dash','student','parent','quiz','group','reader','admin'];
 const show = id => SCREENS.forEach(s => $(s).classList.toggle('hidden', s !== id));
 function toast(t, ms=3000){ const el=$('toast'); el.textContent=t; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.add('hidden'), ms); }
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('تم النسخ ✅'); }catch{ prompt('يمكن النسخ من هنا:', t); } }
@@ -3252,6 +3258,7 @@ $('rMushaf').onclick = () => readerFlow(() => { show('dash'); showTab('settings'
 $('rArab').onclick = () => arLibrary();
 $('rBackup').onclick = backupJSON; $('rRestore').onclick = restoreJSON;
 $('rAudit').onclick = auditModal; $('rSupport').onclick = () => ticketModal(); $('rAdmin').onclick = () => adminPanel();
+$('admSw').onclick = modeChooser;
 
 /* ============ حذف الحساب ============ */
 async function delInBatches(refs){ for (let i=0;i<refs.length;i+=400){ const b = writeBatch(db); refs.slice(i,i+400).forEach(r=>b.delete(r)); await b.commit(); } }
@@ -3311,7 +3318,7 @@ function showDedication(after){
     <div class="ded-emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg></div>
     <small class="ded-k">إهداء</small>
     <h2>إلى ${esc(nm)}</h2>
-    <p>إلى من ${G('جعل','جعلت')} من كتاب الله نورًا في قلوب طلابه،<br>${G('وأفنى','وأفنت')} وقته في تعليم الحرف والآية بصبرٍ وحب…</p>
+    <p>إلى من ${G('جعل','جعلت')} من كتاب الله نورًا في قلوب ${G('طلابه','طلابها')}،<br>${G('وأفنى','وأفنت')} ${G('وقته','وقتها')} في تعليم الحرف والآية بصبرٍ وحب…</p>
     <p>صُنعت «حلقة» لتكون عونًا لك في رسالتك العظيمة،<br>فتقترب المسافات، ويبقى القرآن حاضرًا في كل بيت.</p>
     <div class="ded-h">«خيرُكم مَن تعلَّم القرآنَ وعلَّمه»<small>رواه البخاري</small></div>
     <p>جزاك الله عنّا وعن طلابك خير الجزاء،<br>وجعل كل حرفٍ ${G('تعلّمه','تعلّمينه')} في ميزان حسناتك 🌿</p>
@@ -3382,16 +3389,18 @@ function onboard(i){
     settings.onboarded = true;
     setDoc(doc(db,'teachers',me.uid), { onboarded:true }, { merge:true }).catch(console.error);
     $('onb').classList.add('hidden'); render();
-    toast(`أهلًا بك يا ${settings.teacherName||G('شيخ','شيخة')} 🌿 حسابك جاهز`); render();
+    if (!settings.dedSeen) setTimeout(() => showDedication(), 350);
+    else toast(`أهلًا بك يا ${settings.teacherName||G('شيخ','شيخة')} 🌿 حسابك جاهز`);
+    render();
   };
 }
 
-function askGender(){
+function askGender(after){
   openModal(`<div style="text-align:center"><div class="onb-ico">🌿</div><h2>مرحبًا بك</h2>
     <p class="muted">لتظهر النصوص بالصيغة المناسبة، يُرجى الاختيار:</p>
     <div class="gpick" style="margin-top:14px"><button type="button" data-g="m"><span>🧔🏻</span>شيخ</button><button type="button" data-g="f"><span>🧕🏻</span>شيخة</button></div>
     <p class="small muted" style="margin-top:12px">يمكن تغييرها لاحقًا من الإعدادات</p></div>`);
-  $('modalBody').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { closeModal(); saveSettings({ gender:b.dataset.g }); render(); });
+  $('modalBody').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { closeModal(); saveSettings({ gender:b.dataset.g }); settings.gender = b.dataset.g; render(); after && setTimeout(after, 350); });
 }
 
 /* ============ المساعد الذكي ============ */
@@ -3862,9 +3871,9 @@ async function resetCode(sid){
 /* ---------- وضع ولي الأمر ---------- */
 const PAR = { kids:[], cur:0, unsub:null, d:null };
 const kidsLoad = () => { try { return JSON.parse(localStorage.getItem('halaqa_kids') || '[]'); } catch { return []; } };
-const kidsSave = () => lsSet('halaqa_kids', JSON.stringify(PAR.kids));
+const kidsSave = () => lsSet('halaqa_kids', JSON.stringify(PAR.kids.filter(k => k.room !== '__demo')));
 function parentFlow(){
-  PAR.kids = kidsLoad(); lsSet('halaqa_mode', 'parent');
+  PAR.demo = false; PAR.kids = kidsLoad(); lsSet('halaqa_mode', 'parent');
   show('parent');
   if (!PAR.kids.length) parentCodeView(); else parentKid(Math.min(+lsGet('halaqa_kid','0')||0, PAR.kids.length-1));
 }
@@ -3896,6 +3905,7 @@ function parentCodeView(add){
   setTimeout(()=>$('pCode').focus(), 300);
 }
 function parentKid(i){
+  if (PAR.demo && PAR.kids[i] && PAR.kids[i].room === '__demo'){ PAR.cur = i; parentDemo(); return; }
   PAR.cur = i; lsSet('halaqa_kid', String(i));
   const k = PAR.kids[i]; if (!k){ parentCodeView(); return; }
   PAR.unsub && PAR.unsub();
@@ -3954,7 +3964,8 @@ function renderParent(){
   $('pSup').onclick = () => ticketModal({ room:k.room });
   $('parBox').querySelectorAll('[data-arhw]').forEach(b => b.onclick = () => arDoHw(k.room, d, b.dataset.arhw, () => { show('parent'); parentKid(PAR.cur); }));
   if ($('cOk')) $('cOk').onclick = () => updateDoc(doc(db,'rooms',k.room), { consent:{ at:Date.now(), calls:$('cCall').checked, rec:$('cRec').checked } }).then(()=>toast('شكرًا لك 🌿 حُفظت موافقتك')).catch(()=>toast('تعذّر الحفظ'));
-  $('pTeacher2').onclick = () => { PAR.unsub && PAR.unsub(); lsSet('halaqa_mode','teacher'); show('login'); };
+  $('pTeacher2').onclick = () => { PAR.unsub && PAR.unsub(); if (ADM.is){ modeChooser(); return; } lsSet('halaqa_mode','teacher'); show('login'); };
+  if (ADM.is) $('pTeacher2').textContent = '🛡 تبديل الوضع';
 }
 
 /* ---------- الاختبارات القرآنية ---------- */
@@ -4430,6 +4441,41 @@ async function checkApproval(){
   if (ADM.is) ADM.ap = { ...(ADM.ap||{}), status:'ok', plan:'pro' };
   return ADM.ap.status || 'ok';
 }
+/* ---------- اختيار الوضع للمدير: الإدارة / المعلّم / ولي الأمر ---------- */
+function modeChooser(){
+  if (!ADM.is) return;
+  openModal(`<div style="text-align:center"><div class="onb-ico">🛡</div><h2>أهلًا بك يا مدير المنصة</h2>
+    <p class="muted">تم التعرّف عليك كمسؤول عن «حلقة». اختر الوضع الذي تريد الدخول به:</p></div>
+    <div class="rc-list">
+      <button class="rc" data-mode="admin"><span>🛡</span><div><b>وضع الإدارة</b><small>المعلّمون، الإحصائيات، البلاغات، المحتوى</small></div></button>
+      <button class="rc" data-mode="teacher"><span>👩‍🏫</span><div><b>وضع المعلّم</b><small>ما يراه الشيخ أو الشيخة — بحسابك أنت</small></div></button>
+      <button class="rc" data-mode="parent"><span>👨‍👩‍👦</span><div><b>وضع ولي الأمر</b><small>ما يراه ولي الأمر — ببيانات تجريبية أو برمز حقيقي</small></div></button>
+    </div>
+    <p class="small muted" style="text-align:center">يمكنك التبديل في أي وقت من زر «🛡 مدير» أعلى الصفحة</p>`);
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { closeModal(); enterMode(b.dataset.mode); });
+}
+function enterMode(m){
+  lsSet('halaqa_admmode', m);
+  if (m === 'admin'){ adminPanel(); return; }
+  if (m === 'parent'){ parentDemo(); return; }
+  PAR.unsub && PAR.unsub(); show('dash'); render(); requestAnimationFrame(moveInd);
+  toast('👩‍🏫 وضع المعلّم — هذا ما يراه الشيخ أو الشيخة', 2500);
+}
+function parentDemo(){
+  PAR.unsub && PAR.unsub(); PAR.demo = true;
+  const real = kidsLoad();
+  PAR.kids = [{ code:'DEMO00', room:'__demo', name:'طالب تجريبي' }, ...real];
+  PAR.cur = 0; show('parent');
+  const now = Date.now(), dd = n => now - n*864e5;
+  PAR.d = { studentName:'طالب تجريبي', teacherName:settings.teacherName || 'المعلّم', teacherGender:settings.gender || 'f', status:'ended',
+    prog:{ surah:78, ayah:20, to:30, homework:'مراجعة سورة النبأ من الآية ١ إلى ٢٠', at:dd(1) },
+    att:[1,3,6,8,10,13,15,17,20,24,27].map(n=>({ at:dd(n), min:45 })), mem:[114,113,112,111,110,109,108,107,106,105,104,103,1],
+    errs:[{ k:'78:5:1', w:'سَيَعۡلَمُونَ', at:dd(2) }], rates:[{ at:dd(1), r:'a' },{ at:dd(3), r:'b' }],
+    quiz:[{ at:dd(2), sc:8, n:10, s:'سورة النبأ' }], rev:{ 114:dd(2), 113:dd(20) }, consent:{ at:dd(5), calls:true, rec:true },
+    arHw:[{ hid:'d1', title:'حرف الباء', skill:'letters', src:AR_TPL[0].src, at:dd(1) }], arRes:[{ hid:'d0', title:'أقسام الكلمة', skill:'nahw', sc:4, n:5, at:dd(4), fb:'أحسنت 🌟' }] };
+  renderParent();
+  $('parBox').insertAdjacentHTML('afterbegin', `<div class="ann">👁 معاينة وضع ولي الأمر ببيانات تجريبية — للتجربة برمز حقيقي اضغط «＋»</div>`);
+}
 function blockedScreen(st){
   show('login');
   const c = document.querySelector('#login .w-card');
@@ -4500,8 +4546,14 @@ async function auditModal(){
 }
 
 /* ---------- لوحة الإدارة ---------- */
+function admOut(html){
+  show('admin');
+  $('admBox').innerHTML = `<div class="adm-top"><span class="adm-badge on">🛡 أنت المدير</span><button class="btn soft sm" id="admMode">🔄 تبديل الوضع</button></div>` + html;
+  $('admMode').onclick = modeChooser;
+  return $('admBox');
+}
 async function adminPanel(tab = 'stats'){
-  openModal(`<h2>🛡 لوحة الإدارة</h2><p class="hint">لحظات…</p>`);
+  admOut(`<h2>🛡 لوحة الإدارة</h2><p class="hint">لحظات…</p>`);
   let T = [], A = [], K = [];
   try { T = (await getDocs(collection(db,'teachers'))).docs.map(d=>({ id:d.id, ...d.data() })); } catch(e){ console.error(e); }
   try { A = (await getDocs(collection(db,'approvals'))).docs.map(d=>({ id:d.id, ...d.data() })); } catch(e){ console.error(e); }
@@ -4533,9 +4585,7 @@ async function adminPanel(tab = 'stats'){
       <label class="rc-lib"><input type="checkbox" id="admOn" ${ADM.pub.on?'checked':''}><span>إظهار الإعلان</span></label>
       <label class="rc-lib"><input type="checkbox" id="admAppr" ${ADM.platform.approval?'checked':''}><span>المعلّمون الجدد يحتاجون موافقتي قبل الاستعمال</span></label>
       <button class="btn block" id="admSave">حفظ</button>`;
-  openModal(`<h2>🛡 لوحة الإدارة</h2><div class="adm-tabs">${tabs.map(t=>`<button class="${t[0]===tab?'on':''}" data-at="${t[0]}">${t[1]}</button>`).join('')}</div>${body}
-    <button class="btn plain block" data-act="close" style="margin-top:12px">إغلاق</button>`);
-  const B = $('modalBody');
+  const B = admOut(`<h2>🛡 لوحة الإدارة</h2><div class="adm-tabs">${tabs.map(t=>`<button class="${t[0]===tab?'on':''}" data-at="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`);
   B.querySelectorAll('[data-at]').forEach(b => b.onclick = () => adminPanel(b.dataset.at));
   B.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => { const [id, st] = b.dataset.ap.split('|'); if (st==='suspended' && !confirm('إيقاف هذا الحساب؟')) return;
     await setDoc(doc(db,'approvals',id), { status:st }, { merge:true }).catch(e=>toast('تعذّر: '+e.message)); adminPanel('teachers'); });
@@ -5017,11 +5067,13 @@ else {
     $('who').textContent = settings.teacherName || u.email;
     const apSt = await checkApproval();
     if (apSt !== 'ok'){ blockedScreen(apSt); return; }
-    $('annDash').innerHTML = announceBar('d'); $('rAdmin').classList.toggle('hidden', !ADM.is);
+    $('annDash').innerHTML = announceBar('d'); $('rAdmin').classList.toggle('hidden', !ADM.is); $('admSw').classList.toggle('hidden', !ADM.is);
+    if (ADM.is) setTimeout(modeChooser, 700);
     show('dash'); render(); requestAnimationFrame(()=>{ moveInd(); freshen('stuList'); startStars(); });
     setTimeout(publishStats, 9000);
-    if (!settings.dedSeen){ setTimeout(()=>showDedication(!settings.onboarded ? () => onboard(0) : (!settings.gender ? askGender : null)), 400); lsSet('halaqa_wn', WN_V); }
-    else if (!settings.onboarded){ setTimeout(()=>onboard(0), 400); lsSet('halaqa_wn', WN_V); }
+    if (!settings.onboarded){ setTimeout(()=>onboard(0), 400); lsSet('halaqa_wn', WN_V); }
+    else if (!settings.gender) setTimeout(() => askGender(settings.dedSeen ? null : () => showDedication()), 600);
+    else if (!settings.dedSeen){ setTimeout(()=>showDedication(), 400); lsSet('halaqa_wn', WN_V); }
     else if (!settings.gender) setTimeout(askGender, 600);
     else if (lsGet('halaqa_wn','0') < WN_V) setTimeout(whatsNew, 700);
     try { navigator.storage?.persist?.(); } catch {}
