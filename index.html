@@ -969,18 +969,55 @@ html[data-theme=dark] .tk-rep{background:#173326;color:#bfe3cd}
 .ar-live{flex:1;overflow:auto;padding:14px;background:var(--card)}
 .sk-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13.5px}.sk-row span{width:120px;flex-shrink:0}.sk-row b{width:40px;text-align:end;color:var(--acc)}
 .sk-bar{flex:1;height:10px;border-radius:6px;background:rgba(20,81,59,.12);overflow:hidden}.sk-bar i{display:block;height:100%;background:linear-gradient(90deg,#14513b,#3c9a73)}
-.rd-card{padding:14px 12px!important;max-width:720px!important}
-.rd-top{display:flex;gap:6px;align-items:center}.rd-top select{flex:1;min-width:0;padding:9px;border-radius:12px;font-size:14px}.rd-top .btn{margin:0}
-.rd-nav{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:10px 0;font-weight:800;color:var(--acc)}.rd-nav .btn{margin:0}
-.rd-page{font-family:'Amiri Quran',Amiri,serif;font-size:var(--mfs,26px);line-height:2.25;text-align:justify;padding:16px 14px;border-radius:20px;background:linear-gradient(180deg,#fffaf0,#f7eedb);border:1px solid #ecdfc2;color:#1c2a23;min-height:60vh}
-.rd-sura{text-align:center;font-family:var(--serif);font-size:22px;color:#8a6526;margin:10px 0 4px;padding:6px;border-radius:14px;background:rgba(184,138,62,.12);border:1px solid rgba(184,138,62,.3)}
-.rd-bsm{text-align:center;margin-bottom:4px}
-.rd-ay{cursor:pointer;border-radius:8px;transition:background .25s}.rd-ay.hl{background:rgba(226,196,138,.45)}
-.rd-ay .ayn{color:#b88a3e;font-size:.8em}
-.rd-page .w.t-ok{color:#1d7a4f}.rd-page .w.t-no{color:#c0392b;text-decoration:underline wavy rgba(192,57,43,.6)}
-.rd-sheet{position:sticky;bottom:10px;margin-top:10px;padding:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.18);text-align:start;max-height:55vh;overflow:auto;animation:fadeUp .35s var(--ease) both}
-.rd-sh-h{display:flex;justify-content:space-between;align-items:center;color:var(--acc)}.rd-sh-h .btn{margin:0}
+/* ===== المصحف ===== */
+body.in-reader{overflow:hidden}
+.rd-scr{position:fixed;inset:0;z-index:60;background:#fdfaf2;color:#1c1a14;display:flex;flex-direction:column}
+.rd-scr.night{background:#14130f;color:#efe6cf}
+.rd-head{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 20px 4px;font-family:var(--sans);font-size:15px;font-weight:700;color:#a3865a}
+.rd-head #rdClock{font-weight:600;opacity:.8}
+.rd-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px 30px}
+.rd-page{max-width:640px;margin:0 auto;font-family:'Amiri Quran','KFGQPC Uthmanic Script HAFS',Amiri,serif;font-size:27px;line-height:2.35;text-align:justify;text-align-last:center;word-spacing:1px}
+.rd-page.nx{animation:rdNx .35s ease both}.rd-page.pv{animation:rdPv .35s ease both}
+@keyframes rdNx{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes rdPv{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.rd-frame{position:relative;margin:14px 0 6px;height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1.5px solid #b08a4f;
+  background:repeating-linear-gradient(45deg,rgba(176,138,79,.16) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(176,138,79,.16) 0 2px,transparent 2px 9px),#efe3c8;box-shadow:inset 0 0 0 4px #fdfaf2,inset 0 0 0 5px #c9a96e}
+.rd-frame::before,.rd-frame::after{content:'❁';position:absolute;top:50%;transform:translateY(-50%);font-size:24px;color:#a6834b}
+.rd-frame::before{right:14%}.rd-frame::after{left:14%}
+.rd-frame span{position:relative;padding:2px 26px;border-radius:30px;background:#fbf4e4;border:1.5px solid #b08a4f;font-family:'Amiri Quran',Amiri,serif;font-size:22px;color:#3b2f1c;box-shadow:0 0 0 3px #efe3c8}
+.rd-bsm{text-align:center;font-size:.95em;margin:4px 0 2px}
+.rd-ay{cursor:pointer;border-radius:10px;transition:background .25s}
+.rd-ay.hl{background:rgba(201,169,110,.32)}.rd-ay.play{background:rgba(29,122,79,.15)}
+.rd-ay .ayn{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin:0 .12em;vertical-align:-.12em;font-family:var(--sans);font-size:.55em;font-weight:800;color:#5a4728;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23b08a4f' stroke-width='1.6'%3E%3Ccircle cx='20' cy='20' r='13' fill='%23f6ecd6'/%3E%3Cpath d='M20 2l3 6h-6zM20 38l-3-6h6zM2 20l6-3v6zM38 20l-6 3v-6z' fill='%23d8c08e'/%3E%3Ccircle cx='20' cy='20' r='10'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;line-height:1}
+.rd-scr.night .rd-frame{background:#2a261c;box-shadow:inset 0 0 0 4px #14130f,inset 0 0 0 5px #7a6440}.rd-scr.night .rd-frame span{background:#1e1b14;color:#efe6cf;box-shadow:0 0 0 3px #2a261c}
+.rd-scr.night .rd-ay .ayn{color:#efe6cf;filter:brightness(.8)}
+.rd-pno{display:flex;justify-content:center;margin:18px 0 6px}
+.rd-pno span{min-width:72px;padding:5px 18px;border-radius:20px;text-align:center;font-family:var(--sans);font-weight:800;font-size:17px;color:#3b2f1c;background:#f3e8cf;border:1.5px solid #b08a4f;box-shadow:0 0 0 3px #fdfaf2,0 0 0 4px #d6bd8b}
+.rd-err{text-align:center;font-family:var(--sans);font-size:15px;color:#8a7a5a;padding:40px 0}
+.rd-bar{position:absolute;left:0;right:0;z-index:3;transition:transform .35s var(--ease),opacity .3s;pointer-events:none;opacity:0}
+.rd-top{top:0;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px;display:flex;align-items:center;justify-content:space-between;transform:translateY(-110%)}
+.rd-bot{bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom) + 12px);transform:translateY(110%)}
+.rd-scr.bars .rd-bar{transform:none;opacity:1;pointer-events:auto}
+.rd-ib,.rd-title,.rd-rec,.rd-slide{background:rgba(253,250,242,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(176,138,79,.25);box-shadow:0 8px 24px rgba(60,45,20,.15);color:#2b2416}
+.rd-ib{width:52px;height:52px;border-radius:50%;font-size:22px;flex-shrink:0}.rd-ib.gold{background:linear-gradient(180deg,#e9d39a,#c39a4d);color:#2a1e08}
+.rd-title{height:52px;padding:0 24px;border-radius:26px;font-family:var(--sans);font-weight:800;font-size:17px}
+.rd-player{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rd-rec{flex:1;height:52px;border-radius:26px;font-family:var(--sans);font-weight:700;font-size:15px;text-align:start;padding:0 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-slide{position:relative;border-radius:26px;padding:16px 18px}
+.rd-slide input{width:100%;accent-color:#b08a4f;height:28px}
+.rd-bub{position:absolute;bottom:100%;left:0;right:0;margin:0 auto 8px;width:max-content;padding:8px 18px;border-radius:16px;background:#2b2416;color:#fdfaf2;font-family:var(--sans);font-weight:700;font-size:14px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+.rd-bub.on{opacity:1;transform:none}
+.rd-scr.night .rd-ib,.rd-scr.night .rd-title,.rd-scr.night .rd-rec,.rd-scr.night .rd-slide{background:rgba(30,27,20,.85);color:#efe6cf;border-color:rgba(226,196,138,.25)}
+.rd-sheet{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:4;padding:14px;border-radius:24px;background:#fffdf7;border:1px solid #e6d3a5;box-shadow:0 -10px 40px rgba(60,45,20,.25);font-family:var(--sans);color:#1c2a23;max-height:58vh;overflow:auto;animation:fadeUp .3s var(--ease) both}
+.rd-sh-h{display:flex;justify-content:space-between;align-items:center;color:#14513b}.rd-sh-h .btn{margin:0}
 .rd-acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rd-acts .btn{margin:0}
+.rd-page .w.t-ok{color:#1d7a4f}.rd-page .w.t-no{color:#c0392b;text-decoration:underline wavy rgba(192,57,43,.6)}
+.rd-ixl{max-height:56vh;overflow:auto;margin:10px 0}
+.rd-ix{display:flex;align-items:center;gap:10px;width:100%;padding:10px 6px;border-bottom:1px solid var(--line);text-align:start;color:var(--ink)}
+.rd-ix b{flex:1;font-size:16px}.rd-ix small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.rd-n{width:34px;height:34px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#5a4728;background:#f3e8cf;border:1.5px solid #c9a96e}
+.rs-t{font-family:'Amiri Quran',Amiri,serif;font-weight:400!important;font-size:19px!important;line-height:1.9}
 .rd-tf b{display:block;color:var(--acc);margin-top:8px;font-size:14px}.rd-tf p{font-size:15.5px;line-height:1.9;margin:4px 0}
 .adm-badge{margin-inline-start:auto;margin-inline-end:8px;padding:5px 10px;border-radius:12px;font-size:12.5px;font-weight:800;color:#2a1e08;background:linear-gradient(180deg,#f2dca6,#c9a052);box-shadow:0 3px 10px rgba(0,0,0,.2)}
 body:has(#dash.hidden) #joinBar{display:none!important}
@@ -1083,7 +1120,7 @@ html[data-theme=dark] .cert-it{background:#2b2719;border-color:#4a4330;color:#ec
 <div id="parent" class="dark scr hidden"><div class="s-card wide" id="parBox"></div></div>
 <div id="quiz" class="dark scr hidden"><div class="s-card wide" id="quizBox"></div></div>
 <div id="admin" class="dark scr hidden"><div class="ad-wrap" id="admBox"></div></div>
-<div id="reader" class="dark scr hidden"><div class="s-card wide rd-card" id="rdBox"></div></div>
+<div id="reader" class="rd-scr hidden"></div>
 <div id="group" class="dark scr hidden"><div class="s-card wide" id="grBox"></div></div>
 
 <!-- لوحة المعلمة -->
@@ -5102,51 +5139,158 @@ async function qCached(path){
   return d;
 }
 function readerFlow(back){
-  RD.back = back || null; show('reader'); stopAyah();
+  RD.back = back || null; show('reader'); stopAyah(); rdStop();
+  document.body.classList.add('in-reader');
   readerPage(+lsGet('halaqa_lastp','1') || 1);
+  rdLoadIndex();
 }
+const RECITERS = [['ar.alafasy','مشاري العفاسي',128],['ar.husary','محمود خليل الحصري',128],['ar.minshawi','محمد صدّيق المنشاوي',128],['ar.abdulbasitmurattal','عبد الباسط عبد الصمد',192],['ar.abdurrahmaansudais','عبد الرحمن السديس',192],['ar.mahermuaiqly','ماهر المعيقلي',128]];
+const rdRec = () => RECITERS.find(r => r[0] === lsGet('halaqa_rec','ar.alafasy')) || RECITERS[0];
+const RDA = new Audio(); RDA.preload = 'auto';
+const RDP = { on:false, i:0 };
+function rdStop(){ RDP.on = false; try { RDA.pause(); } catch {} $('rdPlay') && ($('rdPlay').innerHTML = '▶'); document.querySelectorAll('.rd-ay.play').forEach(x=>x.classList.remove('play')); }
+function rdPlayAt(i){
+  const a = RD.data && RD.data[i];
+  if (!a){ if (RD.p < 604){ readerPage(RD.p + 1).then(() => { if (RDP.on) rdPlayAt(0); }); } else rdStop(); return; }
+  RDP.on = true; RDP.i = i; const r = rdRec();
+  document.querySelectorAll('.rd-ay.play').forEach(x=>x.classList.remove('play'));
+  const el = $('rdPage').querySelector(`[data-k="${a.s}:${a.n}"]`); if (el){ el.classList.add('play'); el.scrollIntoView({ block:'center', behavior:'smooth' }); }
+  RDA.src = `https://cdn.islamic.network/quran/audio/${r[2]}/${r[0]}/${ayGlobal(a.s, a.n)}.mp3`;
+  RDA.onended = () => { if (RDP.on) rdPlayAt(i + 1); };
+  RDA.onerror = () => { toast('تعذّر تشغيل التلاوة — يُرجى التحقق من الاتصال'); rdStop(); };
+  RDA.play().catch(()=>{});
+  $('rdPlay') && ($('rdPlay').innerHTML = '⏸');
+}
+function rdBars(show){ const s = $('reader'); s.classList.toggle('bars', show == null ? !s.classList.contains('bars') : show); }
 async function readerPage(p, focus){
-  p = Math.max(1, Math.min(604, p)); RD.p = p; lsSet('halaqa_lastp', String(p));
+  p = Math.max(1, Math.min(604, p)); const dir = RD.p && p !== RD.p ? (p > RD.p ? 'nx' : 'pv') : ''; RD.p = p; lsSet('halaqa_lastp', String(p));
   const juz = JUZ_P.filter(x => x <= p).length;
-  $('rdBox').innerHTML = `<div class="rd-top">
-      <button class="btn soft sm" id="rdBack">${RD.back?'‹ رجوع':'🏠'}</button>
-      <select id="rdS">${SURAHS.map((x,i)=>`<option value="${i+1}">${toAr(i+1)}. ${x[0]}</option>`).join('')}</select>
-      <select id="rdJ">${JUZ_P.map((x,i)=>`<option value="${x}" ${juz===i+1?'selected':''}>جزء ${toAr(i+1)}</option>`).join('')}</select></div>
-    <div class="rd-nav"><button class="btn soft sm" id="rdN">‹ التالية</button><span>صفحة ${toAr(p)}</span><button class="btn soft sm" id="rdP">السابقة ›</button><button class="btn soft sm" id="rdBm">🔖</button></div>
-    <div class="rd-page" id="rdPage">…</div><div class="rd-sheet hidden" id="rdSheet"></div>`;
-  $('rdBack').onclick = () => { stopAyah(); tasmStop(); RD.back ? RD.back() : (location.href = siteURL()); };
-  $('rdN').onclick = () => readerPage(p + 1); $('rdP').onclick = () => readerPage(p - 1);
-  $('rdJ').onchange = () => readerPage(+$('rdJ').value);
-  $('rdS').onchange = async () => { try { const pg = (await qCached(`ayah/${$('rdS').value}:1/quran-uthmani`)).page; readerPage(pg); } catch { toast('تعذّر التحميل'); } };
-  $('rdBm').onclick = () => { const bm = bmGet(); openModal(`<h2>🔖 العلامات</h2>${bm.slice().reverse().map(b=>`<button class="ar-row ar-tpl" data-gop="${b.p}" data-gok="${b.k}"><div class="grow"><b>سورة ${suraName(+b.k.split(':')[0])} — آية ${toAr(b.k.split(':')[1])}</b><small>صفحة ${toAr(b.p)} · ${fDate(b.at)}</small></div><span>›</span></button>`).join('') || '<div class="empty">لا توجد علامات بعد — اضغط على أي آية ثم 🔖</div>'}<button class="btn plain block" data-act="close">إغلاق</button>`);
-    document.querySelectorAll('[data-gop]').forEach(x => x.onclick = () => { closeModal(); readerPage(+x.dataset.gop, x.dataset.gok); }); };
+  if (!$('rdTop')){
+    $('reader').innerHTML = `
+      <div class="rd-head"><span id="rdJuz"></span><span id="rdClock"></span><span id="rdSur"></span></div>
+      <div class="rd-scroll" id="rdScroll"><div class="rd-page" id="rdPage"></div><div class="rd-pno"><span id="rdPno"></span></div></div>
+      <div class="rd-bar rd-top" id="rdTop">
+        <button class="rd-ib" id="rdSet" title="الإعدادات">⚙︎</button>
+        <button class="rd-title" id="rdBack">📖 المصحف الشريف</button>
+        <button class="rd-ib" id="rdMenu" title="الفهرس">☰</button></div>
+      <div class="rd-bar rd-bot" id="rdBot">
+        <div class="rd-player"><button class="rd-ib gold" id="rdPlay">▶</button><button class="rd-rec" id="rdRecBtn"></button><button class="rd-ib" id="rdSearch" title="بحث">🔍</button></div>
+        <div class="rd-slide"><div class="rd-bub" id="rdBub"></div><input type="range" id="rdRange" min="1" max="604" dir="rtl"></div>
+      </div>
+      <div class="rd-sheet hidden" id="rdSheet"></div>`;
+    const sc = $('rdScroll'); let tx = 0, ty = 0, tt = 0;
+    sc.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); }, { passive:true });
+    sc.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 700){ rdStop(); readerPage(RD.p + (dx > 0 ? 1 : -1)); } }, { passive:true });
+    sc.addEventListener('click', e => { const a = e.target.closest('.rd-ay'); if (a){ readerSheet(a.dataset.k); return; } if (!$('rdSheet').classList.contains('hidden')){ $('rdSheet').classList.add('hidden'); tasmStop(); return; } rdBars(); });
+    $('rdBack').onclick = () => { rdStop(); stopAyah(); tasmStop(); document.body.classList.remove('in-reader'); RD.back ? RD.back() : (location.href = siteURL()); };
+    $('rdPlay').onclick = () => RDP.on ? rdStop() : rdPlayAt(RD.ay ? Math.max(0, RD.data.findIndex(a => `${a.s}:${a.n}` === RD.ay)) : 0);
+    $('rdRecBtn').onclick = () => { openModal(`<h2>🎧 اختيار القارئ</h2>${RECITERS.map(r=>`<button class="ar-row ar-tpl" data-rc="${r[0]}"><div class="grow"><b>${r[1]}</b></div><span>${rdRec()[0]===r[0]?'✓':''}</span></button>`).join('')}<button class="btn plain block" data-act="close">إغلاق</button>`);
+      document.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { lsSet('halaqa_rec', b.dataset.rc); closeModal(); $('rdRecBtn').textContent = '🎧 ' + rdRec()[1]; if (RDP.on) rdPlayAt(RDP.i); }); };
+    $('rdSearch').onclick = rdSearch; $('rdMenu').onclick = rdIndex; $('rdSet').onclick = rdSettings;
+    const rg = $('rdRange');
+    rg.oninput = () => { const v = +rg.value; $('rdBub').textContent = `${rdSurOfPage(v)} · الصفحة ${toAr(v)}`; $('rdBub').classList.add('on'); };
+    rg.onchange = () => { $('rdBub').classList.remove('on'); rdStop(); readerPage(+rg.value); };
+    clearInterval(RD.clk); const tick = () => { if ($('rdClock')) $('rdClock').textContent = new Date().toLocaleTimeString(L,{ hour:'2-digit', minute:'2-digit', hour12:false }); }; tick(); RD.clk = setInterval(tick, 20000);
+    rdApplyFs();
+  }
+  $('rdRecBtn').textContent = '🎧 ' + rdRec()[1];
+  $('rdRange').value = p; $('rdJuz').textContent = `الجزء ${toAr(juz)}`; $('rdPno').textContent = toAr(p);
+  $('rdSheet').classList.add('hidden');
+  const pg = $('rdPage'); pg.classList.remove('nx','pv'); void pg.offsetWidth; if (dir) pg.classList.add(dir);
   try {
     const d = await qCached(`page/${p}/quran-uthmani`);
+    if (RD.p !== p) return;
     RD.data = d.ayahs.map(a => ({ s:a.surah.number, n:a.numberInSurah, t:a.text, j:a.juz }));
-    $('rdS').value = RD.data[0].s;
-    let h = '', ps = 0;
+    $('rdSur').textContent = suraName(RD.data[RD.data.length-1].s);
+    let h = '';
     RD.data.forEach(a => {
-      if (a.s !== ps && a.n === 1){ h += `<div class="rd-sura">سورة ${suraName(a.s)}</div>`; }
-      ps = a.s;
-      let t = a.t; if (a.n === 1 && a.s !== 1 && a.s !== 9){ const w = t.split(' '); if (normAr(w[0]).startsWith('بسم')){ h += `<div class="rd-bsm">${w.slice(0,4).join(' ')}</div>`; t = w.slice(4).join(' '); } }
+      let t = a.t;
+      if (a.n === 1){ h += `<div class="rd-frame"><span>سورة ${suraName(a.s)}</span></div>`;
+        if (a.s !== 1 && a.s !== 9){ const w = t.split(' '); if (normAr(w[0]).startsWith('بسم')){ t = w.slice(4).join(' '); } h += `<div class="rd-bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`; } }
       a.ct = t;
-      h += `<span class="rd-ay" data-k="${a.s}:${a.n}">${t.split(' ').filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')} <span class="ayn">﴿${toAr(a.n)}﴾</span></span> `;
+      h += `<span class="rd-ay" data-k="${a.s}:${a.n}">${t.split(' ').filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}<span class="ayn">${toAr(a.n)}</span></span> `;
     });
-    $('rdPage').innerHTML = h;
-    $('rdPage').onclick = e => { const a = e.target.closest('.rd-ay'); if (a) readerSheet(a.dataset.k); };
-    if (focus){ const el = $('rdPage').querySelector(`[data-k="${focus}"]`); if (el){ el.classList.add('hl'); el.scrollIntoView({ block:'center' }); } }
-  } catch(e){ console.error(e); $('rdPage').innerHTML = '<p class="muted">تعذّر تحميل الصفحة — يُرجى التحقق من الاتصال</p>'; }
+    pg.innerHTML = h; $('rdScroll').scrollTop = 0;
+    const fk = focus || RD.ay; if (fk){ const el = pg.querySelector(`[data-k="${fk}"]`); if (el){ el.classList.add('hl'); setTimeout(()=>el.scrollIntoView({ block:'center' }), 60); } }
+    if (!focus) RD.ay = null;
+    qCached(`page/${Math.min(604, p+1)}/quran-uthmani`).catch(()=>{});
+  } catch(e){ console.error(e); pg.innerHTML = '<p class="rd-err">تعذّر تحميل الصفحة — يُرجى التحقق من الاتصال</p>'; }
 }
+const SUR_PAGE = {};
+function rdSurOfPage(p){ let best = 1; for (const [s, pg] of Object.entries(SUR_PAGE)) if (pg <= p && +s > best) best = +s; return Object.keys(SUR_PAGE).length ? suraName(best) : `الجزء ${toAr(JUZ_P.filter(x => x <= p).length)}`; }
+async function rdLoadIndex(){ if (Object.keys(SUR_PAGE).length) return;
+  try { const m = await qCached('meta'); (m.pages.references || []).forEach((r,i) => { if (!(r.surah in SUR_PAGE)) SUR_PAGE[r.surah] = i + 1; }); } catch {} }
+function rdApplyFs(){ const f = +lsGet('halaqa_rdfs','0'); if (f) $('rdPage').style.fontSize = f + 'px'; document.getElementById('reader').classList.toggle('night', lsGet('halaqa_rdth','')==='night'); }
+function rdSettings(){
+  openModal(`<h2>⚙︎ إعدادات المصحف</h2>
+    <label>حجم الخط</label><div class="acts"><button class="btn soft" id="fsM">أ−</button><button class="btn soft" id="fsP">أ+</button></div>
+    <label>المظهر</label><div class="seg" id="rdTh"><button data-v="" class="${lsGet('halaqa_rdth','')===''?'on':''}">☀️ ورقي</button><button data-v="night" class="${lsGet('halaqa_rdth','')==='night'?'on':''}">🌙 ليلي</button></div>
+    <button class="btn plain block" data-act="close">تم</button>`);
+  const step = d => { const cur = +lsGet('halaqa_rdfs','0') || parseFloat(getComputedStyle($('rdPage')).fontSize) || 26; lsSet('halaqa_rdfs', String(Math.max(18, Math.min(48, cur + d)))); rdApplyFs(); };
+  $('fsM').onclick = () => step(-2); $('fsP').onclick = () => step(2);
+  $('rdTh').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; lsSet('halaqa_rdth', b.dataset.v); $('rdTh').querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); rdApplyFs(); };
+}
+async function rdIndex(tab = 's'){
+  await rdLoadIndex();
+  const bm = bmGet();
+  const body = tab === 's' ? SURAHS.map((x,i)=>`<button class="rd-ix" data-gs="${i+1}"><span class="rd-n">${toAr(i+1)}</span><b>${x[0]}</b><small>${toAr(x[1])} آية${SUR_PAGE[i+1]?` · ص ${toAr(SUR_PAGE[i+1])}`:''}</small></button>`).join('')
+    : tab === 'j' ? JUZ_P.map((pg,i)=>`<button class="rd-ix" data-gp="${pg}"><span class="rd-n">${toAr(i+1)}</span><b>${juzName(i+1)}</b><small>يبدأ ${suraName(JUZ_S[i][0])} ${toAr(JUZ_S[i][1])} · ص ${toAr(pg)}</small></button>`).join('')
+    : (bm.slice().reverse().map(b=>`<button class="rd-ix" data-gp="${b.p}" data-gk="${b.k}"><span class="rd-n">🔖</span><b>سورة ${suraName(+b.k.split(':')[0])} — آية ${toAr(b.k.split(':')[1])}</b><small>ص ${toAr(b.p)} · ${fDate(b.at)}</small></button>`).join('') || '<div class="empty">لا توجد علامات بعد — اضغط على آية ثم 🔖</div>');
+  openModal(`<h2>📑 الفهرس</h2><div class="seg" id="ixT"><button data-v="s" class="${tab==='s'?'on':''}">السور</button><button data-v="j" class="${tab==='j'?'on':''}">الأجزاء</button><button data-v="b" class="${tab==='b'?'on':''}">العلامات</button></div><div class="rd-ixl">${body}</div><button class="btn plain block" data-act="close">إغلاق</button>`);
+  $('ixT').onclick = e => { const b = e.target.closest('[data-v]'); if (b) rdIndex(b.dataset.v); };
+  document.querySelectorAll('[data-gs]').forEach(b => b.onclick = () => rdGoAyah(+b.dataset.gs, 1));
+  document.querySelectorAll('[data-gp]').forEach(b => b.onclick = () => { closeModal(); rdStop(); readerPage(+b.dataset.gp, b.dataset.gk); });
+}
+async function rdGoAyah(s, a){
+  closeModal(); rdStop();
+  try { const d = await qCached(`ayah/${s}:${a}/quran-uthmani`); RD.ay = `${s}:${a}`; readerPage(d.page, `${s}:${a}`); }
+  catch { toast('تعذّر الانتقال — يُرجى التحقق من الاتصال'); }
+}
+function rdSearch(){
+  openModal(`<h2>🔍 البحث في المصحف</h2>
+    <input id="rsQ" placeholder="اسم سورة، أو كلمات من آية، أو مثل: البقرة ٢٥٥" autocomplete="off">
+    <p class="small muted">مثال: «الكرسي» · «قل هو الله أحد» · «يس» · «٢:٢٥٥»</p>
+    <div id="rsR" class="rd-ixl"></div><button class="btn plain block" data-act="close">إغلاق</button>`);
+  const q = $('rsQ'); setTimeout(()=>q.focus(), 200); let t;
+  const toEn = x => x.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const run = async () => {
+    const v = toEn(q.value.trim()), out = $('rsR'); if (!v){ out.innerHTML = ''; return; }
+    let h = '';
+    const ref = v.match(/^(\d{1,3})\s*[:：\s]\s*(\d{1,3})$/) || null;
+    const nameNum = v.match(/^(.+?)\s+(\d{1,3})$/);
+    if (ref && SURAHS[+ref[1]-1]) h += `<button class="rd-ix" data-ga="${+ref[1]}:${+ref[2]}"><span class="rd-n">↩</span><b>سورة ${suraName(+ref[1])} — الآية ${toAr(ref[2])}</b></button>`;
+    const nv = normAr(nameNum ? nameNum[1] : v).replace(/^سوره\s*/,'');
+    const sm = SURAHS.map((x,i)=>[i+1, x]).filter(([,x]) => normAr(x[0]).replace(/^ال/,'').includes(nv.replace(/^ال/,'')) && nv.length >= 1).slice(0, 8);
+    sm.forEach(([n,x]) => { const ay = nameNum ? Math.min(x[1], +nameNum[2]) : 1; h += `<button class="rd-ix" data-ga="${n}:${ay}"><span class="rd-n">${toAr(n)}</span><b>سورة ${x[0]}${nameNum?` — الآية ${toAr(ay)}`:''}</b><small>${toAr(x[1])} آية</small></button>`; });
+    out.innerHTML = h + (v.length >= 3 && !ref ? '<p class="small muted" id="rsWait">يبحث في الآيات…</p>' : '');
+    bindR();
+    if (v.length >= 3 && !ref){
+      try {
+        const sq = v.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/ٱ/g,'ا').trim();
+        const r = await fetch(`${QAPI}/search/${encodeURIComponent(sq)}/all/quran-simple-clean`), j = await r.json();
+        if (q.value.trim() !== v && toEn(q.value.trim()) !== v) return;
+        const ms = (j.data && j.data.matches || []).slice(0, 30);
+        $('rsWait') && $('rsWait').remove();
+        out.insertAdjacentHTML('beforeend', ms.length ? `<p class="small muted">${toAr(j.data.count)} نتيجة في الآيات</p>` + ms.map(m=>`<button class="rd-ix" data-ga="${m.surah.number}:${m.numberInSurah}"><span class="rd-n">${toAr(m.numberInSurah)}</span><b class="rs-t">${esc(m.text.length > 90 ? m.text.slice(0, 90) + '…' : m.text)}</b><small>سورة ${suraName(m.surah.number)} · الآية ${toAr(m.numberInSurah)}</small></button>`).join('') : '<p class="small muted">لا توجد آيات مطابقة</p>');
+        bindR();
+      } catch { $('rsWait') && ($('rsWait').textContent = 'تعذّر البحث في الآيات — تحقّق من الاتصال'); }
+    }
+  };
+  const bindR = () => document.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const [s, a] = b.dataset.ga.split(':').map(Number); rdGoAyah(s, a); });
+  q.oninput = () => { clearTimeout(t); t = setTimeout(run, 350); };
+}
+
 async function readerSheet(k){
   const [s, n] = k.split(':').map(Number), sh = $('rdSheet');
-  $('rdPage').querySelectorAll('.rd-ay').forEach(x => x.classList.toggle('hl', x.dataset.k === k));
+  $('rdPage').querySelectorAll('.rd-ay').forEach(x => x.classList.toggle('hl', x.dataset.k === k)); RD.ay = k; rdBars(false);
   const isBm = bmGet().some(b => b.k === k);
   sh.classList.remove('hidden');
   sh.innerHTML = `<div class="rd-sh-h"><b>سورة ${suraName(s)} · الآية ${toAr(n)}</b><button class="btn plain sm" id="shX">✕</button></div>
-    <div class="rd-acts"><button class="btn sm" id="shPlay">🔊 استمع</button><button class="btn sm soft" id="shBm">${isBm?'✓ محفوظة':'🔖 علامة'}</button><button class="btn sm soft" id="shTas">🎤 سمّع من هنا</button></div>
+    <div class="rd-acts"><button class="btn sm" id="shPlay">▶ تلاوة من هنا</button><button class="btn sm soft" id="shBm">${isBm?'✓ محفوظة':'🔖 علامة'}</button><button class="btn sm soft" id="shTas">🎤 سمّع من هنا</button></div>
     <div class="rd-tf" id="shTf"><small class="muted">التفسير الميسّر والترجمة…</small></div>`;
-  $('shX').onclick = () => { sh.classList.add('hidden'); tasmStop(); };
-  $('shPlay').onclick = () => AUD.key ? stopAyah() : playAyah(s, n, { cont:true, onState:x => { const b = $('shPlay'); if (b) b.textContent = x ? `⏸ آية ${toAr(x.split(':')[1])}` : '🔊 استمع'; } });
+  $('shX').onclick = () => { sh.classList.add('hidden'); tasmStop(); $('rdPage').querySelectorAll('.rd-ay.hl').forEach(x=>x.classList.remove('hl')); };
+  $('shPlay').onclick = () => { sh.classList.add('hidden'); rdPlayAt(Math.max(0, RD.data.findIndex(a => `${a.s}:${a.n}` === k))); };
   $('shBm').onclick = () => { let bm = bmGet(); if (bm.some(b=>b.k===k)) bm = bm.filter(b=>b.k!==k); else bm.push({ k, p:RD.p, at:Date.now() }); lsSet('halaqa_bm', JSON.stringify(bm.slice(-100))); readerSheet(k); };
   $('shTas').onclick = () => tasmStart(k);
   try {
