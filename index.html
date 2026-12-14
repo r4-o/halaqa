@@ -759,6 +759,8 @@ html[data-theme=dark] .err-chip{background:#1f1716;border-color:#4a2c28;color:#f
 .dues-row b.amt{color:#c0392b;font-size:17px}
 .h-stats div[data-act]{cursor:pointer}
 .stu-acts{flex-wrap:wrap}.stu-acts .btn{flex:1 1 30%;white-space:nowrap}
+.ai-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ai-acts .btn{font-size:13px;padding:8px 12px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -831,7 +833,7 @@ html[data-theme=dark] .err-chip{background:#1f1716;border-color:#4a2c28;color:#f
       <div class="ai-hero">
         <div class="ai-orb"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
         <h2 id="aiHello">المساعد الذكي</h2>
-        <p>يُعِدّ الواجبات، ويكتب رسائل أولياء الأمور، ويجيب عن الأسئلة</p>
+        <p>يعرف طلابك ودروسك، ويشرح طريقة استعمال الموقع، ويُنجز الأعمال بأمرك — مثل: «سجّل أن عبدالله وصل البقرة ٣٠»</p>
         <button class="btn sm hidden" id="aiNew">✨ محادثة جديدة</button>
       </div>
       <div class="card">
@@ -3071,7 +3073,7 @@ function renderAIChips(){
   $('aiChips').innerHTML = `<button class="chip ${AI.sid?'':'on'}" data-aistu=""><i>✦</i>بدون طالب</button>`
     + act.map(s=>`<button class="chip ${AI.sid===s.id?'on':''}" data-aistu="${s.id}"><i>${esc((s.name||'؟').trim().charAt(0))}</i>${esc(s.name)}${s.note?` <span class="snote">${esc(s.note)}</span>`:''}</button>`).join('');
 }
-const AI_SUGS = ['اشرح المد المتصل لطفل بطريقة سهلة','قصة قصيرة عن الصدق لطفل','كيف أشجّع طالبًا يملّ سريعًا؟','أفكار ممتعة لمراجعة جزء عمّ','كلمة تشجيع لطالب أتمّ حفظ سورة'];
+const AI_SUGS = ['من عليه مستحقّات؟','ما دروس اليوم؟','كيف أستعمل السبورة في الدرس؟','افتح خريطة حفظ أول طالب','اشرح المد المتصل لطفل بطريقة سهلة','قصة قصيرة عن الصدق لطفل','كيف أشجّع طالبًا يملّ سريعًا؟','أفكار ممتعة لمراجعة جزء عمّ','كلمة تشجيع لطالب أتمّ حفظ سورة'];
 function renderAIChat(scroll){
   $('aiNew').classList.toggle('hidden', !AI.msgs.length);
   const nm = (settings.teacherName||'').trim();
@@ -3080,7 +3082,7 @@ function renderAIChat(scroll){
   if (!AI.msgs.length) $('aiSugs').innerHTML = AI_SUGS.map(q=>`<button class="chip" data-sug="${esc(q)}">✨ ${esc(q)}</button>`).join('');
   $('aiChat').innerHTML = AI.msgs.map((m,i)=> m.who==='me'
     ? `<div class="msg me"><div class="mt">${esc(m.text)}</div></div>`
-    : `<div class="mrow"><i class="mini-orb"></i><div class="msg ai ${m.err?'err':''}">${m.pending?'<span class="dots3"><i></i><i></i><i></i></span>':`<div class="mt">${esc(m.text)}</div>`}${!m.pending && !m.err ? `<div class="m-acts"><button class="btn sm soft" data-act="aicopy" data-id="${i}">📋 نسخ</button><button class="btn sm wa" data-act="aiwa" data-id="${i}">📲 واتساب</button></div>` : ''}</div></div>`).join('');
+    : `<div class="mrow"><i class="mini-orb"></i><div class="msg ai ${m.err?'err':''}">${m.pending?'<span class="dots3"><i></i><i></i><i></i></span>':`<div class="mt">${esc(m.text)}</div>`}${!m.pending && !m.err && m.acts && m.acts.length ? `<div class="ai-acts">${m.acts.map((a,j)=>`<button class="btn sm ${a.done?'soft':'gold'}" data-act="aido" data-id="${i}:${j}" ${a.done?'disabled':''}>${a.done?'✓ ':'▶ '}${esc(a.label)}</button>`).join('')}</div>` : ''}${!m.pending && !m.err && m.text ? `<div class="m-acts"><button class="btn sm soft" data-act="aicopy" data-id="${i}">📋 نسخ</button><button class="btn sm wa" data-act="aiwa" data-id="${i}">📲 واتساب</button></div>` : ''}</div></div>`).join('');
   if (scroll){ const last = $('aiChat').lastElementChild; last && last.scrollIntoView({ behavior:'smooth', block:'center' }); }
 }
 function openAI(sid){ if (sid) AI.sid = sid; closeModal(); showTab('ai'); }
@@ -3090,7 +3092,12 @@ async function aiRun(label, prompt){
   AI.msgs.push({ who:'me', text:label });
   const m = { who:'ai', text:'', pending:true }; AI.msgs.push(m);
   renderAIChat(true);
-  try { m.text = (await askAI(prompt)) || 'لم يصل رد، يُرجى المحاولة مجددًا'; }
+  try {
+    const raw = (await askAI(prompt)) || '';
+    const { text, acts } = parseActs(raw);
+    m.text = text || (acts.length ? 'جاهز — يكفي الضغط على الزر لتنفيذه 👇' : 'لم يصل رد، يُرجى المحاولة مجددًا');
+    m.acts = acts;
+  }
   catch(e){
     console.error(e); m.err = true;
     m.text = /quota|429|RESOURCE_EXHAUSTED/i.test(e.message) ? 'المساعد مشغول حاليًّا ⏳ يُرجى المحاولة بعد دقيقة' : /401|403|login|token/i.test(e.message) ? 'يُرجى تسجيل الخروج ثم الدخول مجددًا 🔐' : 'تعذّر تشغيل المساعد — يُرجى التحقق من الاتصال والمحاولة مجددًا';
@@ -3105,8 +3112,120 @@ $('aiTiles').addEventListener('click', e => {
   if (!s){ toast('يُرجى اختيار الطالب أولًا 👆'); $('aiChips').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
   const P = AI_P[t.dataset.ai]; aiRun(`${P.label} — ${s.name}`, P.p(s));
 });
-const sendQ = () => { const q = $('aiQ').value.trim(); if (!q){ $('aiQ').focus(); return; } const s = stuById(AI.sid);
-  $('aiQ').value = ''; $('aiQ').style.height = ''; aiRun(q, (s ? stuContext(s) + '\n\n' : '') + `سؤال ${G('الشيخ','الشيخة')}: ` + q); };
+const sendQ = () => { const q = $('aiQ').value.trim(); if (!q){ $('aiQ').focus(); return; }
+  $('aiQ').value = ''; $('aiQ').style.height = ''; aiRun(q, appPrompt(q)); };
+
+/* ---------- المساعد يعرف الموقع وينفّذ الأعمال ---------- */
+const APP_GUIDE = `دليل موقع «حلقة» (أنت تعمل داخله):
+- الرئيسية: الترحيب، دروس اليوم (بحسب مواعيد الطلاب)، الدروس المفتوحة، قائمة الطلاب. «＋ إضافة طالب» أسفل القائمة.
+- بدء درس: زر «📞 بدء الدرس» بجانب الطالب، ثم يُرسَل رابطه الثابت بالواتساب، ويدخل الطالب بالرابط دون حساب.
+- داخل الدرس: الصوت، الكاميرا (مغلقة في البداية)، المصحف (اختيار السورة والآية، الضغط على آية يظللها عند الطالب، زر «✏️ خطأ» لتعليم الكلمة الخاطئة، زر «🔊 استمع» للتلاوة، زر «حفظ» لموضع الوقوف)، السبورة (كتابة بالإصبع يراها الطالب)، المحادثة، الحصة (حصة جديدة، استراحة، دقائق مجانية، إنهاء)، «⋯ المزيد» (تبديل الكاميرا، مشاركة الشاشة من الكمبيوتر، الصوت فقط للإنترنت الضعيف)، إنهاء.
+- الدرس يُحسب بالحصص (مدة الحصة وسعرها من الإعدادات)، ويُسجَّل ويُحفظ التسجيل في جهاز المعلم ٧ أيام في «الدفتر».
+- صفحة الطالب (بالضغط على اسمه): موضع الوقوف، المستحق، إرسال الرابط، تسجيل السداد، فاتورة الشهر، خريطة الحفظ، شهادة، كلمات المراجعة، دروسه.
+- الدفتر: دروس كل شهر ومدفوع/غير مدفوع والتسجيلات. الإحصائيات: دخل الشهر والسنة والطلاب، وزر «💰 المستحقّات» لتذكير الأهالي.
+- الإعدادات: الاسم، مدة الحصة وسعرها، التسجيل، المظهر الداكن، التنبيهات، تثبيت التطبيق، حذف الحساب.
+- العائلة: إخوة تُدفع رسومهم معًا، تُختار عند إضافة الطالب.`;
+const ACT_GUIDE = `إذا طُلب منك فعل شيء في الموقع، فاكتب ردًّا قصيرًا ثم أضف في آخر الرد سطرًا لكل عمل بهذا الشكل بالضبط:
+<<ACT {"a":"..."}>>
+الأعمال المتاحة (s = رقم الطالب من القائمة أعلاه):
+{"a":"open","to":"home|book|stats|settings|dues"} فتح صفحة
+{"a":"student","s":1} فتح صفحة طالب
+{"a":"start","s":1} بدء درس للطالب
+{"a":"link","s":1} إرسال رابط الطالب بالواتساب
+{"a":"prog","s":1,"surah":2,"ayah":30,"note":"الواجب"} حفظ أين وقف (surah رقم السورة)
+{"a":"pay","s":1} تسجيل سداد كل المتبقي على الطالب
+{"a":"invoice","s":1} فاتورة الشهر
+{"a":"mem","s":1,"add":[114,113]} إضافة سور محفوظة لخريطة الحفظ
+{"a":"cert","s":1,"text":"أتمّ حفظ سورة الملك"} شهادة
+{"a":"remind","s":1} تذكير بدرس اليوم
+{"a":"add","name":"الاسم","note":"","rate":5,"days":[0,2],"time":"17:30"} إضافة طالب (days: ٠ الأحد … ٦ السبت، الحقول غير المعروفة تُحذف)
+{"a":"price","v":5} سعر الحصة العام بالدولار
+{"a":"minutes","v":45} مدة الحصة بالدقائق
+لا تخترع طالبًا غير موجود؛ إن لم يتضح الطالب أو كان الاسم مكررًا فاسأل. وإن كان السؤال عن طريقة الاستعمال فاشرح الخطوات من الدليل دون أعمال.`;
+function appData(){
+  const now = new Date(), dow = now.getDay(), act = activeStudents().slice(0, 45);
+  AI.idx = act.map(s => s.id);
+  const nowM = monthKey(Date.now()), ms = statsOf(doneLessons().filter(l=>inMonth(l,nowM)));
+  const lines = act.map((s, i) => {
+    const un = statsOf(lessonsOf(s.id)).un, f = famById(s.familyId), sc = schedTxt(s);
+    return `${i+1}. ${s.name}${s.note?` (${s.note})`:''}${f?` [${f.name}]`:''} | وقف: ${s.progress||'—'}${un?` | عليه ${money(un)}`:''}${sc?` | ${sc}`:''}${(s.mem||[]).length?` | يحفظ ${s.mem.length} سورة`:''}`;
+  });
+  const today = act.filter(s=>(s.days||[]).includes(dow)).map(s=>`${s.name}${s.time?' '+fmtHM(s.time):''}`).join('، ');
+  const open = lessons.filter(l=>l.status==='waiting'||l.status==='live').map(l=>lName(l)).join('، ');
+  return `اليوم: ${DAYS[dow]} ${now.toLocaleDateString(L)}. المعلم: ${sign()}. سعر الحصة ${money(settings.sessionPrice)} ومدتها ${settings.sessionMin||45} دقيقة.
+هذا الشهر: ${ms.n} دروس، دخل ${money(ms.total)}. إجمالي غير المدفوع: ${money(statsOf(doneLessons()).un)}.
+دروس اليوم: ${today || 'لا يوجد'}. دروس مفتوحة الآن: ${open || 'لا يوجد'}.
+الطلاب:
+${lines.join('\n') || 'لا يوجد طلاب بعد'}`;
+}
+function appPrompt(q){
+  const sel = stuById(AI.sid);
+  const hist = AI.msgs.slice(-6).filter(m=>!m.pending && !m.err).map(m => `${m.who==='me'?'المعلم':'المساعد'}: ${(m.text||'').slice(0, 260)}`).join('\n');
+  let p = `${APP_GUIDE}\n\n${appData()}\n\n${ACT_GUIDE}\n`;
+  if (sel) p += `\nالطالب المختار حاليًّا: ${sel.name} (رقم ${AI.idx.indexOf(sel.id)+1})\n${stuContext(sel).slice(0, 500)}\n`;
+  if (hist) p += `\nآخر المحادثة:\n${hist}\n`;
+  p += `\nطلب ${G('الشيخ','الشيخة')}: ${q}`;
+  return p.length > 5800 ? p.slice(0, 2600) + '\n…\n' + p.slice(-3100) : p;
+}
+function parseActs(raw){
+  const acts = [];
+  const text = raw.replace(/<<\s*ACT\s*(\{[\s\S]*?\})\s*>>/g, (_, j) => {
+    try { const a = JSON.parse(j); const lb = actLabel(a); if (lb) acts.push({ ...a, label:lb }); } catch {}
+    return '';
+  }).replace(/```(json)?\s*```/g, '').trim();
+  return { text, acts:acts.slice(0, 6) };
+}
+const aiStu = a => { const id = AI.idx && AI.idx[(+a.s||0) - 1]; return id ? stuById(id) : null; };
+function actLabel(a){
+  const st = aiStu(a), nm = st ? st.name : null;
+  const pages = { home:'الرئيسية', book:'الدفتر', stats:'الإحصائيات', settings:'الإعدادات', dues:'المستحقّات' };
+  switch (a.a){
+    case 'open': return pages[a.to] ? `فتح ${pages[a.to]}` : null;
+    case 'student': return nm && `فتح صفحة ${nm}`;
+    case 'start': return nm && `بدء درس ${nm}`;
+    case 'link': return nm && `إرسال رابط ${nm}`;
+    case 'prog': return nm && SURAHS[(+a.surah||0)-1] ? `حفظ: ${nm} وقف عند ${suraName(+a.surah)} آية ${toAr(Math.max(1, +a.ayah||1))}` : null;
+    case 'pay': return nm && statsOf(lessonsOf(st.id)).un ? `تسجيل سداد ${nm} (${money(statsOf(lessonsOf(st.id)).un)})` : null;
+    case 'invoice': return nm && `فاتورة ${nm}`;
+    case 'mem': { const ad = (a.add||[]).map(Number).filter(n=>SURAHS[n-1]); return nm && ad.length ? `خريطة ${nm}: ＋ ${ad.slice(0,4).map(suraName).join('، ')}${ad.length>4?` و${toAr(ad.length-4)} أخرى`:''}` : null; }
+    case 'cert': return nm && `شهادة لـ${nm}`;
+    case 'remind': return nm && `تذكير ${nm} بالدرس`;
+    case 'add': return a.name ? `إضافة الطالب ${String(a.name).slice(0,30)}` : null;
+    case 'price': return +a.v > 0 ? `سعر الحصة ← ${money(+a.v)}` : null;
+    case 'minutes': return +a.v >= 5 ? `مدة الحصة ← ${toAr(Math.round(+a.v))} دقيقة` : null;
+  }
+  return null;
+}
+async function aiDo(a){
+  const st = aiStu(a);
+  switch (a.a){
+    case 'open': if (a.to === 'dues') duesModal(); else showTab(a.to); break;
+    case 'student': studentModal(st.id); break;
+    case 'start': startFor(st.id); break;
+    case 'link': sendStudentLink(st.id); break;
+    case 'prog': {
+      const n = +a.surah, ay = Math.min(SURAHS[n-1][1], Math.max(1, Math.round(+a.ayah||1))), note = String(a.note||'').trim();
+      const text = `${suraName(n)} آية ${toAr(ay)}${note ? ' — ' + note : ''}`;
+      await updateDoc(tRef('students', st.id), { progress:text, progSurah:n, progAyah:ay, progNote:note, progressAt:Date.now() });
+      syncRoomProg(st, { surah:n, ayah:ay, text, homework:note }); toast('تم الحفظ ✅'); break; }
+    case 'pay': await payAll(lessonsOf(st.id), st.name); break;
+    case 'invoice': invoiceModal([st], st.name); break;
+    case 'mem': {
+      const set = new Set(st.mem || []); (a.add||[]).map(Number).filter(n=>SURAHS[n-1]).forEach(n=>set.add(n));
+      st.mem = [...set].sort((x,y)=>x-y); await updateDoc(tRef('students', st.id), { mem:st.mem }); syncRoom(st, { mem:st.mem }); memModal(st.id); break; }
+    case 'cert': certModal(st.id, String(a.text||'').slice(0, 80) || undefined); break;
+    case 'remind': { const b = document.createElement('button'); b.dataset.act = 'remind'; b.dataset.id = st.id; document.body.appendChild(b); b.click(); b.remove(); break; }
+    case 'add': {
+      studentForm();
+      $('fName').value = String(a.name||'').slice(0, 60); if (a.note) $('fNote').value = String(a.note).slice(0, 60);
+      if (+a.rate > 0) $('fRate').value = +a.rate;
+      if (Array.isArray(a.days)) document.querySelectorAll('#fDays [data-d]').forEach(b => b.classList.toggle('on', a.days.map(Number).includes(+b.dataset.d)));
+      if (/^\d{1,2}:\d{2}$/.test(a.time||'')) $('fTime').value = a.time.padStart(5,'0');
+      $('fName').dispatchEvent(new Event('input')); toast('راجِع البيانات ثم اضغط «حفظ» ✍️', 2500); break; }
+    case 'price': saveSettings({ sessionPrice:+a.v }); break;
+    case 'minutes': saveSettings({ sessionMin:Math.round(+a.v) }); break;
+  }
+}
 $('aiSend').onclick = sendQ;
 $('aiSugs').addEventListener('click', e => { const c = e.target.closest('[data-sug]'); if (!c) return; $('aiQ').value = c.dataset.sug; sendQ(); });
 $('aiQ').addEventListener('input', () => { const t=$('aiQ'); t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'; });
@@ -3152,6 +3271,10 @@ document.addEventListener('click', e => {
       const txt = `السلام عليكم يا ${st.name} 🌿\nتذكير بدرس اليوم${st.time?` الساعة ${fmtHM(st.time)}`:''} إن شاء الله.${st.roomId?`\nرابط الدرس:\n${linkFor(st.roomId)}`:''}`;
       window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); },
     aicopy: () => copy(AI.msgs[+id]?.text || ''),
+    aido: async () => { const [i, j] = id.split(':').map(Number), m = AI.msgs[i], a = m && m.acts && m.acts[j]; if (!a || a.done) return;
+      if (!actLabel(a)){ toast('تعذّر تنفيذ هذا — ربما تغيّرت البيانات'); return; }
+      try { await aiDo(a); if (!['open','student','invoice','cert','add','link','remind','start'].includes(a.a)){ a.done = true; renderAIChat(); } }
+      catch(e){ console.error(e); toast('تعذّر التنفيذ — يُرجى المحاولة مجددًا'); } },
     aiwa: () => window.open('https://wa.me/?text=' + encodeURIComponent(AI.msgs[+id]?.text || ''), '_blank'),
     sendLink: () => sendStudentLink(id),
     fam: () => familyModal(id),
