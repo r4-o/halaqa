@@ -1018,6 +1018,26 @@ body.in-reader{overflow:hidden}
 .rd-ix b{flex:1;font-size:16px}.rd-ix small{color:var(--muted);font-size:12.5px;white-space:nowrap}
 .rd-n{width:34px;height:34px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#5a4728;background:#f3e8cf;border:1.5px solid #c9a96e}
 .rs-t{font-family:'Amiri Quran',Amiri,serif;font-weight:400!important;font-size:19px!important;line-height:1.9}
+.rd-page{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rd-ay.press{background:rgba(201,169,110,.22)}
+.rd-ay[data-c=o]{background:rgba(240,145,58,.28)}.rd-ay[data-c=y]{background:rgba(243,201,74,.35)}.rd-ay[data-c=g]{background:rgba(99,214,125,.28)}.rd-ay[data-c=b]{background:rgba(91,158,243,.25)}.rd-ay[data-c=p]{background:rgba(176,126,240,.25)}
+.rd-sheet{background:#f3efe9!important;border:0!important;border-radius:30px 30px 0 0!important;left:0!important;right:0!important;bottom:0!important;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px)!important;max-height:84vh!important;box-shadow:0 -10px 40px rgba(0,0,0,.25)!important}
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.sh-top b{font-size:19px;color:#1c1a14}
+.sh-x{width:44px;height:44px;border-radius:50%;background:#fbf8f3;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:20px;color:#1c1a14;flex-shrink:0}
+.sh-pill{height:44px;padding:0 16px;border-radius:22px;background:#fbf8f3;box-shadow:0 2px 8px rgba(0,0,0,.08);font-weight:700;font-size:14px;color:#1c1a14}
+.rd-sheet h4{margin:16px 4px 8px;font-size:18px;font-weight:800;color:#1c1a14;text-align:start}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh-three{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
+.sh-btn{display:flex;align-items:center;gap:10px;height:58px;padding:0 18px;border-radius:29px;background:#fdfbf7;font-size:16.5px;font-weight:700;color:#1c1a14;text-align:start;width:100%}
+.sh-btn span{font-size:20px}.sh-btn i{margin-inline-start:auto;font-style:normal;color:#b3a48a;font-size:20px}
+.sh-btn.g{color:#2f7a44}.sh-btn.ic{justify-content:center;font-size:22px;padding:0}.sh-btn.wide{width:100%}
+.bm-on{filter:hue-rotate(-30deg) saturate(2)}
+.sh-hl{display:flex;justify-content:space-around;align-items:center;padding:12px;border-radius:29px;background:#fdfbf7}
+.sh-hl button{width:42px;height:42px;border-radius:50%;border:3px solid transparent;font-size:22px;color:#c9bca6;transition:transform .2s var(--spring)}
+.sh-hl button:first-child{border:3px solid #2f7a44;background:#fdfbf7}.sh-hl button.on{transform:scale(1.15);box-shadow:0 0 0 3px #fdfbf7,0 0 0 5px #1c1a14}
+.sh-ay{font-family:'Amiri Quran',Amiri,serif;font-size:23px;line-height:2;padding:12px;border-radius:20px;background:#fdfbf7;margin:8px 0;color:#1c1a14}.sh-an{color:#b08a4f}
+.sh-tf{font-size:16.5px;line-height:2;color:#1c1a14;padding:4px 6px;white-space:pre-wrap}
+.sh-row{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;margin-top:8px;border-radius:22px;background:#fdfbf7;font-size:16px;font-weight:700;color:#1c1a14}.sh-row i{font-style:normal;color:#2f7a44}
+.sh-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.sh-grid button{height:46px;border-radius:14px;background:#fdfbf7;font-weight:800;color:#2f7a44}
 .rd-tf b{display:block;color:var(--acc);margin-top:8px;font-size:14px}.rd-tf p{font-size:15.5px;line-height:1.9;margin:4px 0}
 .adm-badge{margin-inline-start:auto;margin-inline-end:8px;padding:5px 10px;border-radius:12px;font-size:12.5px;font-weight:800;color:#2a1e08;background:linear-gradient(180deg,#f2dca6,#c9a052);box-shadow:0 3px 10px rgba(0,0,0,.2)}
 body:has(#dash.hidden) #joinBar{display:none!important}
@@ -5156,7 +5176,7 @@ function rdPlayAt(i){
   document.querySelectorAll('.rd-ay.play').forEach(x=>x.classList.remove('play'));
   const el = $('rdPage').querySelector(`[data-k="${a.s}:${a.n}"]`); if (el){ el.classList.add('play'); el.scrollIntoView({ block:'center', behavior:'smooth' }); }
   RDA.src = `https://cdn.islamic.network/quran/audio/${r[2]}/${r[0]}/${ayGlobal(a.s, a.n)}.mp3`;
-  RDA.onended = () => { if (RDP.on) rdPlayAt(i + 1); };
+  RDA.onended = () => { if (!RDP.on) return; if (RDP.until === `${a.s}:${a.n}`){ RDP.until = null; rdStop(); toast('✓ انتهت التلاوة', 1500); return; } rdPlayAt(i + 1); };
   RDA.onerror = () => { toast('تعذّر تشغيل التلاوة — يُرجى التحقق من الاتصال'); rdStop(); };
   RDA.play().catch(()=>{});
   $('rdPlay') && ($('rdPlay').innerHTML = '⏸');
@@ -5182,9 +5202,16 @@ async function readerPage(p, focus){
     sc.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); }, { passive:true });
     sc.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
       if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 700){ rdStop(); readerPage(RD.p + (dx > 0 ? 1 : -1)); } }, { passive:true });
-    sc.addEventListener('click', e => { const a = e.target.closest('.rd-ay'); if (a){ readerSheet(a.dataset.k); return; } if (!$('rdSheet').classList.contains('hidden')){ $('rdSheet').classList.add('hidden'); tasmStop(); return; } rdBars(); });
+    let lpT = null, lpDone = false, lpX = 0, lpY = 0;
+    sc.addEventListener('pointerdown', e => { lpDone = false; lpX = e.clientX; lpY = e.clientY; const a = e.target.closest('.rd-ay'); if (!a) return;
+      a.classList.add('press'); lpT = setTimeout(() => { lpDone = true; a.classList.remove('press'); try { navigator.vibrate?.(25); } catch {} readerSheet(a.dataset.k); }, 480); });
+    const lpCancel = () => { clearTimeout(lpT); document.querySelectorAll('.rd-ay.press').forEach(x=>x.classList.remove('press')); };
+    sc.addEventListener('pointermove', e => { if (Math.abs(e.clientX-lpX) + Math.abs(e.clientY-lpY) > 10) lpCancel(); });
+    sc.addEventListener('pointerup', lpCancel); sc.addEventListener('pointercancel', lpCancel);
+    sc.addEventListener('contextmenu', e => e.preventDefault());
+    sc.addEventListener('click', e => { if (lpDone){ lpDone = false; return; } if (!$('rdSheet').classList.contains('hidden')){ $('rdSheet').classList.add('hidden'); tasmStop(); $('rdPage').querySelectorAll('.rd-ay.hl').forEach(x=>x.classList.remove('hl')); return; } rdBars(); });
     $('rdBack').onclick = () => { rdStop(); stopAyah(); tasmStop(); document.body.classList.remove('in-reader'); RD.back ? RD.back() : (location.href = siteURL()); };
-    $('rdPlay').onclick = () => RDP.on ? rdStop() : rdPlayAt(RD.ay ? Math.max(0, RD.data.findIndex(a => `${a.s}:${a.n}` === RD.ay)) : 0);
+    $('rdPlay').onclick = () => RDP.on ? rdStop() : (RDP.until = null) || rdPlayAt(RD.ay ? Math.max(0, RD.data.findIndex(a => `${a.s}:${a.n}` === RD.ay)) : 0);
     $('rdRecBtn').onclick = () => { openModal(`<h2>🎧 اختيار القارئ</h2>${RECITERS.map(r=>`<button class="ar-row ar-tpl" data-rc="${r[0]}"><div class="grow"><b>${r[1]}</b></div><span>${rdRec()[0]===r[0]?'✓':''}</span></button>`).join('')}<button class="btn plain block" data-act="close">إغلاق</button>`);
       document.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { lsSet('halaqa_rec', b.dataset.rc); closeModal(); $('rdRecBtn').textContent = '🎧 ' + rdRec()[1]; if (RDP.on) rdPlayAt(RDP.i); }); };
     $('rdSearch').onclick = rdSearch; $('rdMenu').onclick = rdIndex; $('rdSet').onclick = rdSettings;
@@ -5211,7 +5238,7 @@ async function readerPage(p, focus){
       a.ct = t;
       h += `<span class="rd-ay" data-k="${a.s}:${a.n}">${t.split(' ').filter(Boolean).map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ')}<span class="ayn">${toAr(a.n)}</span></span> `;
     });
-    pg.innerHTML = h; $('rdScroll').scrollTop = 0;
+    pg.innerHTML = h; $('rdScroll').scrollTop = 0; rdApplyHl();
     const fk = focus || RD.ay; if (fk){ const el = pg.querySelector(`[data-k="${fk}"]`); if (el){ el.classList.add('hl'); setTimeout(()=>el.scrollIntoView({ block:'center' }), 60); } }
     if (!focus) RD.ay = null;
     qCached(`page/${Math.min(604, p+1)}/quran-uthmani`).catch(()=>{});
@@ -5281,24 +5308,79 @@ function rdSearch(){
   q.oninput = () => { clearTimeout(t); t = setTimeout(run, 350); };
 }
 
-async function readerSheet(k){
-  const [s, n] = k.split(':').map(Number), sh = $('rdSheet');
+const TAFS = [['ar.muyassar','التفسير الميسّر'],['ar.jalalayn','تفسير الجلالين'],['ar.qurtubi','تفسير القرطبي'],['ar.baghawi','تفسير البغوي'],['ar.waseet','التفسير الوسيط'],['ar.miqbas','تنوير المقباس']];
+const TRANS = [['en.sahih','English — Sahih International'],['fr.hamidullah','Français — Hamidullah'],['de.aburida','Deutsch — Abu Rida'],['ur.jalandhry','اردو — جالندھری'],['tr.diyanet','Türkçe — Diyanet'],['id.indonesian','Indonesia — Kemenag'],['es.cortes','Español — Cortés']];
+const HLC = [['','لا شيء'],['o','#f0913a'],['y','#f3c94a'],['g','#63d67d'],['b','#5b9ef3'],['p','#b07ef0']];
+const hlGet = () => { try { return JSON.parse(localStorage.getItem('halaqa_hl') || '{}'); } catch { return {}; } };
+function rdApplyHl(){ const h = hlGet(); $('rdPage') && $('rdPage').querySelectorAll('.rd-ay').forEach(x => { x.dataset.c = h[x.dataset.k] || ''; }); }
+async function readerSheet(k, view){
+  const [s, n] = k.split(':').map(Number), sh = $('rdSheet'), a = RD.data && RD.data.find(x => `${x.s}:${x.n}` === k);
   $('rdPage').querySelectorAll('.rd-ay').forEach(x => x.classList.toggle('hl', x.dataset.k === k)); RD.ay = k; rdBars(false);
-  const isBm = bmGet().some(b => b.k === k);
   sh.classList.remove('hidden');
-  sh.innerHTML = `<div class="rd-sh-h"><b>سورة ${suraName(s)} · الآية ${toAr(n)}</b><button class="btn plain sm" id="shX">✕</button></div>
-    <div class="rd-acts"><button class="btn sm" id="shPlay">▶ تلاوة من هنا</button><button class="btn sm soft" id="shBm">${isBm?'✓ محفوظة':'🔖 علامة'}</button><button class="btn sm soft" id="shTas">🎤 سمّع من هنا</button></div>
-    <div class="rd-tf" id="shTf"><small class="muted">التفسير الميسّر والترجمة…</small></div>`;
-  $('shX').onclick = () => { sh.classList.add('hidden'); tasmStop(); $('rdPage').querySelectorAll('.rd-ay.hl').forEach(x=>x.classList.remove('hl')); };
-  $('shPlay').onclick = () => { sh.classList.add('hidden'); rdPlayAt(Math.max(0, RD.data.findIndex(a => `${a.s}:${a.n}` === k))); };
-  $('shBm').onclick = () => { let bm = bmGet(); if (bm.some(b=>b.k===k)) bm = bm.filter(b=>b.k!==k); else bm.push({ k, p:RD.p, at:Date.now() }); lsSet('halaqa_bm', JSON.stringify(bm.slice(-100))); readerSheet(k); };
+  const close = () => { sh.classList.add('hidden'); tasmStop(); $('rdPage').querySelectorAll('.rd-ay.hl').forEach(x=>x.classList.remove('hl')); };
+  if (view === 'tafsir' || view === 'trans'){
+    const ed = view === 'tafsir' ? lsGet('halaqa_tf','ar.muyassar') : lsGet('halaqa_tr','en.sahih');
+    const list = view === 'tafsir' ? TAFS : TRANS, nm = (list.find(x=>x[0]===ed) || list[0])[1];
+    sh.innerHTML = `<div class="sh-top"><button class="sh-x" id="shBk">‹</button><b>${nm}</b><button class="sh-x" id="shX">✕</button></div>
+      <div class="sh-ay">${esc(a ? a.ct : '')} <span class="sh-an">﴿${toAr(n)}﴾</span></div><div class="sh-tf" ${view==='trans'?'dir="auto"':''} id="shTf"><small>لحظات…</small></div>`;
+    $('shX').onclick = close; $('shBk').onclick = () => readerSheet(k);
+    try { const d = await qCached(`ayah/${k}/${ed}`); if ($('shTf')) $('shTf').textContent = d.text; }
+    catch { if ($('shTf')) $('shTf').innerHTML = '<small>تعذّر التحميل — يُرجى التحقق من الاتصال</small>'; }
+    return;
+  }
+  if (view === 'pickTf' || view === 'pickTr'){
+    const list = view === 'pickTf' ? TAFS : TRANS, key = view === 'pickTf' ? 'halaqa_tf' : 'halaqa_tr', cur = lsGet(key, list[0][0]);
+    sh.innerHTML = `<div class="sh-top"><button class="sh-x" id="shBk">‹</button><b>${view==='pickTf'?'اختيار التفسير':'المكتبة — الترجمات'}</b><button class="sh-x" id="shX">✕</button></div>
+      ${list.map(x=>`<button class="sh-row" data-ed="${x[0]}"><span>${x[1]}</span><i>${x[0]===cur?'✓':'‹'}</i></button>`).join('')}`;
+    $('shX').onclick = close; $('shBk').onclick = () => readerSheet(k);
+    sh.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { lsSet(key, b.dataset.ed); readerSheet(k, view === 'pickTf' ? 'tafsir' : 'trans'); });
+    return;
+  }
+  if (view === 'until'){
+    const max = SURAHS[s-1][1];
+    sh.innerHTML = `<div class="sh-top"><button class="sh-x" id="shBk">‹</button><b>تشغيل من الآية ${toAr(n)} إلى…</b><button class="sh-x" id="shX">✕</button></div>
+      <div class="sh-grid">${Array.from({ length:max - n + 1 }, (_,i) => n + i).map(x=>`<button data-to="${x}">${toAr(x)}</button>`).join('')}</div>`;
+    $('shX').onclick = close; $('shBk').onclick = () => readerSheet(k);
+    sh.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { close(); RDP.until = `${s}:${b.dataset.to}`; rdPlayAt(Math.max(0, RD.data.findIndex(x => `${x.s}:${x.n}` === k))); toast(`▶ من الآية ${toAr(n)} إلى ${toAr(b.dataset.to)}`, 1800); });
+    return;
+  }
+  const isBm = bmGet().some(b => b.k === k), hc = hlGet()[k] || '';
+  sh.innerHTML = `<div class="sh-top"><button class="sh-pill" id="shTas">🎤 سمّع من هنا</button><b>${suraName(s)}: ${toAr(n)}</b><button class="sh-x" id="shX">✕</button></div>
+    <h4>الفواصل</h4><div class="sh-two"><button class="sh-btn" id="shBm"><span class="${isBm?'bm-on':''}">🔖</span>${isBm?'محفوظة':'علامة'}</button><button class="sh-btn" id="shBmAll"><span>☰</span>الكل<i>‹</i></button></div>
+    <h4>التلاوة</h4><div class="sh-two"><button class="sh-btn g" id="shPlay"><span>▶</span>تشغيل</button><button class="sh-btn g" id="shUntil"><span>▶</span>تشغيل إلى<i>‹</i></button></div>
+    <h4>التفسير</h4><button class="sh-btn g wide" id="shTafsir"><span>📖</span>${(TAFS.find(x=>x[0]===lsGet('halaqa_tf','ar.muyassar'))||TAFS[0])[1]}<i>‹</i></button>
+    <div class="sh-two" style="margin-top:8px"><button class="sh-btn g" id="shPickTf"><span>📚</span>اختيار الكتاب…</button><button class="sh-btn g" id="shLib"><span>🌐</span>المكتبة<i>‹</i></button></div>
+    <h4>المشاركة</h4><div class="sh-three"><button class="sh-btn g ic" id="shCopy" title="نسخ">📋</button><button class="sh-btn g ic" id="shImg" title="صورة">⬇</button><button class="sh-btn g" id="shShare"><span>⤴</span>مشاركة<i>‹</i></button></div>
+    <h4>التمييز</h4><div class="sh-hl">${HLC.map(c=>`<button data-hl="${c[0]}" class="${hc===c[0]?'on':''}" style="${c[0]?`background:${c[1]}`:''}" title="${c[0]?'':'إزالة التمييز'}">${c[0]?'':'⃠'}</button>`).join('')}</div>`;
+  $('shX').onclick = close;
   $('shTas').onclick = () => tasmStart(k);
-  try {
-    const d = await qCached(`ayah/${k}/editions/ar.muyassar,en.sahih`);
-    const tf = d.find(x=>x.edition.identifier==='ar.muyassar'), tr = d.find(x=>x.edition.identifier==='en.sahih');
-    if ($('shTf')) $('shTf').innerHTML = `${tf?`<b>التفسير الميسّر</b><p>${esc(tf.text)}</p>`:''}${tr?`<b>Translation (Sahih International)</b><p dir="ltr" style="text-align:left">${esc(tr.text)}</p>`:''}`;
-  } catch { if ($('shTf')) $('shTf').innerHTML = '<small class="muted">تعذّر تحميل التفسير</small>'; }
+  $('shBm').onclick = () => { let bm = bmGet(); if (bm.some(b=>b.k===k)) bm = bm.filter(b=>b.k!==k); else bm.push({ k, p:RD.p, at:Date.now() }); lsSet('halaqa_bm', JSON.stringify(bm.slice(-200))); readerSheet(k); toast(isBm ? 'أُزيلت العلامة' : '🔖 حُفظت العلامة', 1400); };
+  $('shBmAll').onclick = () => { close(); rdIndex('b'); };
+  $('shPlay').onclick = () => { close(); RDP.until = null; rdPlayAt(Math.max(0, RD.data.findIndex(x => `${x.s}:${x.n}` === k))); };
+  $('shUntil').onclick = () => readerSheet(k, 'until');
+  $('shTafsir').onclick = () => readerSheet(k, 'tafsir');
+  $('shPickTf').onclick = () => readerSheet(k, 'pickTf');
+  $('shLib').onclick = () => readerSheet(k, 'pickTr');
+  const txt = () => `﴿${a ? a.ct : ''}﴾ [${suraName(s)}: ${n}]`;
+  $('shCopy').onclick = () => copy(txt());
+  $('shShare').onclick = async () => { if (navigator.share){ try { await navigator.share({ text:txt() }); } catch {} } else copy(txt()); };
+  $('shImg').onclick = async () => {
+    try { await document.fonts.load("40px 'Amiri Quran'"); } catch {}
+    const W2 = 1080, cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = W2; cv.height = 1080;
+    x.fillStyle = '#fdfaf2'; x.fillRect(0,0,W2,1080); x.strokeStyle = '#b08a4f'; x.lineWidth = 6; x.strokeRect(40,40,W2-80,1000); x.lineWidth = 2; x.strokeRect(58,58,W2-116,964);
+    x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#1c1a14';
+    let fs = 60; const words = (a ? a.ct : '').split(' ');
+    const lay = () => { x.font = `${fs}px 'Amiri Quran', Amiri, serif`; const out = []; let ln = ''; words.forEach(w => { const t = ln ? ln + ' ' + w : w; if (x.measureText(t).width > W2 - 220 && ln){ out.push(ln); ln = w; } else ln = t; }); if (ln) out.push(ln); return out; };
+    let lines = lay(); while (lines.length * fs * 1.9 > 720 && fs > 28){ fs -= 4; lines = lay(); }
+    const y0 = 540 - (lines.length - 1) * fs * 1.9 / 2; lines.forEach((l,i) => x.fillText(l, W2/2, y0 + i * fs * 1.9));
+    x.font = "700 34px Tajawal, sans-serif"; x.fillStyle = '#8a6a36'; x.fillText(`سورة ${suraName(s)} · الآية ${n}`, W2/2, 960);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png')), f = new File([blob], `${suraName(s)}-${n}.png`, { type:'image/png' });
+    if (navigator.canShare && navigator.canShare({ files:[f] })){ try { await navigator.share({ files:[f] }); return; } catch {} }
+    const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = f.name; l.click(); setTimeout(()=>URL.revokeObjectURL(u), 4000);
+  };
+  sh.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => { const h = hlGet(); if (b.dataset.hl) h[k] = b.dataset.hl; else delete h[k]; lsSet('halaqa_hl', JSON.stringify(h)); rdApplyHl(); readerSheet(k); });
 }
+
 /* التسميع الذكي: يكشف أخطاء الحفظ (الكلمات الناقصة أو المبدّلة) — لا التجويد */
 const lev = (a, b) => { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({length:n+1},(_,j)=>j); for (let i = 1; i <= m; i++){ const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j]+1, c[j-1]+1, p[j-1] + (a[i-1]===b[j-1]?0:1)); p = c; } return p[n]; };
 const wordOk = (a, b) => a === b || (a.length > 3 && lev(a, b) <= 1) || (a.length > 6 && lev(a, b) <= 2);
