@@ -930,7 +930,7 @@ html.big .bnav{zoom:1.06}
         <div class="srow"><svg class="si" viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 17h4"/></svg><div class="sl">الخط الكبير<small>يكبّر الخط والأزرار</small></div>
           <div class="seg" id="segBig"><button data-v="0">عادي</button><button data-v="1">كبير</button></div></div>
         <div class="srow"><svg class="si" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><div class="sl">صوت المساعد<small>يردّ بصوته عند التحدث بالمايك</small></div>
-          <div class="seg" id="segTalk"><button data-v="1">يتكلم</button><button data-v="0">صامت</button></div></div>
+          <div class="seg" id="segTalk"><button data-v="f">امرأة</button><button data-v="m">رجل</button><button data-v="0">صامت</button></div></div>
       </div>
 
       <div class="group-t">الدروس</div>
@@ -2990,7 +2990,7 @@ function renderSettings(){
   $('segTheme').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===getTheme()));
   $('segRec').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===(settings.recMode||'video')));
   $('segBig').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===lsGet('halaqa_big','0')));
-  $('segTalk').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===lsGet('halaqa_talk','1')));
+  $('segTalk').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===talkMode()));
   const arch = students.filter(s=>s.archived).length;
   $('vArch').textContent = arch || '';
   $('vNotif').textContent = notifState();
@@ -3187,7 +3187,7 @@ function renderAIChat(scroll){
   if (!AI.msgs.length) $('aiSugs').innerHTML = AI_SUGS.slice(0,6).map(q=>`<button class="chip" data-sug="${esc(q)}">${esc(q)}</button>`).join('');
   $('aiChat').innerHTML = AI.msgs.map((m,i)=> m.who==='me'
     ? `<div class="msg me"><div class="mt">${esc(m.text)}</div></div>`
-    : `<div class="mrow"><i class="mini-orb"></i><div class="msg ai ${m.err?'err':''}">${m.pending?'<span class="dots3"><i></i><i></i><i></i></span>':`<div class="mt">${mdLite(m.text)}</div>`}${!m.pending && !m.err && m.acts && m.acts.length ? `<div class="ai-acts">${m.acts.map((a,j)=>`<button class="btn sm ${a.done?'soft':'gold'}" data-act="aido" data-id="${i}:${j}" ${a.done?'disabled':''}>${a.done?'✓ ':'▶ '}${esc(a.label)}</button>`).join('')}</div>` : ''}${!m.pending && !m.err && m.text ? `<div class="m-acts"><button class="btn sm soft speak ${VO.speakI===i?'on':''}" data-act="aispeak" data-id="${i}">${VO.speakI===i?'⏹ إيقاف':'🔊 استمع'}</button><button class="btn sm soft" data-act="aicopy" data-id="${i}">📋 نسخ</button><button class="btn sm wa" data-act="aiwa" data-id="${i}">📲 واتساب</button></div>` : ''}</div></div>`).join('');
+    : `<div class="mrow"><i class="mini-orb"></i><div class="msg ai ${m.err?'err':''}">${m.pending?'<span class="dots3"><i></i><i></i><i></i></span>':`<div class="mt">${mdLite(m.text)}</div>`}${!m.pending && !m.err && m.acts && m.acts.length ? `<div class="ai-acts">${m.acts.map((a,j)=>`<button class="btn sm ${a.done?'soft':'gold'}" data-act="aido" data-id="${i}:${j}" ${a.done?'disabled':''}>${a.done?'✓ ':'▶ '}${esc(a.label)}</button>`).join('')}</div>` : ''}${!m.pending && !m.err && m.text ? `<div class="m-acts"><button class="btn sm soft speak ${VO.speakI===i?'on':''}" data-act="aispeak" data-id="${i}">${VO.speakI===i?(VO.loading?'⏳ يجهّز الصوت…':'⏹ إيقاف'):'🔊 استمع'}</button><button class="btn sm soft" data-act="aicopy" data-id="${i}">📋 نسخ</button><button class="btn sm wa" data-act="aiwa" data-id="${i}">📲 واتساب</button></div>` : ''}</div></div>`).join('');
   if (scroll){ const last = $('aiChat').lastElementChild; last && last.scrollIntoView({ behavior:'smooth', block:'center' }); }
 }
 function openAI(sid){ if (sid) AI.sid = sid; closeModal(); showTab('ai'); }
@@ -3209,7 +3209,7 @@ async function aiRun(label, prompt){
   }
   m.pending = false; AI.busy = false; $('aiSend').disabled = false;
   renderAIChat(true);
-  if (AI.voice && !m.err && lsGet('halaqa_talk','1')==='1') speak(m.text, AI.msgs.indexOf(m));
+  if (AI.voice && !m.err && talkMode()!=='0') speak(m.text, AI.msgs.indexOf(m));
   AI.voice = false;
 }
 $('aiChips').addEventListener('click', e => { const c = e.target.closest('[data-aistu]'); if (!c) return; AI.sid = c.dataset.aistu; renderAIChips(); });
@@ -3232,18 +3232,64 @@ function cleanSpeech(t){
 let arVoice = null;
 function pickVoice(){ try { const vs = speechSynthesis.getVoices(); arVoice = vs.find(v=>/^ar[-_]SA/i.test(v.lang)) || vs.find(v=>/^ar/i.test(v.lang)) || null; } catch {} }
 if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function stopSpeak(){ try { speechSynthesis.cancel(); } catch {} if (VO.speakI >= 0){ VO.speakI = -1; renderAIChat(); } }
-function speak(text, i){
-  if (!('speechSynthesis' in window)){ toast('هذا المتصفح لا يدعم القراءة الصوتية'); return; }
+function stopSpeak(){ try { speechSynthesis.cancel(); } catch {} try { AUDV.pause(); } catch {} VO.loading = false; if (VO.speakI >= 0){ VO.speakI = -1; renderAIChat(); } }
+function primeTTS(){
+  unlockAudio();
+  if (VO.primed || !('speechSynthesis' in window)) return;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ar-SA'; speechSynthesis.speak(u); speechSynthesis.resume(); VO.primed = true; } catch {}
+}
+const talkMode = () => { const v = lsGet('halaqa_talk','f'); return v === '1' ? 'f' : v; };
+const AUDV = new Audio(); AUDV.preload = 'auto';
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+function unlockAudio(){ if (VO.aUnlocked) return; VO.aUnlocked = true; try { AUDV.src = SILENT_WAV; const p = AUDV.play(); p && p.catch(()=>{}); } catch {} }
+function pcmToWav(b64, rate){
+  const bin = atob(b64), n = bin.length, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, str) => { for (let k = 0; k < str.length; k++) v.setUint8(o + k, str.charCodeAt(k)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate*2, true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40, n, true);
+  const u8 = new Uint8Array(buf, 44); for (let k = 0; k < n; k++) u8[k] = bin.charCodeAt(k);
+  return URL.createObjectURL(new Blob([buf], { type:'audio/wav' }));
+}
+async function naturalUrl(text){
+  if (!auth.currentUser) throw new Error('login');
+  const tok = await auth.currentUser.getIdToken(), mode = talkMode();
+  const r = await fetch(AI_URL + '/tts', { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+tok },
+    body: JSON.stringify({ text, voice: mode === 'm' ? 'Charon' : 'Kore', style: mode === 'm' ? 'm' : 'f' }) });
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok || !j.audio) throw new Error(j.error || ('HTTP '+r.status));
+  return pcmToWav(j.audio, j.rate || 24000);
+}
+async function speak(text, i){
   stopSpeak();
-  const t = cleanSpeech(text); if (!t) return;
+  const t = cleanSpeech(text).slice(0, 1400); if (!t) return;
+  const m = AI.msgs[i], key = talkMode() + '|' + t;
+  VO.speakI = i; VO.loading = true; renderAIChat();
+  try {
+    if (!m || m.aKey !== key){ const u = await naturalUrl(t); if (m){ m.aUrl = u; m.aKey = key; } else VO.tmpUrl = u; }
+    if (VO.speakI !== i) return;
+    VO.loading = false; renderAIChat();
+    AUDV.src = (m && m.aUrl) || VO.tmpUrl;
+    AUDV.onended = AUDV.onerror = () => { if (VO.speakI === i){ VO.speakI = -1; renderAIChat(); } };
+    await AUDV.play();
+    if (!VO.hinted){ VO.hinted = true; toast('🔊 إن لم تسمع الصوت: ارفع صوت الجوال', 3000); }
+    return;
+  } catch(e){
+    console.warn('natural tts', e); VO.loading = false;
+    if (VO.speakI !== i) return;
+    if (!VO.fbWarn){ VO.fbWarn = true; toast('الصوت الطبيعي غير متاح الآن — يُستعمل صوت الجهاز', 3500); }
+  }
+  speakDevice(t, i);
+}
+function speakDevice(t, i){
+  if (!('speechSynthesis' in window)){ VO.speakI = -1; renderAIChat(); toast('هذا المتصفح لا يدعم القراءة الصوتية'); return; }
+  pickVoice();
   const parts = t.match(/[^.!؟?،\n]{1,180}[.!؟?،]?/g) || [t];
   VO.speakI = i; renderAIChat();
-  parts.forEach((pt, k) => {
+  setTimeout(() => { try { speechSynthesis.resume(); } catch {} parts.forEach((pt, k) => {
     const u = new SpeechSynthesisUtterance(pt); u.lang = 'ar-SA'; if (arVoice) u.voice = arVoice; u.rate = 1; u.pitch = 1;
     if (k === parts.length - 1) u.onend = u.onerror = () => { if (VO.speakI === i){ VO.speakI = -1; renderAIChat(); } };
     speechSynthesis.speak(u);
-  });
+  }); }, 80);
 }
 function micStop(){ try { VO.rec && VO.rec.stop(); } catch {} }
 function micStart(){
@@ -3261,7 +3307,8 @@ function micStart(){
   };
   try { r.start(); try { navigator.vibrate?.(20); } catch {} } catch(e){ console.warn(e); VO.on = false; $('aiMic').classList.remove('on'); }
 }
-$('aiMic').onclick = () => VO.on ? micStop() : micStart();
+$('aiMic').onclick = () => { primeTTS(); VO.on ? micStop() : micStart(); };
+$('aiSend').addEventListener('pointerdown', primeTTS);
 
 /* ---------- المساعد يعرف الموقع وينفّذ الأعمال ---------- */
 const APP_GUIDE = `دليل موقع «حلقة» (أنت تعمل داخله):
@@ -3419,7 +3466,7 @@ document.addEventListener('click', e => {
       const txt = `السلام عليكم يا ${st.name} 🌿\nتذكير بدرس اليوم${st.time?` الساعة ${fmtHM(st.time)}`:''} إن شاء الله.${st.roomId?`\nرابط الدرس:\n${linkFor(st.roomId)}`:''}`;
       window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); },
     aicopy: () => copy(AI.msgs[+id]?.text || ''),
-    aispeak: () => { if (VO.speakI === +id) stopSpeak(); else speak(AI.msgs[+id]?.text || '', +id); },
+    aispeak: () => { primeTTS(); if (VO.speakI === +id) stopSpeak(); else speak(AI.msgs[+id]?.text || '', +id); },
     aido: async () => { const [i, j] = id.split(':').map(Number), m = AI.msgs[i], a = m && m.acts && m.acts[j]; if (!a || a.done) return;
       if (!actLabel(a)){ toast('تعذّر تنفيذ هذا — ربما تغيّرت البيانات'); return; }
       try { await aiDo(a); if (!['open','student','invoice','cert','add','link','remind','start'].includes(a.a)){ a.done = true; renderAIChat(); } }
