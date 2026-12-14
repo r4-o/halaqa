@@ -781,7 +781,9 @@ html[data-theme=dark] .err-chip{background:#1f1716;border-color:#4a2c28;color:#f
 .ai-welcome .sugs .chip{font-size:13.5px;padding:7px 12px}
 .ai-warn{font-size:12px;margin-top:6px}
 #aiTiles.ai-tiles{display:none}
-.ai-dock{position:sticky;bottom:96px;z-index:5;margin-top:8px}
+.ai-dock{position:fixed;left:0;right:0;margin:0 auto;width:min(94vw,520px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 80px);z-index:35}
+.ai-dock::before{content:'';position:absolute;left:-4vw;right:-4vw;top:-14px;bottom:-90px;z-index:-1;pointer-events:none;background:linear-gradient(to top,var(--bg) 62%,transparent)}
+section[data-tab=ai]{padding-bottom:120px}
 .ai-dock .ai-input{position:static}
 .ai-tools{margin-bottom:6px;padding:2px}
 .ai-tools .chip{font-size:13px;padding:6px 12px;background:var(--glass,var(--card));backdrop-filter:blur(8px)}
@@ -792,7 +794,7 @@ html[data-theme=dark] .err-chip{background:#1f1716;border-color:#4a2c28;color:#f
 .msg .mt .li{display:block;padding-inline-start:14px;text-indent:-12px}
 .msg .mt .h{display:block;font-weight:800;color:var(--acc);margin-top:4px}
 .mini-orb{width:24px;height:24px}
-@media (max-width:600px){.ai-dock{bottom:90px}}
+
 </style>
 </head>
 <body>
