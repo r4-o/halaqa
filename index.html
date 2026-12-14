@@ -795,6 +795,30 @@ section[data-tab=ai]{padding-bottom:120px}
 .msg .mt .h{display:block;font-weight:800;color:var(--acc);margin-top:4px}
 .mini-orb{width:24px;height:24px}
 
+/* v8 */
+html.big .wrap,html.big .modal .sheet{zoom:1.13}
+html.big .bnav{zoom:1.06}
+.next-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;margin-bottom:14px;color:#f3ead6;background:linear-gradient(135deg,#b88a3e,#8a6526);box-shadow:0 12px 28px rgba(138,101,38,.35);position:relative;overflow:hidden}
+.next-card.open{background:linear-gradient(135deg,#1d6b4f,#0c3427);box-shadow:0 12px 28px rgba(12,52,39,.35)}
+.next-card::after{content:'';position:absolute;inset:0;background:radial-gradient(300px 120px at 90% 0%,rgba(255,255,255,.22),transparent);pointer-events:none}
+.next-card .nc-ico{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.next-card small{display:block;font-size:13px;opacity:.85;font-weight:700}
+.next-card b{display:block;font-family:var(--serif);font-size:22px;line-height:1.3}
+.next-card .btn{flex-shrink:0;background:#fffdf7;color:#14251d;font-weight:800;padding:12px 16px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.ai-mic{width:44px;height:44px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--soft);border:1px solid var(--line);align-self:flex-end;margin-bottom:2px}
+.ai-mic svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round}
+.ai-mic.on{background:#c0392b;border-color:#c0392b;animation:micPulse 1.2s ease-in-out infinite}
+.ai-mic.on svg{stroke:#fff}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.45)}50%{box-shadow:0 0 0 10px rgba(192,57,43,0)}}
+.ai-input.listening{border-color:#c0392b!important}
+.m-acts .speak.on{background:var(--gold);color:#2a1e08}
+.wn-list{display:grid;gap:10px;margin:12px 0}
+.wn-it{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--soft);border:1px solid var(--line);animation:fadeUp .5s var(--ease) both}
+.wn-it span{font-size:24px;width:42px;height:42px;border-radius:13px;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wn-it b{display:block;font-size:16px;color:var(--acc)}.wn-it small{display:block;font-size:13.5px;color:var(--muted);line-height:1.6}
+.wn-it:nth-child(2){animation-delay:.06s}.wn-it:nth-child(3){animation-delay:.12s}.wn-it:nth-child(4){animation-delay:.18s}.wn-it:nth-child(5){animation-delay:.24s}.wn-it:nth-child(6){animation-delay:.3s}.wn-it:nth-child(7){animation-delay:.36s}
+.bnav button.on svg{animation:navPop .45s var(--spring)}
+@keyframes navPop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -831,6 +855,7 @@ section[data-tab=ai]{padding-bottom:120px}
     <!-- طلابي -->
     <section class="tab" data-tab="home">
       <div class="hero" id="hero"></div>
+      <div class="next-card hidden" id="nextCard"></div>
       <div class="card hidden" id="todayCard">
         <div class="card-h"><h2>دروس اليوم</h2><span class="count" id="todayDay"></span></div>
         <div id="todayList"></div>
@@ -884,7 +909,8 @@ section[data-tab=ai]{padding-bottom:120px}
           <button class="chip" data-ai="plan">🗓 خطة الأسبوع</button>
         </div>
         <div class="ai-input">
-          <textarea id="aiQ" rows="1" placeholder="اكتب طلبك أو سؤالك…"></textarea>
+          <button class="ai-mic" id="aiMic" title="تحدّث مع المساعد"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <textarea id="aiQ" rows="1" placeholder="اكتب أو اضغط 🎤 وتكلّم…"></textarea>
           <button class="btn gold" id="aiSend" title="إرسال"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
@@ -901,6 +927,10 @@ section[data-tab=ai]{padding-bottom:120px}
           <div class="seg" id="segGender"><button data-v="m">شيخ</button><button data-v="f">شيخة</button></div></div>
         <div class="srow"><svg class="si" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><div class="sl">المظهر</div>
           <div class="seg" id="segTheme"><button data-v="auto">تلقائي</button><button data-v="dark">داكن</button><button data-v="light">فاتح</button></div></div>
+        <div class="srow"><svg class="si" viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 17h4"/></svg><div class="sl">الخط الكبير<small>يكبّر الخط والأزرار</small></div>
+          <div class="seg" id="segBig"><button data-v="0">عادي</button><button data-v="1">كبير</button></div></div>
+        <div class="srow"><svg class="si" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><div class="sl">صوت المساعد<small>يردّ بصوته عند التحدث بالمايك</small></div>
+          <div class="seg" id="segTalk"><button data-v="1">يتكلم</button><button data-v="0">صامت</button></div></div>
       </div>
 
       <div class="group-t">الدروس</div>
@@ -2243,6 +2273,13 @@ function renderHome(){
     </div>`;
 
   const open = lessons.filter(l=>l.status==='waiting'||l.status==='live');
+  { const nc = $('nextCard'), d0 = new Date(), dk = d0.toDateString(), hm = `${pad(d0.getHours())}:${pad(d0.getMinutes())}`;
+    const live = open.find(l=>l.status==='live') || open.find(l=>roomWatch[l.roomId]?.waiting) || null;
+    const nxt = !live && activeStudents().filter(s=>(s.days||[]).includes(d0.getDay()) && !lessonsOf(s.id).some(l=>l.startedAt && new Date(l.startedAt).toDateString()===dk))
+      .sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))[0];
+    if (live){ nc.className = 'next-card open'; nc.innerHTML = `<div class="nc-ico">🎥</div><div class="grow"><small>${live.status==='live'?'الدرس جارٍ الآن':'🙋 الطالب في الانتظار'}</small><b>${esc(lName(live))}</b></div><button class="btn" data-act="enter" data-id="${live.id}">دخول</button>`; }
+    else if (nxt){ const late = nxt.time && nxt.time < hm; nc.className = 'next-card'; nc.innerHTML = `<div class="nc-ico">⏰</div><div class="grow"><small>${nxt.time ? (late ? `كان موعده ${fmtHM(nxt.time)}` : `الدرس القادم · ${fmtHM(nxt.time)}`) : 'الدرس القادم اليوم'}</small><b>${esc(nxt.name)}</b></div><button class="btn" data-act="startFor" data-id="${nxt.id}">📞 بدء</button>`; }
+    else nc.className = 'next-card hidden'; }
   $('liveCard').classList.toggle('hidden', !open.length);
   $('liveList').innerHTML = open.map(l=>`<div class="lv">
       <div class="grow"><b class="sname">${esc(lName(l))}</b>${noteTag(lStu(l))}
@@ -2952,6 +2989,8 @@ function renderSettings(){
   $('setCur').innerHTML = [...new Set([...CURRENCIES, cur])].map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
   $('segTheme').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===getTheme()));
   $('segRec').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===(settings.recMode||'video')));
+  $('segBig').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===lsGet('halaqa_big','0')));
+  $('segTalk').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===lsGet('halaqa_talk','1')));
   const arch = students.filter(s=>s.archived).length;
   $('vArch').textContent = arch || '';
   $('vNotif').textContent = notifState();
@@ -2964,6 +3003,12 @@ $('inPrice').addEventListener('change', () => { const v = +$('inPrice').value; i
 $('setCur').onchange = () => saveSettings({ currency:$('setCur').value });
 $('segTheme').onclick = e => { const b=e.target.closest('[data-v]'); if (!b) return; try { localStorage.setItem('halaqa_theme', b.dataset.v); } catch {} applyTheme(); renderSettings(); };
 $('segGender').onclick = e => { const b=e.target.closest('[data-v]'); if (b){ saveSettings({ gender:b.dataset.v }); render(); } };
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+function applyBig(){ document.documentElement.classList.toggle('big', lsGet('halaqa_big','0')==='1'); }
+applyBig();
+$('segBig').onclick = e => { const b=e.target.closest('[data-v]'); if (!b) return; lsSet('halaqa_big', b.dataset.v); applyBig(); renderSettings(); requestAnimationFrame(moveInd); };
+$('segTalk').onclick = e => { const b=e.target.closest('[data-v]'); if (!b) return; lsSet('halaqa_talk', b.dataset.v); if (b.dataset.v==='0') stopSpeak(); renderSettings(); };
 $('segRec').onclick = e => { const b=e.target.closest('[data-v]'); if (b) saveSettings({ recMode:b.dataset.v }); };
 document.querySelector('[data-tab=settings]').addEventListener('click', e => {
   const b = e.target.closest('[data-stp]'); if (!b) return;
@@ -3028,6 +3073,23 @@ function exportCSV(all){
   setTimeout(()=>URL.revokeObjectURL(url), 10000);
 }
 
+/* ============ ما الجديد ============ */
+const WN_V = '8';
+function whatsNew(){
+  lsSet('halaqa_wn', WN_V);
+  const it = [
+    ['✏️','تعليم الأخطاء في المصحف','زر «خطأ» ثم الضغط على الكلمة، فتظهر للطالب بالأحمر وتُحفظ لمراجعتها'],
+    ['🔊','الاستماع للتلاوة','زر «استمع» في المصحف يشغّل الآية بصوت العفاسي عندك وعند الطالب'],
+    ['✍️','السبورة','داخل الدرس: كتابة بالإصبع يراها الطالب ويكتب عليها أيضًا'],
+    ['🗺','خريطة الحفظ والشهادة','من صفحة الطالب: تلوين السور المحفوظة، وإصدار شهادة جميلة للأهل'],
+    ['💰','المستحقّات','بالضغط على «غير المدفوع» في الأعلى، مع رسالة تذكير لطيفة جاهزة'],
+    ['🎤','تحدّث مع المساعد','اضغط المايك وتكلّم، فيردّ عليك بصوته وينجز ما تطلبه'],
+    ['🎧','الصوت فقط','من «⋯ المزيد» في الدرس، إذا كان الإنترنت ضعيفًا'],
+  ];
+  openModal(`<h2>✨ الجديد في حلقة</h2><p class="hint">إضافات تسهّل دروسك 🌿</p>
+    <div class="wn-list">${it.map(x=>`<div class="wn-it"><span>${x[0]}</span><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div>
+    <button class="btn big block" data-act="close">ابدأ ✨</button>`);
+}
 /* ============ الشرح لأول مرة ============ */
 const ONB = () => [
   { ico:'🌿', t:'أهلًا وسهلًا', lead:'لنُجهّز حسابك في دقيقة واحدة', form:true },
@@ -3125,7 +3187,7 @@ function renderAIChat(scroll){
   if (!AI.msgs.length) $('aiSugs').innerHTML = AI_SUGS.slice(0,6).map(q=>`<button class="chip" data-sug="${esc(q)}">${esc(q)}</button>`).join('');
   $('aiChat').innerHTML = AI.msgs.map((m,i)=> m.who==='me'
     ? `<div class="msg me"><div class="mt">${esc(m.text)}</div></div>`
-    : `<div class="mrow"><i class="mini-orb"></i><div class="msg ai ${m.err?'err':''}">${m.pending?'<span class="dots3"><i></i><i></i><i></i></span>':`<div class="mt">${mdLite(m.text)}</div>`}${!m.pending && !m.err && m.acts && m.acts.length ? `<div class="ai-acts">${m.acts.map((a,j)=>`<button class="btn sm ${a.done?'soft':'gold'}" data-act="aido" data-id="${i}:${j}" ${a.done?'disabled':''}>${a.done?'✓ ':'▶ '}${esc(a.label)}</button>`).join('')}</div>` : ''}${!m.pending && !m.err && m.text ? `<div class="m-acts"><button class="btn sm soft" data-act="aicopy" data-id="${i}">📋 نسخ</button><button class="btn sm wa" data-act="aiwa" data-id="${i}">📲 واتساب</button></div>` : ''}</div></div>`).join('');
+    : `<div class="mrow"><i class="mini-orb"></i><div class="msg ai ${m.err?'err':''}">${m.pending?'<span class="dots3"><i></i><i></i><i></i></span>':`<div class="mt">${mdLite(m.text)}</div>`}${!m.pending && !m.err && m.acts && m.acts.length ? `<div class="ai-acts">${m.acts.map((a,j)=>`<button class="btn sm ${a.done?'soft':'gold'}" data-act="aido" data-id="${i}:${j}" ${a.done?'disabled':''}>${a.done?'✓ ':'▶ '}${esc(a.label)}</button>`).join('')}</div>` : ''}${!m.pending && !m.err && m.text ? `<div class="m-acts"><button class="btn sm soft speak ${VO.speakI===i?'on':''}" data-act="aispeak" data-id="${i}">${VO.speakI===i?'⏹ إيقاف':'🔊 استمع'}</button><button class="btn sm soft" data-act="aicopy" data-id="${i}">📋 نسخ</button><button class="btn sm wa" data-act="aiwa" data-id="${i}">📲 واتساب</button></div>` : ''}</div></div>`).join('');
   if (scroll){ const last = $('aiChat').lastElementChild; last && last.scrollIntoView({ behavior:'smooth', block:'center' }); }
 }
 function openAI(sid){ if (sid) AI.sid = sid; closeModal(); showTab('ai'); }
@@ -3147,6 +3209,8 @@ async function aiRun(label, prompt){
   }
   m.pending = false; AI.busy = false; $('aiSend').disabled = false;
   renderAIChat(true);
+  if (AI.voice && !m.err && lsGet('halaqa_talk','1')==='1') speak(m.text, AI.msgs.indexOf(m));
+  AI.voice = false;
 }
 $('aiChips').addEventListener('click', e => { const c = e.target.closest('[data-aistu]'); if (!c) return; AI.sid = c.dataset.aistu; renderAIChips(); });
 $('aiTiles').addEventListener('click', e => {
@@ -3157,6 +3221,47 @@ $('aiTiles').addEventListener('click', e => {
 });
 const sendQ = () => { const q = $('aiQ').value.trim(); if (!q){ $('aiQ').focus(); return; }
   $('aiQ').value = ''; $('aiQ').style.height = ''; aiRun(q, appPrompt(q)); };
+
+/* ---------- التحدث مع المساعد ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const VO = { rec:null, on:false, base:'', spoke:false, speakI:-1 };
+function cleanSpeech(t){
+  return String(t||'').replace(/<<[\s\S]*?>>/g,'').replace(/https?:\/\/\S+/g,'').replace(/[*#_`>~|]/g,'')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/\n+/g,'. ').replace(/\s{2,}/g,' ').trim();
+}
+let arVoice = null;
+function pickVoice(){ try { const vs = speechSynthesis.getVoices(); arVoice = vs.find(v=>/^ar[-_]SA/i.test(v.lang)) || vs.find(v=>/^ar/i.test(v.lang)) || null; } catch {} }
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function stopSpeak(){ try { speechSynthesis.cancel(); } catch {} if (VO.speakI >= 0){ VO.speakI = -1; renderAIChat(); } }
+function speak(text, i){
+  if (!('speechSynthesis' in window)){ toast('هذا المتصفح لا يدعم القراءة الصوتية'); return; }
+  stopSpeak();
+  const t = cleanSpeech(text); if (!t) return;
+  const parts = t.match(/[^.!؟?،\n]{1,180}[.!؟?،]?/g) || [t];
+  VO.speakI = i; renderAIChat();
+  parts.forEach((pt, k) => {
+    const u = new SpeechSynthesisUtterance(pt); u.lang = 'ar-SA'; if (arVoice) u.voice = arVoice; u.rate = 1; u.pitch = 1;
+    if (k === parts.length - 1) u.onend = u.onerror = () => { if (VO.speakI === i){ VO.speakI = -1; renderAIChat(); } };
+    speechSynthesis.speak(u);
+  });
+}
+function micStop(){ try { VO.rec && VO.rec.stop(); } catch {} }
+function micStart(){
+  if (!SR){ toast('المايك غير مدعوم في هذا المتصفح — جرّب Chrome أو Safari الحديث', 3500); return; }
+  stopSpeak();
+  const r = VO.rec = new SR(); r.lang = 'ar-SA'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  VO.base = $('aiQ').value.trim(); VO.on = true; VO.spoke = false; let fin = '';
+  $('aiMic').classList.add('on'); document.querySelector('.ai-input').classList.add('listening'); $('aiQ').placeholder = '🎤 أستمع إليك…';
+  r.onresult = e => { let it = ''; for (let k = e.resultIndex; k < e.results.length; k++){ const tr = e.results[k][0].transcript; if (e.results[k].isFinal) fin += tr; else it += tr; }
+    $('aiQ').value = [VO.base, fin, it].filter(Boolean).join(' ').trim(); VO.spoke = true; };
+  r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('يُرجى السماح للموقع باستعمال المايك من إعدادات المتصفح', 3500); else if (e.error === 'no-speech') toast('لم أسمع شيئًا — حاول مرة أخرى 🎤', 2000); };
+  r.onend = () => {
+    VO.on = false; $('aiMic').classList.remove('on'); document.querySelector('.ai-input').classList.remove('listening'); $('aiQ').placeholder = 'اكتب أو اضغط 🎤 وتكلّم…';
+    if (VO.spoke && $('aiQ').value.trim()){ AI.voice = true; sendQ(); }
+  };
+  try { r.start(); try { navigator.vibrate?.(20); } catch {} } catch(e){ console.warn(e); VO.on = false; $('aiMic').classList.remove('on'); }
+}
+$('aiMic').onclick = () => VO.on ? micStop() : micStart();
 
 /* ---------- المساعد يعرف الموقع وينفّذ الأعمال ---------- */
 const APP_GUIDE = `دليل موقع «حلقة» (أنت تعمل داخله):
@@ -3273,7 +3378,7 @@ $('aiSend').onclick = sendQ;
 $('aiSugs').addEventListener('click', e => { const c = e.target.closest('[data-sug]'); if (!c) return; $('aiQ').value = c.dataset.sug; sendQ(); });
 $('aiQ').addEventListener('input', () => { const t=$('aiQ'); t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'; });
 $('aiQ').addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey && !('ontouchstart' in window)){ e.preventDefault(); sendQ(); } });
-$('aiNew').onclick = () => { if (AI.busy) return; AI.msgs = []; renderAIChat(); window.scrollTo({ top:0, behavior:'smooth' }); };
+$('aiNew').onclick = () => { if (AI.busy) return; stopSpeak(); AI.msgs = []; renderAIChat(); window.scrollTo({ top:0, behavior:'smooth' }); };
 
 /* ============ الأزرار ============ */
 document.addEventListener('click', e => {
@@ -3314,6 +3419,7 @@ document.addEventListener('click', e => {
       const txt = `السلام عليكم يا ${st.name} 🌿\nتذكير بدرس اليوم${st.time?` الساعة ${fmtHM(st.time)}`:''} إن شاء الله.${st.roomId?`\nرابط الدرس:\n${linkFor(st.roomId)}`:''}`;
       window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); },
     aicopy: () => copy(AI.msgs[+id]?.text || ''),
+    aispeak: () => { if (VO.speakI === +id) stopSpeak(); else speak(AI.msgs[+id]?.text || '', +id); },
     aido: async () => { const [i, j] = id.split(':').map(Number), m = AI.msgs[i], a = m && m.acts && m.acts[j]; if (!a || a.done) return;
       if (!actLabel(a)){ toast('تعذّر تنفيذ هذا — ربما تغيّرت البيانات'); return; }
       try { await aiDo(a); if (!['open','student','invoice','cert','add','link','remind','start'].includes(a.a)){ a.done = true; renderAIChat(); } }
@@ -3352,6 +3458,7 @@ window.addEventListener('scroll', () => document.querySelector('header.top')?.cl
 /* موجة خفيفة لما تضغطين أي زر */
 document.addEventListener('pointerdown', e => {
   const b = e.target.closest('.btn,.w-btn,.chip,.ai-tile,.pill,.controls button'); if (!b || b.disabled) return;
+  if (b.matches('.btn.gold,.btn.big,.controls button,.next-card .btn')) { try { navigator.vibrate?.(12); } catch {} }
   const r = b.getBoundingClientRect(), sp = document.createElement('span');
   sp.className = 'rip'; sp.style.left = (e.clientX-r.left)+'px'; sp.style.top = (e.clientY-r.top)+'px';
   b.appendChild(sp); setTimeout(()=>sp.remove(), 650);
@@ -3387,8 +3494,9 @@ else {
     } catch(e){ console.error(e); }
     $('who').textContent = settings.teacherName || u.email;
     show('dash'); render(); requestAnimationFrame(()=>{ moveInd(); freshen('stuList'); startStars(); });
-    if (!settings.onboarded) setTimeout(()=>onboard(0), 400);
+    if (!settings.onboarded){ setTimeout(()=>onboard(0), 400); lsSet('halaqa_wn', WN_V); }
     else if (!settings.gender) setTimeout(askGender, 600);
+    else if (lsGet('halaqa_wn','0') < WN_V) setTimeout(whatsNew, 700);
     try { navigator.storage?.persist?.(); } catch {}
     purgeOld().then(renderRecs);
     if (!window._purgeT) window._purgeT = setInterval(()=>purgeOld().then(renderRecs), 3600e3);
