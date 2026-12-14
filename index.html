@@ -1240,15 +1240,23 @@ function startCompositor(){
   const ctx = cv.getContext('2d');
   try { document.fonts && document.fonts.load('24px "Amiri Quran"'); } catch {}
   drawFrame(ctx);
-  const stream = cv.captureStream(15);
-  const timer = setInterval(() => { try { drawFrame(ctx); } catch(e){ console.warn(e); } }, 66);
+  const stream = cv.captureStream(12);
+  const timer = setInterval(() => { try { drawFrame(ctx); } catch(e){ console.warn(e); } }, 83);
   return { cv, stream, timer };
 }
 function stopCompositor(){ if (comp){ clearInterval(comp.timer); try { comp.stream.getTracks().forEach(t=>t.stop()); } catch {} comp = null; } }
 document.addEventListener('click', () => { try { actx && actx.state === 'suspended' && actx.resume(); } catch {} }, true);
 
+async function checkSpace(){
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+  try {
+    const e = await navigator.storage.estimate(), free = (e.quota||0) - (e.usage||0);
+    if (e.quota && free < 400*1024*1024) toast('⚠️ مساحة التسجيلات قاربت على النفاد — يُستحسن تنزيل التسجيلات القديمة وحذفها', 5000);
+  } catch {}
+}
 function startRecording(){
   if (rec || settings.recMode==='off' || typeof MediaRecorder==='undefined') return;
+  checkSpace();
   try {
     actx = new (window.AudioContext||window.webkitAudioContext)();
     dest = actx.createMediaStreamDestination();
@@ -1265,7 +1273,7 @@ function startRecording(){
     const stream = new MediaStream([...(recVideoTrack?[recVideoTrack]:[]), ...dest.stream.getAudioTracks()]);
     const types = isAudio ? ['audio/webm;codecs=opus','audio/webm','audio/mp4'] : ['video/webm;codecs=vp8,opus','video/webm','video/mp4'];
     const mimeType = types.find(t=>MediaRecorder.isTypeSupported(t)) || '';
-    rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond:1200000, audioBitsPerSecond:64000 });
+    rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond:550000, audioBitsPerSecond:48000 });
     const ext = mimeType.includes('mp4') ? (isAudio?'m4a':'mp4') : 'webm';
     const meta = recMeta = { id:C.lessonId+'_'+Date.now(), lessonId:C.lessonId, studentName:lName(C.lesson), startedAt:C.startAt,
       createdAt:Date.now(), mime:mimeType || (isAudio?'audio/webm':'video/webm'), ext, size:0, done:false, audio:isAudio };
@@ -1314,6 +1322,23 @@ async function getMedia(){
   try { return await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }
   catch(e){ alert('يجب السماح للموقع باستخدام الميكروفون.\nاضغط «سماح» عندما يطلب المتصفح ذلك.'); throw e; }
 }
+const WEAK = (navigator.deviceMemory||8) <= 2 || (navigator.hardwareConcurrency||8) <= 2;
+const CAM_Q = WEAK ? { width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:20, max:24} }
+                   : { width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:24, max:30} };
+async function tuneVideo(){
+  const tx = vTx(), snd = tx && tx.sender;
+  if (!snd || !snd.getParameters || !snd.track) return;
+  try { snd.track.contentHint = C.share ? 'detail' : 'motion'; } catch {}
+  try {
+    const p = snd.getParameters();
+    if (!p.encodings || !p.encodings.length) return;
+    p.encodings[0].maxBitrate = C.share ? 1500000 : (WEAK ? 600000 : 1500000);
+    p.encodings[0].maxFramerate = C.share ? 15 : (WEAK ? 20 : 30);
+    p.encodings[0].scaleResolutionDownBy = 1;
+    p.degradationPreference = C.share ? 'maintain-resolution' : 'balanced';
+    await snd.setParameters(p);
+  } catch(e){ console.warn('tune', e); }
+}
 const vTx = () => C.pc && C.pc.getTransceivers().find(t => (t.receiver && t.receiver.track && t.receiver.track.kind==='video') || (t.sender && t.sender.track && t.sender.track.kind==='video'));
 function showLocal(){
   const t = (C.share && C.share.track) || C.camTrack;
@@ -1335,11 +1360,11 @@ function remoteCam(on){
 async function setCam(on){
   if (on){
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:C.facing||'user', width:{ideal:640}, height:{ideal:480} } });
+      const s = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:C.facing||'user', ...CAM_Q } });
       C.camTrack = s.getVideoTracks()[0];
     } catch(e){ console.warn(e); toast('تعذّر تشغيل الكاميرا — يُرجى السماح بها من المتصفح'); return; }
   } else { try { C.camTrack && C.camTrack.stop(); } catch {} C.camTrack = null; }
-  if (!C.share){ const tx = vTx(); if (tx) await tx.sender.replaceTrack(C.camTrack).catch(()=>{}); }
+  if (!C.share){ const tx = vTx(); if (tx) await tx.sender.replaceTrack(C.camTrack).catch(()=>{}); tuneVideo(); }
   showLocal(); syncFlip();
   $('camBtn').classList.toggle('off', !C.camTrack);
   if (!C.camTrack && !C.share) $('call').classList.remove('swap');
@@ -1386,7 +1411,7 @@ function onCand(d){
 }
 function flushCands(){ (C.cands[C.pcV]||[]).forEach(c=>C.pc.addIceCandidate(c).catch(()=>{})); }
 function onState(st){
-  if (st==='connected'){ stageMsg(''); clearTimeout(C.rejoinT); if (C.role==='t') teacherConnected(); }
+  if (st==='connected'){ stageMsg(''); tuneVideo(); clearTimeout(C.rejoinT); if (C.role==='t') teacherConnected(); }
   else if (st==='disconnected' || st==='failed'){
     if (C.role==='t') stageMsg('انقطع الاتصال بالطالب…<small>سيُستأنف الدرس تلقائيًّا عند عودته</small>');
     else {
@@ -1444,11 +1469,11 @@ $('swBtn').onclick = async () => {
     else { C.facing = C.facing==='environment' ? 'user' : 'environment'; v = { facingMode:C.facing }; }
     cur.stop();
     let ns;
-    try { ns = await navigator.mediaDevices.getUserMedia({ video:{ ...v, width:{ideal:640}, height:{ideal:480} } }); }
+    try { ns = await navigator.mediaDevices.getUserMedia({ video:{ ...v, ...CAM_Q } }); }
     catch { ns = await navigator.mediaDevices.getUserMedia({ video:true }); toast('لم يُعثر على كاميرا أخرى'); }
     C.camTrack = ns.getVideoTracks()[0];
     const fm = C.camTrack.getSettings && C.camTrack.getSettings().facingMode; if (fm) C.facing = fm;
-    if (!C.share){ const tx = vTx(); if (tx) await tx.sender.replaceTrack(C.camTrack); }
+    if (!C.share){ const tx = vTx(); if (tx) await tx.sender.replaceTrack(C.camTrack); tuneVideo(); }
     showLocal(); syncFlip();
     toast('تم تبديل الكاميرا 📷', 1500);
   } catch(e){ console.error(e); toast('تعذّر تبديل الكاميرا'); }
@@ -1463,7 +1488,7 @@ $('shareBtn').onclick = async () => {
     const ds = await navigator.mediaDevices.getDisplayMedia({ video:true, audio:false });
     const st = ds.getVideoTracks()[0];
     C.share = { track:st };
-    await snd.replaceTrack(st);
+    await snd.replaceTrack(st); tuneVideo();
     showLocal();
     C.myFlip = false; applyFlip(); updateDoc(C.roomRef, { tFlip:false }).catch(()=>{});
     st.onended = stopShare;
@@ -1474,7 +1499,7 @@ async function stopShare(){
   const S = C.share; if (!S) return; C.share = null;
   try { S.track.stop(); } catch {}
   const tx = vTx();
-  if (tx) await tx.sender.replaceTrack(C.camTrack).catch(()=>{});
+  if (tx) await tx.sender.replaceTrack(C.camTrack).catch(()=>{}); tuneVideo();
   showLocal(); syncFlip(); $('shareBtn').classList.remove('on');
   toast('انتهت مشاركة الشاشة', 1500);
 }
@@ -1554,7 +1579,12 @@ async function showMushaf(state){
   if (hl) hl.scrollIntoView({ behavior:'smooth', block:'center' });
 }
 function pushMushaf(){ if (C.role==='t' && C.roomRef) updateDoc(C.roomRef, { mushaf:{ open:M.open, page:M.page, ay:M.ay || null } }).catch(()=>{}); }
-async function setMushaf(page, ay){ M.open = true; await showMushaf({ open:true, page, ay }); pushMushaf(); }
+function rememberAy(ay){
+  if (C.role !== 't' || !ay || !C.lessonId) return;
+  try { sessionStorage.setItem('halaqa_lastAy_' + C.lessonId, ay); } catch {}
+}
+const lastAyOf = lid => { try { return sessionStorage.getItem('halaqa_lastAy_' + lid); } catch { return null; } };
+async function setMushaf(page, ay){ M.open = true; rememberAy(ay); await showMushaf({ open:true, page, ay }); pushMushaf(); }
 $('mFontUp').onclick = () => stepMfs(3);
 $('mFontDown').onclick = () => stepMfs(-3);
 applyMfs();
@@ -1585,6 +1615,7 @@ $('mBody').addEventListener('click', e => {
   if (C.role !== 't') return;
   const a = e.target.closest('.ay'); if (!a) return;
   M.ay = M.ay === a.dataset.ay ? null : a.dataset.ay;
+  rememberAy(M.ay);
   $('mBody').querySelectorAll('.ay').forEach(x => x.classList.toggle('hl', x.dataset.ay === M.ay));
   if (M.ay){ const [sn, an] = M.ay.split(':'); $('mSura').value = sn; $('mAyah').value = an; }
   pushMushaf();
@@ -1794,7 +1825,8 @@ async function teacherEnd(){
   cleanupCall();
   renderRecs();
   toast(`انتهى الدرس ✅ ${sesWord(sessions)} = ${money(price)}` + (hadRec ? ' · حُفظ التسجيل في الدفتر' : ''), 4500);
-  if (sid) setTimeout(()=>progModal(sid, lid), 300);
+  const lastAy = lastAyOf(lid);
+  if (sid) setTimeout(()=>progModal(sid, lid, lastAy), 300);
 }
 
 /* ============ صفحة الطالب ============ */
@@ -1857,7 +1889,7 @@ async function studentAnswer(d){
   try {
     await pc.setRemoteDescription(d.offer); flushCands();
     const tx = vTx();
-    if (tx){ tx.direction = 'sendrecv'; try { tx.sender.setStreams && tx.sender.setStreams(C.local); } catch {} const tr = (C.share && C.share.track) || C.camTrack; if (tr) await tx.sender.replaceTrack(tr); }
+    if (tx){ tx.direction = 'sendrecv'; try { tx.sender.setStreams && tx.sender.setStreams(C.local); } catch {} const tr = (C.share && C.share.track) || C.camTrack; if (tr){ await tx.sender.replaceTrack(tr); tuneVideo(); } }
     const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
     await updateDoc(C.roomRef, { answer:{ type:ans.type, sdp:ans.sdp }, answerV:d.v });
   } catch(e){ console.error(e); }
@@ -2125,12 +2157,15 @@ async function payAll(list, label){
   toast('تم تسجيل الدفع ✅');
 }
 
-function progModal(sid, lessonId){
+function progModal(sid, lessonId, suggest){
   const st = stuById(sid); if (!st) return;
-  const ps = st.progSurah || 0, pa = st.progAyah || '';
+  let ps = st.progSurah || 0, pa = st.progAyah || '';
+  const sg = suggest && /^\d+:\d+$/.test(suggest) ? suggest.split(':').map(Number) : null;
+  if (sg && SURAHS[sg[0]-1]){ ps = sg[0]; pa = sg[1]; }
   const note0 = st.progNote != null ? st.progNote : (ps ? '' : (st.progress || ''));
   openModal(`<h2>📖 أين وقف ${esc(st.name)}؟</h2>
     <p class="hint">${lessonId ? 'انتهى الدرس ✅ يُرجى تحديد ما وصل إليه اليوم' : 'تحديد ما وصل إليه الطالب'}</p>
+    ${sg ? `<div class="prog-box" style="cursor:default">📖 آخر آية حُدِّدت في المصحف: <b>سورة ${suraName(sg[0])} — الآية ${toAr(sg[1])}</b><div class="small muted">عُبِّئت تلقائيًّا، ويكفي الضغط على «حفظ» أو تعديلها</div></div>` : ''}
     <div class="cols">
       <div><label>السورة</label><select id="pSura"><option value="">— اختيار —</option>${SURAHS.map((x,i)=>`<option value="${i+1}" ${ps===i+1?'selected':''}>${i+1}. ${x[0]}</option>`).join('')}</select></div>
       <div><label>الآية</label><input type="number" inputmode="numeric" id="pAyah" min="1" value="${pa}"></div>
