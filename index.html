@@ -986,6 +986,61 @@ html[data-theme=dark] .tk-rep{background:#173326;color:#bfe3cd}
 body:has(#dash.hidden) #joinBar{display:none!important}
 .adm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.adm-top .btn{margin:0}.adm-top .adm-badge{margin:0}
 #admin .s-card{text-align:start}
+/* لوحة الإدارة الفخمة */
+.ad-wrap{width:100%;max-width:760px;margin:0 auto;color:#f3ead6;text-align:start}
+.ad-wrap .adm-top{margin-bottom:12px}
+.ad-btn{padding:9px 14px;border-radius:14px;font-weight:800;font-size:13.5px;color:#f3ead6;background:rgba(255,255,255,.08);border:1px solid rgba(226,196,138,.35);transition:transform .2s var(--spring),background .2s}
+.ad-btn:active{transform:scale(.96)}.ad-btn.ok{background:linear-gradient(180deg,#e9d39a,#c39a4d);color:#2a1e08;border-color:transparent}
+.ad-btn.bad{background:rgba(217,83,79,.18);border-color:rgba(217,83,79,.5);color:#ffb3ad}.ad-btn.big{width:100%;padding:14px;font-size:16px;margin-top:4px}
+.ad-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 20px;border-radius:28px;background:radial-gradient(120% 140% at 100% 0%,#2a7a5a 0%,#14513b 40%,#0b2e22 100%);border:1px solid rgba(226,196,138,.35);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:fadeUp .6s var(--ease) both}
+.ad-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(260px 120px at 15% 110%,rgba(226,196,138,.25),transparent);pointer-events:none}
+.ad-hero small{color:#e2c48a;font-weight:700}.ad-hero h1{margin:2px 0;font-size:30px;font-family:var(--serif);background:linear-gradient(90deg,#f2dca6,#fff6df,#e2c48a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ad-hero p{margin:0;color:#cfd8d3;font-size:13.5px}.ad-emb svg{width:64px;height:64px;opacity:.9}
+.ad-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;padding:5px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.ad-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:15px;color:#cfd8d3;font-weight:700;font-size:12.5px;transition:background .25s,color .25s}
+.ad-tabs button span{font-size:19px}.ad-tabs button.on{background:linear-gradient(180deg,#e9d39a,#c39a4d);color:#2a1e08;box-shadow:0 6px 16px rgba(195,154,77,.3)}
+.ad-tabs button i{position:absolute;top:4px;inset-inline-end:10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d9534f;color:#fff;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}
+.ad-body>*{animation:fadeUp .5s var(--ease) both}.ad-body>*:nth-child(2){animation-delay:.05s}.ad-body>*:nth-child(3){animation-delay:.1s}.ad-body>*:nth-child(4){animation-delay:.15s}.ad-body>*:nth-child(5){animation-delay:.2s}.ad-body>*:nth-child(6){animation-delay:.25s}
+.ad-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+@media (min-width:640px){.ad-kpis{grid-template-columns:repeat(4,1fr)}}
+.ad-kpi{position:relative;padding:14px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.ad-kpi .ad-ico{position:absolute;top:10px;inset-inline-end:12px;font-size:22px;opacity:.9}
+.ad-kpi b{display:block;font-size:32px;font-weight:900;color:#fff;line-height:1.1;margin-top:8px}.ad-kpi small{display:block;color:#e2c48a;font-weight:700}
+.ad-kpi em{display:block;font-style:normal;font-size:11.5px;color:#9fb0a7;margin-top:4px}
+.ad-kpi.warn{border-color:rgba(236,180,80,.55);background:linear-gradient(160deg,rgba(236,180,80,.18),rgba(255,255,255,.03))}.ad-kpi.warn em{color:#f2c879}
+.ad-card{padding:16px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);margin-bottom:10px}
+.ad-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.ad-h b{font-size:16px}.ad-h small{color:#9fb0a7;font-size:12px}
+.ad-act{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.ad-act small{color:#cfd8d3;font-size:12.5px}
+.ad-ring{--p:0;width:78px;height:78px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#c9a052 calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
+.ad-ring b{width:64px;height:64px;border-radius:50%;background:#0f2a20;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ad-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:150px;align-items:end;border-bottom:1px solid rgba(255,255,255,.12)}
+.ad-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;cursor:default}
+.ad-bar i{display:block;width:62%;min-height:2px;border-radius:4px 4px 0 0;background:#c9a052;transition:filter .2s}.ad-bar:hover i{filter:brightness(1.2)}
+.ad-bar span{font-size:12px;font-weight:800;color:#f3ead6}.ad-bar small{font-size:11px;color:#9fb0a7;position:relative;top:22px;height:0}
+.ad-bars{margin-bottom:22px}
+.ad-seg{display:flex;gap:2px;height:16px;border-radius:8px;overflow:hidden}.ad-seg i,.ad-leg i{display:block;background:#3c9a73}
+.ad-seg i.pending,.ad-leg i.pending{background:#e0a43a}.ad-seg i.suspended,.ad-leg i.suspended{background:#d9534f}
+.ad-leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:#cfd8d3}.ad-leg span{display:flex;align-items:center;gap:6px}.ad-leg i{width:10px;height:10px;border-radius:3px}.ad-leg b{color:#fff}
+.ad-hb{display:flex;align-items:center;gap:10px;padding:7px 0}.ad-rank{width:24px;height:24px;border-radius:50%;background:rgba(226,196,138,.18);color:#e2c48a;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ad-nm{width:100px;flex-shrink:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ad-hbar{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden;display:flex;justify-content:flex-start}.ad-hbar i{display:block;height:100%;border-radius:4px;background:#c9a052}
+.ad-hb b{width:30px;text-align:end;font-size:14px}
+.ad-use{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ad-use div{text-align:center;padding:12px 4px;border-radius:18px;background:rgba(255,255,255,.04)}
+.ad-use span{font-size:22px}.ad-use b{display:block;font-size:24px;font-weight:900;margin-top:2px}.ad-use small{font-size:11.5px;color:#9fb0a7}
+.ad-note{font-size:12px;color:#9fb0a7;margin:10px 0 0}.ad-empty{text-align:center;color:#9fb0a7;padding:20px}
+.ad-t{padding:14px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);margin-bottom:10px}
+.ad-t-top{display:flex;align-items:center;gap:10px}.ad-t-top small{display:block;color:#9fb0a7;font-size:12px}
+.ad-av{width:42px;height:42px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#2a1e08;background:linear-gradient(180deg,#e9d39a,#c39a4d)}
+.ad-st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:10px;white-space:nowrap}.ad-st.ok{background:rgba(60,154,115,.2);color:#8fe0b9}.ad-st.pending{background:rgba(224,164,58,.2);color:#f2c879}.ad-st.suspended{background:rgba(217,83,79,.2);color:#ffb3ad}
+.ad-t-st{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:12.5px;color:#cfd8d3}
+.ad-t-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ad-t-act select{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);color:#f3ead6;border:1px solid rgba(255,255,255,.15);width:auto}
+.ad-t-act select option{color:#1c2a23}
+.ad-k.closed{opacity:.6}.ad-msg{white-space:pre-wrap;line-height:1.8;margin:0 0 6px}.ad-c{color:#e2c48a}
+.ad-wrap textarea{width:100%;margin:8px 0;background:rgba(255,255,255,.06);color:#f3ead6;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px}
+.ad-sw{display:flex;align-items:center;gap:10px;margin-top:6px;cursor:pointer;font-size:14.5px}.ad-sw input{display:none}
+.ad-sw i{position:relative;width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.15);flex-shrink:0;transition:.25s}.ad-sw i::before{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
+.ad-sw input:checked+i{background:#c39a4d}.ad-sw input:checked+i::before{transform:translateX(-20px)}
+.ad-load{text-align:center;padding:80px 0;color:#cfd8d3}.ad-load .spin{width:38px;height:38px;margin:0 auto 12px;border-radius:50%;border:3px solid rgba(226,196,138,.25);border-top-color:#e2c48a;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1017,7 +1072,7 @@ body:has(#dash.hidden) #joinBar{display:none!important}
 
 <div id="parent" class="dark scr hidden"><div class="s-card wide" id="parBox"></div></div>
 <div id="quiz" class="dark scr hidden"><div class="s-card wide" id="quizBox"></div></div>
-<div id="admin" class="dark scr hidden"><div class="s-card wide" id="admBox"></div></div>
+<div id="admin" class="dark scr hidden"><div class="ad-wrap" id="admBox"></div></div>
 <div id="reader" class="dark scr hidden"><div class="s-card wide rd-card" id="rdBox"></div></div>
 <div id="group" class="dark scr hidden"><div class="s-card wide" id="grBox"></div></div>
 
@@ -4548,58 +4603,92 @@ async function auditModal(){
 /* ---------- لوحة الإدارة ---------- */
 function admOut(html){
   show('admin');
-  $('admBox').innerHTML = `<div class="adm-top"><span class="adm-badge on">🛡 أنت المدير</span><button class="btn soft sm" id="admMode">🔄 تبديل الوضع</button></div>` + html;
+  $('admBox').innerHTML = `<div class="adm-top"><span class="adm-badge on">🛡 أنت المدير</span><button class="ad-btn" id="admMode">🔄 تبديل الوضع</button></div>` + html;
   $('admMode').onclick = modeChooser;
   return $('admBox');
 }
 async function adminPanel(tab = 'stats'){
-  admOut(`<h2>🛡 لوحة الإدارة</h2><p class="hint">لحظات…</p>`);
+  admOut(`<div class="ad-load"><div class="spin"></div><p>يُحمِّل لوحة الإدارة…</p></div>`);
   let T = [], A = [], K = [];
-  try { T = (await getDocs(collection(db,'teachers'))).docs.map(d=>({ id:d.id, ...d.data() })); } catch(e){ console.error(e); }
-  try { A = (await getDocs(collection(db,'approvals'))).docs.map(d=>({ id:d.id, ...d.data() })); } catch(e){ console.error(e); }
-  if (tab === 'tickets') try { K = (await getDocs(collection(db,'tickets'))).docs.map(d=>({ id:d.id, ...d.data() })).sort((a,b)=>b.at-a.at); } catch(e){ console.error(e); }
-  const ap = Object.fromEntries(A.map(a=>[a.id,a])), m = monthNow(), wk = Date.now() - 7*864e5;
-  const sum = f => T.reduce((s,t)=>s+(+f(t)||0),0);
-  const tabs = [['stats','📊 الإحصائيات'],['teachers','👩‍🏫 المعلّمون'],['tickets','✉️ البلاغات'],['content','📝 المحتوى']];
+  const safe = async f => { try { return await f(); } catch(e){ console.error(e); return []; } };
+  [T, A, K] = await Promise.all([
+    safe(async () => (await getDocs(collection(db,'teachers'))).docs.map(d=>({ id:d.id, ...d.data() }))),
+    safe(async () => (await getDocs(collection(db,'approvals'))).docs.map(d=>({ id:d.id, ...d.data() }))),
+    safe(async () => (await getDocs(collection(db,'tickets'))).docs.map(d=>({ id:d.id, ...d.data() })).sort((a,b)=>b.at-a.at)) ]);
+  const ap = Object.fromEntries(A.map(a=>[a.id,a])), m = monthNow(), now = Date.now(), DAY = 864e5;
+  const sum = f => T.reduce((s,t)=>s+(+f(t)||0),0), st = t => (ap[t.id] && ap[t.id].status) || 'ok';
+  const nOk = T.filter(t=>st(t)==='ok').length, nPend = A.filter(a=>a.status==='pending').length, nSus = A.filter(a=>a.status==='suspended').length;
+  const act = d => T.filter(t=>t.stats && t.stats.lastActive > now - d*DAY).length;
+  const openK = K.filter(k=>k.status!=='closed').length;
+  const fmt = n => toAr(Math.round(n||0));
+  const tabs = [['stats','📊','نظرة عامة'],['teachers','👩‍🏫','المعلّمون'],['tickets','✉️','البلاغات'],['content','📝','المحتوى']];
+  const kpi = (ico, v, l, sub, cls='') => `<div class="ad-kpi ${cls}"><span class="ad-ico">${ico}</span><b>${v}</b><small>${l}</small>${sub?`<em>${sub}</em>`:''}</div>`;
   let body = '';
-  if (tab === 'stats') body = `<div class="adm-grid">
-      <div><b>${toAr(T.length)}</b><span>معلّم</span></div><div><b>${toAr(A.filter(a=>a.status==='pending').length)}</b><span>بانتظار الموافقة</span></div>
-      <div><b>${toAr(sum(t=>t.stats&&t.stats.students))}</b><span>طالب</span></div><div><b>${toAr(sum(t=>t.stats&&t.stats.lessons30))}</b><span>درس آخر ٣٠ يومًا</span></div>
-      <div><b>${toAr(T.filter(t=>t.stats&&t.stats.lastActive>wk).length)}</b><span>نشط هذا الأسبوع</span></div><div><b>${toAr(A.filter(a=>a.status==='suspended').length)}</b><span>موقوف</span></div></div>
-    <h3 class="adm-h">الاستهلاك هذا الشهر</h3><div class="adm-grid">
-      <div><b>${toAr(sum(t=>t.usage&&t.usage.m===m&&t.usage.ai))}</b><span>طلب للمساعد</span></div>
-      <div><b>${toAr(sum(t=>t.usage&&t.usage.m===m&&t.usage.tts))}</b><span>صوت المساعد</span></div>
-      <div><b>${toAr(sum(t=>t.usage&&t.usage.m===m&&t.usage.lib))}</b><span>تسجيل للمكتبة</span></div></div>
-    <p class="small muted">الأرقام عامة بلا أسماء طلاب. مساحة R2 الفعلية تظهر في لوحة Cloudflare.</p>`;
-  if (tab === 'teachers') body = T.map(t => { const a = ap[t.id] || {}, st = a.status || 'ok';
-    return `<div class="adm-t"><div class="grow"><b>${esc(t.teacherName || a.name || 'بدون اسم')}</b><small>${esc((t.stats&&t.stats.email) || a.email || '')}</small>
-      <small>${toAr((t.stats&&t.stats.students)||0)} طالب · ${toAr((t.stats&&t.stats.lessons30)||0)} درس/شهر · ${t.adminView?'👁 يسمح بالاطلاع':'🔒 خاص'}</small></div>
-      <div class="adm-acts"><span class="adm-st ${st}">${({ok:'مفعّل',pending:'بانتظار',suspended:'موقوف'})[st]}</span>
-      <select data-plan="${t.id}">${Object.entries(PLANS).map(([k,v])=>`<option value="${k}" ${(a.plan||'free')===k?'selected':''}>${v.n}</option>`).join('')}</select>
-      ${st!=='ok'?`<button class="btn sm" data-ap="${t.id}|ok">✓ تفعيل</button>`:''}${st!=='suspended'?`<button class="btn sm danger" data-ap="${t.id}|suspended">⛔ إيقاف</button>`:''}
-      ${t.adminView?`<button class="btn sm soft" data-view="${t.id}">👁 القائمة</button>`:''}</div></div>`; }).join('') || '<div class="empty">لا يوجد معلّمون</div>';
-  if (tab === 'tickets') body = K.map(k=>`<div class="par-card"><div class="pc-h"><b>${esc(k.from||'')} · ${({help:'مساعدة',bug:'مشكلة',report:'🚩 إبلاغ',idea:'اقتراح'})[k.type]||''}</b><small>${fDate(k.at)} · ${k.status==='closed'?'✅':'⏳'}</small></div>
-      <p style="white-space:pre-wrap">${esc(k.msg)}</p>${k.contact?`<small class="muted">📞 ${esc(k.contact)}</small>`:''}
-      ${k.reply?`<div class="tk-rep">💬 ${esc(k.reply)}</div>`:''}<textarea rows="2" data-rep="${k.id}" placeholder="الرد…"></textarea><button class="btn sm" data-reps="${k.id}">إرسال الرد وإغلاق</button></div>`).join('') || '<div class="empty">لا توجد بلاغات 🌿</div>';
-  if (tab === 'content') body = `<label>إعلان يظهر لكل المعلّمين</label><textarea id="admAnn" rows="3">${esc(ADM.pub.announce||'')}</textarea>
-      <label class="rc-lib"><input type="checkbox" id="admOn" ${ADM.pub.on?'checked':''}><span>إظهار الإعلان</span></label>
-      <label class="rc-lib"><input type="checkbox" id="admAppr" ${ADM.platform.approval?'checked':''}><span>المعلّمون الجدد يحتاجون موافقتي قبل الاستعمال</span></label>
-      <button class="btn block" id="admSave">حفظ</button>`;
-  const B = admOut(`<h2>🛡 لوحة الإدارة</h2><div class="adm-tabs">${tabs.map(t=>`<button class="${t[0]===tab?'on':''}" data-at="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`);
+  if (tab === 'stats'){
+    // التسجيلات شهريًّا (آخر ٦ أشهر) من تاريخ إنشاء الحساب
+    const months = []; for (let i = 5; i >= 0; i--){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-i); months.push({ k:d.toISOString().slice(0,7), l:d.toLocaleDateString(L,{month:'short'}) }); }
+    months.forEach(x => x.v = A.filter(a=>a.at && new Date(a.at).toISOString().slice(0,7)===x.k).length);
+    const mMax = Math.max(1, ...months.map(x=>x.v));
+    const top = T.filter(t=>t.stats && t.stats.lessons30).sort((a,b)=>b.stats.lessons30-a.stats.lessons30).slice(0,5), tMax = Math.max(1, ...top.map(t=>t.stats.lessons30));
+    const tot = Math.max(1, T.length), seg = [['ok','✓ مفعّل',nOk],['pending','⏳ بانتظار',nPend],['suspended','⛔ موقوف',nSus]];
+    const U = k => sum(t=>t.usage && t.usage.m===m && t.usage[k]);
+    body = `
+      <div class="ad-kpis">
+        ${kpi('👩‍🏫', fmt(T.length), 'معلّم', nPend ? `${toAr(nPend)} بانتظار موافقتك` : 'كلهم مفعّلون', nPend?'warn':'')}
+        ${kpi('🎓', fmt(sum(t=>t.stats&&t.stats.students)), 'طالب', 'لدى جميع المعلّمين')}
+        ${kpi('📞', fmt(sum(t=>t.stats&&t.stats.lessons30)), 'درس', 'آخر ٣٠ يومًا')}
+        ${kpi('✉️', fmt(openK), 'بلاغ مفتوح', openK ? 'تحتاج ردّك' : 'لا شيء معلّق', openK?'warn':'')}
+      </div>
+      <div class="ad-card"><div class="ad-h"><b>🟢 النشاط</b><small>معلّمون فتحوا المنصة</small></div>
+        <div class="ad-act">${[[1,'اليوم'],[7,'هذا الأسبوع'],[30,'هذا الشهر']].map(([d,l])=>{ const v = act(d), p = Math.round(v/tot*100); return `<div><div class="ad-ring" style="--p:${p}"><b>${toAr(v)}</b></div><small>${l}</small></div>`; }).join('')}</div></div>
+      <div class="ad-card"><div class="ad-h"><b>📈 المعلّمون الجدد</b><small>آخر ٦ أشهر</small></div>
+        <div class="ad-bars">${months.map(x=>`<div class="ad-bar" title="${x.l}: ${x.v} معلّم"><span>${x.v?toAr(x.v):''}</span><i style="height:${x.v/mMax*100}%"></i><small>${x.l}</small></div>`).join('')}</div></div>
+      <div class="ad-card"><div class="ad-h"><b>🗂 حالة الحسابات</b><small>${toAr(T.length)} حساب</small></div>
+        <div class="ad-seg">${seg.filter(x=>x[2]).map(x=>`<i class="${x[0]}" style="flex:${x[2]}" title="${x[1]}: ${x[2]}"></i>`).join('') || '<i style="flex:1;background:rgba(255,255,255,.1)"></i>'}</div>
+        <div class="ad-leg">${seg.map(x=>`<span><i class="${x[0]}"></i>${x[1]} <b>${toAr(x[2])}</b></span>`).join('')}</div></div>
+      <div class="ad-card"><div class="ad-h"><b>🏆 الأكثر نشاطًا</b><small>عدد الدروس آخر ٣٠ يومًا</small></div>
+        ${top.map((t,i)=>`<div class="ad-hb" title="${toAr(t.stats.lessons30)} درس"><span class="ad-rank">${toAr(i+1)}</span><span class="ad-nm">${esc(t.teacherName||(t.stats&&t.stats.name)||'—')}</span><div class="ad-hbar"><i style="width:${t.stats.lessons30/tMax*100}%"></i></div><b>${toAr(t.stats.lessons30)}</b></div>`).join('') || '<p class="ad-empty">لا دروس بعد</p>'}</div>
+      <div class="ad-card"><div class="ad-h"><b>⚡ الاستهلاك هذا الشهر</b><small>${new Date().toLocaleDateString(L,{month:'long'})}</small></div>
+        <div class="ad-use">${[['🤖','طلبات المساعد',U('ai')],['🗣','صوت المساعد',U('tts')],['🎧','تسجيلات المكتبة',U('lib')]].map(x=>`<div><span>${x[0]}</span><b>${fmt(x[2])}</b><small>${x[1]}</small></div>`).join('')}</div>
+        <p class="ad-note">🔒 أرقام عامة فقط — بلا أسماء طلاب ولا محادثات. مساحة التخزين الفعلية في لوحة Cloudflare.</p></div>`;
+  }
+  if (tab === 'teachers'){
+    const order = { pending:0, suspended:1, ok:2 };
+    body = T.slice().sort((a,b)=>order[st(a)]-order[st(b)] || ((b.stats&&b.stats.lastActive)||0)-((a.stats&&a.stats.lastActive)||0)).map(t => { const a = ap[t.id] || {}, s2 = st(t), nm = t.teacherName || a.name || 'بدون اسم', la = t.stats && t.stats.lastActive;
+      return `<div class="ad-t"><div class="ad-t-top"><span class="ad-av">${esc(nm.charAt(0))}</span><div class="grow"><b>${esc(nm)}</b><small>${esc((t.stats&&t.stats.email) || a.email || '')}</small></div><span class="ad-st ${s2}">${({ok:'✓ مفعّل',pending:'⏳ بانتظار',suspended:'⛔ موقوف'})[s2]}</span></div>
+        <div class="ad-t-st"><span>🎓 ${toAr((t.stats&&t.stats.students)||0)} طالب</span><span>📞 ${toAr((t.stats&&t.stats.lessons30)||0)} درس/شهر</span><span>🕐 ${la ? fDate(la) : 'لم يدخل'}</span><span>${t.adminView?'👁 يسمح بالاطلاع':'🔒 خاص'}</span></div>
+        <div class="ad-t-act"><select data-plan="${t.id}">${Object.entries(PLANS).map(([k,v])=>`<option value="${k}" ${(a.plan||'free')===k?'selected':''}>باقة ${v.n}</option>`).join('')}</select>
+          ${s2!=='ok'?`<button class="ad-btn ok" data-ap="${t.id}|ok">✓ تفعيل</button>`:''}${s2!=='suspended'?`<button class="ad-btn bad" data-ap="${t.id}|suspended">⛔ إيقاف</button>`:''}
+          ${t.adminView?`<button class="ad-btn" data-view="${t.id}">👁 القائمة</button>`:''}</div></div>`; }).join('') || '<p class="ad-empty">لا يوجد معلّمون بعد</p>';
+  }
+  if (tab === 'tickets') body = K.map(k=>`<div class="ad-card ad-k ${k.status==='closed'?'closed':''}"><div class="ad-h"><b>${({help:'🆘 مساعدة',bug:'🐞 مشكلة',report:'🚩 إبلاغ',idea:'💡 اقتراح'})[k.type]||''} · ${esc(k.from||'')}</b><small>${fDate(k.at)} · ${k.status==='closed'?'✅ مغلق':'⏳ مفتوح'}</small></div>
+      <p class="ad-msg">${esc(k.msg)}</p>${k.contact?`<small class="ad-c">📞 ${esc(k.contact)}</small>`:''}
+      ${k.reply?`<div class="tk-rep">💬 ${esc(k.reply)}</div>`:`<textarea rows="2" data-rep="${k.id}" placeholder="اكتب الرد…"></textarea><button class="ad-btn ok" data-reps="${k.id}">إرسال الرد وإغلاق</button>`}</div>`).join('') || '<p class="ad-empty">لا توجد بلاغات 🌿</p>';
+  if (tab === 'content') body = `<div class="ad-card"><div class="ad-h"><b>📢 إعلان لكل المعلّمين</b><small>يظهر أعلى الصفحة الرئيسية</small></div>
+      <textarea id="admAnn" rows="3" placeholder="مثلًا: تحديث جديد! أضفنا…">${esc(ADM.pub.announce||'')}</textarea>
+      <label class="ad-sw"><input type="checkbox" id="admOn" ${ADM.pub.on?'checked':''}><i></i><span>إظهار الإعلان</span></label></div>
+    <div class="ad-card"><div class="ad-h"><b>🛂 التسجيل</b><small>من يستطيع استعمال المنصة</small></div>
+      <label class="ad-sw"><input type="checkbox" id="admAppr" ${ADM.platform.approval?'checked':''}><i></i><span>المعلّمون الجدد يحتاجون موافقتي قبل الاستعمال</span></label></div>
+    <button class="ad-btn ok big" id="admSave">💾 حفظ</button>`;
+  const hello = new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
+  const B = admOut(`<div class="ad-hero"><div><small>${hello} 🌿</small><h1>لوحة الإدارة</h1><p>${new Date().toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><div class="ad-emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="#e2c48a" stroke-width="2.5"><rect x="23" y="23" width="54" height="54" rx="3"/><rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="19" fill="#e2c48a"/><path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/><path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/></svg></div></div>
+    <div class="ad-tabs">${tabs.map(t=>`<button class="${t[0]===tab?'on':''}" data-at="${t[0]}"><span>${t[1]}</span>${t[2]}${t[0]==='tickets'&&openK?`<i>${toAr(openK)}</i>`:''}${t[0]==='teachers'&&nPend?`<i>${toAr(nPend)}</i>`:''}</button>`).join('')}</div>
+    <div class="ad-body">${body}</div>`);
   B.querySelectorAll('[data-at]').forEach(b => b.onclick = () => adminPanel(b.dataset.at));
-  B.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => { const [id, st] = b.dataset.ap.split('|'); if (st==='suspended' && !confirm('إيقاف هذا الحساب؟')) return;
-    await setDoc(doc(db,'approvals',id), { status:st }, { merge:true }).catch(e=>toast('تعذّر: '+e.message)); adminPanel('teachers'); });
-  B.querySelectorAll('[data-plan]').forEach(s => s.onchange = () => setDoc(doc(db,'approvals',s.dataset.plan), { plan:s.value }, { merge:true }).then(()=>toast('تم ✅')).catch(()=>toast('تعذّر')));
+  B.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => { const [id, s3] = b.dataset.ap.split('|'); if (s3==='suspended' && !confirm('إيقاف هذا الحساب؟')) return;
+    await setDoc(doc(db,'approvals',id), { status:s3 }, { merge:true }).catch(e=>toast('تعذّر: '+e.message)); adminPanel('teachers'); });
+  B.querySelectorAll('[data-plan]').forEach(s4 => s4.onchange = () => setDoc(doc(db,'approvals',s4.dataset.plan), { plan:s4.value }, { merge:true }).then(()=>toast('تم ✅')).catch(()=>toast('تعذّر')));
   B.querySelectorAll('[data-view]').forEach(b => b.onclick = () => adminView(b.dataset.view));
   B.querySelectorAll('[data-reps]').forEach(b => b.onclick = async () => { const id = b.dataset.reps, r = B.querySelector(`[data-rep="${id}"]`).value.trim(); if (!r) return;
     await updateDoc(doc(db,'tickets',id), { reply:r, status:'closed', repAt:Date.now() }).catch(()=>{}); adminPanel('tickets'); });
   if ($('admSave')) $('admSave').onclick = async () => {
-    try { await setDoc(doc(db,'config','public'), { announce:$('admAnn').value.trim(), on:$('admOn').checked, at:Date.now() });
-      await setDoc(doc(db,'config','platform'), { approval:$('admAppr').checked }, { merge:true });
-      ADM.pub = { announce:$('admAnn').value.trim(), on:$('admOn').checked, at:Date.now() }; ADM.platform.approval = $('admAppr').checked; toast('تم الحفظ ✅'); }
+    try { const pub = { announce:$('admAnn').value.trim(), on:$('admOn').checked, at:Date.now() };
+      await setDoc(doc(db,'config','public'), pub); await setDoc(doc(db,'config','platform'), { approval:$('admAppr').checked }, { merge:true });
+      ADM.pub = pub; ADM.platform.approval = $('admAppr').checked; toast('تم الحفظ ✅'); }
     catch(e){ toast('تعذّر الحفظ'); }
   };
 }
+
 async function adminView(uid){
   if (!confirm('سيُسجَّل اطلاعك ويراه المعلّم في سجل الخصوصية. متابعة؟')) return;
   try {
