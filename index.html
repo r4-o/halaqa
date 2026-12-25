@@ -235,6 +235,31 @@ html[data-theme=dark] .fm-ind{background:rgba(255,255,255,.14)}.fm-ind.on{opacit
 .fm-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 4px 14px;min-height:52px;font-size:16px;font-weight:500;padding-inline:14px 6px}
 .fm-t .seg{background:var(--soft);padding:3px}.fm-t .seg button{min-height:40px;min-width:46px;padding:0 10px;display:flex;align-items:center;justify-content:center}.fm-t svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.fm,.fm.on,.fm-ind,.fm-b path{transition-duration:.01s}.fm.on .srow,.fm.on hr,.fm.on .fm-t{animation:none}}
+html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+#dash,#parent,#quiz,#group,#reader,#admin,#student,.wrap,.tab{max-width:100%}
+input,textarea,select{min-width:0;max-width:100%}
+input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:52px;direction:ltr;text-align:center;overflow:hidden}
+input::-webkit-date-and-time-value{text-align:center;margin:0;min-width:0}
+input::-webkit-datetime-edit{min-width:0;overflow:hidden}
+.sheet,.onb-card,.sess-panel,.chat-list,.mush-body,.mem-grid,.ar-live,.rd-sheet,.rd-ixl,.fm,.modal,.onb,.dark.scr{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+.sheet,.onb-card,.sess-panel,.chat-list,.mush-body,.mem-grid,.ar-live,.rd-ixl,.fm{overflow-x:hidden;overflow-y:auto}
+.sheet>*,.onb-card>*,.sheet .row>*,.sheet .grid>*,.sheet .f2>*{min-width:0;max-width:100%}
+.sheet p,.sheet h2,.sheet label,.sheet .srow,.sheet .btn{overflow-wrap:anywhere}
+.sheet img,.sheet canvas,.sheet video,.sheet audio,.ar-live img{max-width:100%}
+.tbl{overflow:visible}.tbl table{width:100%;table-layout:fixed}.tbl th,.tbl td{white-space:normal;overflow-wrap:anywhere}
+.chips-scroll{flex-wrap:wrap;overflow:visible}
+.ai-stu{align-items:flex-start}.ai-stu>span{padding-top:12px}
+.ai-stu .chips-scroll{max-height:154px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.kids{flex-wrap:wrap;overflow:visible;justify-content:center}
+.kid{max-width:100%}
+.mush-tools select,.mush-tools input{font-size:16px}
+.slist,#stuList{grid-template-columns:minmax(0,1fr)}
+.slist,#stuList,.scard,.sinfo,.sacts,.card,.lcard{min-width:0;max-width:100%}
+.sname,.sprog,.smeta{white-space:normal;overflow-wrap:anywhere;min-width:0}.snote{white-space:normal}
+.chip{max-width:100%;min-width:0}.chip .snote{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ai-stu{min-width:0;max-width:100%}.ai-stu .chip{flex:0 1 auto}
+#aiTiles{gap:6px}#aiTiles .chip{flex:1 1 auto;justify-content:center;padding-inline:9px}
 </style>
 </head>
 <body>
@@ -2681,6 +2706,10 @@ $('rArab').onclick = () => arLibrary();
 $('rBackup').onclick = backupJSON; $('rRestore').onclick = restoreJSON;
 $('rAudit').onclick = auditModal; $('rSupport').onclick = () => ticketModal(); $('rAdmin').onclick = () => adminPanel();
 $('admSw').onclick = modeChooser;
+new ResizeObserver(() => {
+  const st = $('parBox').querySelector('.par-stats'), p = $('parent');
+  if (st && st.offsetHeight) p.style.setProperty('--mh', Math.round(st.getBoundingClientRect().bottom - p.getBoundingClientRect().top - 14) + 'px'); else p.style.removeProperty('--mh');
+}).observe($('parBox'));
 const FM = (() => {
   const box = $('fm'), btn = $('fmBtn'), bg = $('fmBg'), ind = $('fmInd');
   const rows = () => [...box.querySelectorAll('.srow:not(.hidden)')];
