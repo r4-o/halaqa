@@ -260,6 +260,14 @@ input::-webkit-datetime-edit{min-width:0;overflow:hidden}
 .chip{max-width:100%;min-width:0}.chip .snote{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ai-stu{min-width:0;max-width:100%}.ai-stu .chip{flex:0 1 auto}
 #aiTiles{gap:6px}#aiTiles .chip{flex:1 1 auto;justify-content:center;padding-inline:9px}
+.ded-ov:focus{outline:none}
+.ded{max-width:460px;padding:30px 24px 26px;border-radius:34px}
+.ded-mk{width:112px;height:112px;display:block;margin:0 auto 12px;overflow:visible}
+.ded-mk .s,.ded-mk circle{transform-box:view-box}.ded-mk .s{transform-origin:60px 60px;fill:currentColor}.ded-mk .s circle{transform-box:fill-box;transform-origin:center}
+.ded-mk .o,.ded-mk .b{fill:none;stroke:currentColor;stroke-dasharray:1;stroke-linecap:round;stroke-linejoin:round}.ded-mk .o{stroke-width:1.4;opacity:.35;transform:rotate(-90deg);transform-origin:60px 60px}.ded-mk .b{stroke-width:3.4}
+.ded h2{font-size:26px;line-height:1.5;margin:0 0 14px}.ded p{font-size:17px;font-weight:400;line-height:1.95;margin:0 0 14px;text-wrap:pretty}
+.ded h2 span,.ded p span{display:inline-block}
+.ded-btn{min-width:150px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -2796,23 +2804,55 @@ function exportCSV(all){
 
 function showDedication(after){
   if (!settings.dedSeen && me){ settings.dedSeen = true; setDoc(doc(db,'teachers',me.uid), { dedSeen:true }, { merge:true }).catch(()=>{}); }
-  const nm = settings.teacherName ? `${G('الشيخ','الشيخة')} ${settings.teacherName}` : G('شيخنا الفاضل','شيختنا الفاضلة');
-  const ov = document.createElement('div'); ov.className = 'ded-ov';
+  document.querySelector('.ded-ov')?.remove();
+  const head = G('إلى شيخنا الجليل','إلى شيختنا الفاضلة');
+  const text = [
+    `قد تنتهي ساعاتُ الدرس، وتُطوى صفحاتُ الأيام، ولكنّ حرفًا من كتاب الله ${G('علَّمتَه','علَّمتِه')} سيظلُّ أثرًا خالدًا في قلبٍ أحبَّ القرآن على ${G('يديكَ','يديكِ')}.`,
+    `ومن باب الوفاء لأهل الفضل، ${G('أُهديكَ','أُهديكِ')} «حلقة»؛ عملًا متواضعًا أمام عظيم ${G('عطائكَ','عطائكِ')}، يحمل بين طيّاته محبةً صادقة، وامتنانًا لا تفي به الكلمات.`,
+    `أسأل الله أن ${G('يرزقكَ','يرزقكِ')} من الأجر ما لا تحصيه الأعداد، وأن يجعل ${G('لكَ','لكِ')} بكل آيةٍ تُتلى، وكل حرفٍ يُحفظ، نورًا في الدنيا ورفعةً في الآخرة.`,
+    `وإن عجزت الكلمات عن ردِّ ${G('جميلكَ','جميلكِ')}، ${G('فحسبُكَ','فحسبُكِ')} دعاءٌ صادقٌ لا ينقطع.`];
+  const words = t => t.split(' ').map(w => `<span>${w}</span>`).join(' ');
+  const seats = Array.from({ length:12 }, (_, i) => { const a = i*Math.PI/6 - Math.PI/2; return `<circle cx="${(60 + 48*Math.cos(a)).toFixed(2)}" cy="${(60 + 48*Math.sin(a)).toFixed(2)}" r="${i % 3 ? 3.6 : 4.8}"/>`; }).join('');
+  const ov = document.createElement('div'); ov.className = 'ded-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','الإهداء');
   ov.innerHTML = `<div class="ded">
-    <div class="ded-orn">۞</div>
-    <div class="ded-emb"><svg class="mark" aria-hidden="true"><use href="#i-mk"/></svg></div>
-    <small class="ded-k">إهداء</small>
-    <h2>إلى ${esc(nm)}</h2>
-    <p>إلى من ${G('جعل','جعلت')} من كتاب الله نورًا في قلوب ${G('طلابه','طلابها')}،<br>${G('وأفنى','وأفنت')} ${G('وقته','وقتها')} في تعليم الحرف والآية بصبرٍ وحب…</p>
-    <p>صُنعت «حلقة» لتكون عونًا لك في رسالتك العظيمة،<br>فتقترب المسافات، ويبقى القرآن حاضرًا في كل بيت.</p>
-    <div class="ded-h">«خيرُكم مَن تعلَّم القرآنَ وعلَّمه»<small>رواه البخاري</small></div>
-    <p>جزاك الله عنّا وعن طلابك خير الجزاء،<br>وجعل كل حرفٍ ${G('تعلّمه','تعلّمينه')} في ميزان حسناتك</p>
-    <div class="ded-sig">مع خالص الحب والتقدير</div>
+    <svg class="ded-mk" viewBox="0 0 120 120" aria-hidden="true"><circle class="o" cx="60" cy="60" r="48" pathLength="1"/><g class="s">${seats}</g><path class="b" pathLength="1" d="M60 47C54 42 46 41 38 42V75C46 74 54 75 60 80C66 75 74 74 82 75V42C74 41 66 42 60 47V80"/></svg>
+    <h2>${words(head)}</h2>
+    ${text.map(t => `<p>${words(t)}</p>`).join('')}
     <button class="ded-btn">${after ? 'ابدأ' : 'آمين'}</button>
   </div>`;
   document.body.appendChild(ov);
   requestAnimationFrame(() => ov.classList.add('in'));
-  ov.querySelector('.ded-btn').onclick = () => { ov.classList.remove('in'); ov.classList.add('out'); setTimeout(() => { ov.remove(); after && after(); }, 450); };
+  const btn = ov.querySelector('.ded-btn'), run = [], timers = [];
+  let follow = true, done = false;
+  const play = (el, frames, o) => { if (el.animate) run.push(el.animate(frames, { fill:'backwards', easing:'cubic-bezier(.22,1,.36,1)', ...o })); };
+  const finish = () => { if (done) return; done = true; timers.forEach(clearTimeout); run.forEach(a => { try { a.finish(); } catch {} }); };
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const mk = ov.querySelector('.ded-mk');
+    mk.querySelectorAll('.s circle').forEach((c, i) => {
+      const x = 60 - c.cx.baseVal.value, y = 60 - c.cy.baseVal.value;
+      play(c, [{ opacity:0, transform:`translate(${x}px,${y}px) scale(.2)` }, { opacity:1, transform:'none' }], { duration:900, delay:300 + i*55 });
+    });
+    play(mk.querySelector('.s'), [{ transform:'rotate(-120deg)' }, { transform:'none' }], { duration:1700, delay:300 });
+    play(mk.querySelector('.o'), [{ strokeDashoffset:1 }, { strokeDashoffset:0 }], { duration:1100, delay:900, easing:'ease-in-out' });
+    play(mk.querySelector('.b'), [{ strokeDashoffset:1 }, { strokeDashoffset:0 }], { duration:1200, delay:900, easing:'ease-in-out' });
+    let t = 1500;
+    ov.querySelectorAll('h2,p').forEach(p => {
+      const step = p.tagName === 'H2' ? 130 : 62;
+      timers.push(setTimeout(() => { if (follow && ov.isConnected){ const b = p.getBoundingClientRect().bottom + 24 - innerHeight; if (b > 0) ov.scrollBy({ top:b, behavior:'smooth' }); } }, t));
+      p.querySelectorAll('span').forEach(w => { play(w, [{ opacity:0, transform:'translateY(12px)' }, { opacity:1, transform:'none' }], { duration:620, delay:t }); t += step; });
+      t += 380;
+    });
+    play(btn, [{ opacity:0, transform:'translateY(14px) scale(.94)' }, { opacity:1, transform:'none' }], { duration:600, delay:t });
+    mk.querySelectorAll('.s circle').forEach((c, i) => { if (c.animate) run.push(c.animate([{ transform:'none' }, { transform:'scale(1.7)' }, { transform:'none' }], { duration:520, delay:t + 200 + i*60, easing:'ease-in-out' })); });
+    timers.push(setTimeout(() => { if (follow && ov.isConnected) ov.scrollTo({ top:ov.scrollHeight, behavior:'smooth' }); }, t));
+    timers.push(setTimeout(() => { done = true; }, t + 1600));
+  } else done = true;
+  for (const ev of ['wheel','touchmove']) ov.addEventListener(ev, () => { follow = false; }, { passive:true });
+  const close = () => { document.removeEventListener('keydown', key, true); finish(); ov.classList.remove('in'); ov.classList.add('out'); setTimeout(() => { ov.remove(); after && after(); }, 450); };
+  const key = e => { if (e.key === 'Escape'){ e.stopPropagation(); close(); } else if (e.key === 'Tab'){ e.preventDefault(); btn.focus(); } };
+  document.addEventListener('keydown', key, true);
+  ov.addEventListener('click', e => { if (e.target.closest('.ded-btn')){ if (done || +getComputedStyle(btn).opacity > .5) close(); else finish(); } else finish(); });
+  ov.tabIndex = -1; ov.focus({ preventScroll:true });
 }
 
 const WN_V = '8';
